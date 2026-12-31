@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ — JLPT合格ナビ</title>
+<meta name="description" content="Contact form for JLPT合格ナビ, a JLPT practice site (N5–N1).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%23D81B60' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='48' font-size='46' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='bold'%3E%E5%95%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --indigo-950:#1e1b4b;--indigo-900:#312e81;--indigo-800:#3730a3;--indigo-700:#4338ca;
+    --indigo-600:#4f46e5;--indigo-500:#6366f1;--indigo-400:#818cf8;--indigo-200:#c7d2fe;
+    --indigo-100:#e0e7ff;--indigo-50:#eef2ff;
+    --ink:#171a2e;--slate-700:#3f445e;--slate-500:#6b708c;--slate-300:#c9ccdd;--line:#e4e6f2;
+    --bg:#f6f7fc;--card:#ffffff;--amber:#f59e0b;--amber-dark:#b45309;--amber-bg:#fffbeb;
+    --green:#15803d;--green-bg:#f0fdf4;--red:#dc2626;--red-bg:#fef2f2;
+    --shadow-sm:0 1px 2px rgba(30,27,75,.06),0 4px 14px rgba(30,27,75,.06);
+    --shadow-md:0 2px 4px rgba(30,27,75,.06),0 16px 40px -12px rgba(49,46,129,.22);
+    --shadow-lg:0 24px 60px -16px rgba(30,27,75,.35);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif;
+    color:var(--ink);line-height:1.7;font-size:16px;overflow-x:hidden;
+    background:
+      radial-gradient(820px 420px at 92% -60px,rgba(99,102,241,.13),transparent 62%),
+      radial-gradient(680px 380px at -8% 320px,rgba(129,140,248,.10),transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--indigo-200);color:var(--indigo-950)}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--indigo-400);outline-offset:2px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  @media(max-width:560px){.wrap{padding:0 18px}}
+
+  /* ===== hero header (same indigo treatment as the main site) ===== */
+  header.hero{position:relative;overflow:hidden;color:#fff;padding:30px 0 40px;background:
+      radial-gradient(900px 480px at 85% -10%,rgba(99,102,241,.30),transparent 60%),
+      radial-gradient(700px 420px at -10% 115%,rgba(129,140,248,.24),transparent 60%),
+      linear-gradient(160deg,var(--indigo-950) 0%,var(--indigo-900) 52%,var(--indigo-800) 100%)}
+  header.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgba(255,255,255,.14)}
+  .brandRow{display:flex;align-items:center;gap:12px}
+  a.brandRow{color:#fff;text-decoration:none}
+  a.brandRow:hover{text-decoration:none}
+  .lead,.note,.cancelguide,.msg{text-wrap:pretty;line-break:strict}
+  .brandMark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+    background:linear-gradient(140deg,var(--indigo-500),var(--indigo-700));
+    border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.02em;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.55)}
+  header.hero h1.brandName{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:.01em;line-height:1.3}
+  .heroTag{margin-left:auto;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);color:#fde68a;
+    border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .heroTitle{color:#fff;text-wrap:balance;margin:26px 0 6px;font-size:clamp(1.65rem,5vw,2.25rem);font-weight:800;line-height:1.3;letter-spacing:.01em;overflow-wrap:anywhere}
+  .heroSub{margin:0;color:var(--indigo-100);font-size:.98rem;line-height:1.7;overflow-wrap:anywhere}
+
+  /* ===== language bar ===== */
+  .langbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(30,27,75,.25)}
+  .langbar .wrap{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;min-height:58px}
+  @media(max-width:560px){
+    .langbar .wrap{gap:6px;padding:0 12px}
+    .langbar span{display:none}
+    .langbtn{flex:1 1 0;padding:7px 4px;font-size:.85rem;text-align:center}
+  }
+  .langbar span{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--slate-500);white-space:nowrap;margin-right:2px}
+  .langbtn{appearance:none;flex:0 0 auto;border:1.5px solid var(--slate-300);background:#fff;color:var(--slate-700);
+    padding:7px 16px;border-radius:999px;font-size:.9rem;font-weight:600;min-height:38px;white-space:nowrap;
+    transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
+  .langbtn:hover{border-color:var(--indigo-400);background:var(--indigo-50);color:var(--indigo-700)}
+  .langbtn.active{background:linear-gradient(140deg,var(--indigo-600),var(--indigo-800));border-color:var(--indigo-700);
+    color:#fff;font-weight:700;box-shadow:0 8px 18px -8px rgba(67,56,202,.75)}
+
+  main{padding:38px 0 56px}
+  @media(max-width:560px){main{padding:26px 0 44px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px;box-shadow:var(--shadow-md);overflow-wrap:break-word}
+  @media(min-width:700px){.card{padding:40px 44px}}
+  .note{background:linear-gradient(180deg,#fffdf4,var(--amber-bg));border:1px solid #fcd34d;
+    border-left:4px solid var(--amber);border-radius:14px;padding:14px 16px;font-size:.94rem;line-height:1.75;color:#713f12}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--slate-500);font-size:.85rem;text-align:center;line-height:1.8}
+  footer p{margin:4px 0}
+  footer a{color:var(--indigo-700);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline;text-underline-offset:3px}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+
+  h2{margin:0 0 10px;font-size:clamp(1.35rem,4vw,1.6rem);font-weight:800;line-height:1.4;color:var(--ink)}
+  h2::before{content:"";display:block;width:52px;height:5px;border-radius:999px;margin-bottom:16px;
+    background:linear-gradient(90deg,var(--indigo-500),var(--indigo-800))}
+  .lead{margin:0 0 20px;font-size:.97rem;color:var(--slate-700);line-height:1.8}
+  .note{margin:0 0 8px}
+  label{display:block;font-weight:700;margin:22px 0 7px;font-size:.95rem;color:var(--ink)}
+  .req,.opt{display:inline-block;vertical-align:2px;font-size:.72rem;font-weight:700;line-height:1;
+    border-radius:999px;padding:4px 9px;margin-left:8px;letter-spacing:.03em}
+  .req{background:var(--red-bg);color:var(--red);border:1px solid #fecaca}
+  .opt{background:var(--indigo-50);color:var(--slate-500);border:1px solid var(--line)}
+  input[type=text],input[type=email],select,textarea{width:100%;padding:13px 14px;
+    border:1.5px solid var(--slate-300);border-radius:13px;font-size:16px;font-family:inherit;
+    background:#fbfbfe;color:var(--ink);line-height:1.6;
+    transition:border-color .15s,background .15s,box-shadow .15s}
+  select{appearance:none;-webkit-appearance:none;padding-right:40px;
+    background:#fbfbfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b708c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center}
+  textarea{min-height:170px;resize:vertical;line-height:1.75}
+  input:hover,select:hover,textarea:hover{border-color:var(--indigo-400)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--indigo-600);background:#fff;
+    box-shadow:0 0 0 4px var(--indigo-100)}
+  form:has(#errEmail.show) #fEmail,form:has(#errMessage.show) #fMessage{border-color:var(--red)}
+  form:has(#errEmail.show) #fEmail:focus,form:has(#errMessage.show) #fMessage:focus{box-shadow:0 0 0 4px #fee2e2}
+  .err{display:none;color:var(--red);font-size:.87rem;font-weight:600;margin-top:6px}
+  .err::before{content:"●";font-size:.55rem;vertical-align:2px;margin-right:6px}
+  .err.show{display:block}
+  .cancelguide{display:none;background:var(--indigo-50);border:1px solid var(--indigo-200);
+    border-left:4px solid var(--indigo-600);border-radius:14px;padding:14px 16px;margin-top:12px;
+    font-size:.94rem;line-height:1.75;color:var(--indigo-900)}
+  .cancelguide.show{display:block}
+  .hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+  .turnstileWrap{display:none;margin-top:24px;min-height:65px}
+  .turnstileWrap.show{display:block}
+  .turnstileWrap .cf-turnstile{max-width:100%}
+  button#submitBtn{display:block;width:100%;margin-top:30px;border:0;border-radius:15px;padding:16px;
+    background:linear-gradient(140deg,var(--indigo-600),var(--indigo-800));color:#fff;
+    font-size:1.08rem;font-weight:800;letter-spacing:.02em;min-height:58px;
+    box-shadow:0 16px 32px -14px rgba(67,56,202,.85);transition:transform .15s,box-shadow .15s,opacity .15s}
+  button#submitBtn::after{content:" →";font-weight:800}
+  button#submitBtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 20px 38px -14px rgba(67,56,202,.9)}
+  button#submitBtn:active:not(:disabled){transform:translateY(0)}
+  button#submitBtn:disabled{opacity:.6;cursor:wait;box-shadow:none}
+  button#submitBtn:disabled::after{content:""}
+  button#submitBtn:disabled::before{content:"";display:inline-block;width:15px;height:15px;margin-right:10px;
+    vertical-align:-2px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;
+    animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .msg{display:none;border-radius:14px;padding:15px 17px;margin-top:20px;font-size:.95rem;line-height:1.75;font-weight:600}
+  .msg.show{display:block}
+  .msg.ok{background:var(--green-bg);border:1px solid #86efac;color:#14532d}
+  .msg.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+  .msg.ng{background:var(--red-bg);border:1px solid #fecaca;color:#7f1d1d}
+  .msg.ng::before{content:"! ";font-weight:800;color:var(--red)}
+  .msg.sending{background:var(--indigo-50);border:1px solid var(--indigo-200);color:var(--indigo-800)}
+/* langbtn-fix */
+@media(max-width:560px){.langbtn{flex:1 1 0!important;padding:7px 4px!important;font-size:.85rem!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="brandRow" id="brandLink" href="index.html" aria-label="JLPT合格ナビ トップへ">
+      <span class="brandMark" aria-hidden="true">JL</span>
+      <h1 class="brandName">JLPT合格ナビ</h1>
+      <span class="heroTag" aria-hidden="true">N5–N1</span>
+    </a>
+    <p class="heroTitle" data-i18n="subtitle"></p>
+  </div>
+</header>
+
+<div class="langbar" role="navigation" aria-label="Language">
+  <div class="wrap">
+    <span>Language / 言語：</span>
+    <button type="button" class="langbtn" data-setlang="ja">日本語</button>
+    <button type="button" class="langbtn" data-setlang="en">English</button>
+    <button type="button" class="langbtn" data-setlang="zh-tw">繁體中文</button>
+    <button type="button" class="langbtn" data-setlang="zh-cn">简体中文</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="card">
+      <h2 data-i18n="title"></h2>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="note" data-i18n="cancelNote"></div>
+
+      <form id="contactForm" novalidate>
+        <label for="fName"><span data-i18n="name"></span><span class="opt" data-i18n="optional"></span></label>
+        <input type="text" id="fName" name="name" maxlength="100" autocomplete="name">
+
+        <label for="fEmail"><span data-i18n="email"></span><span class="req" data-i18n="required"></span></label>
+        <input type="email" id="fEmail" name="email" maxlength="200" autocomplete="email" required>
+        <div class="err" id="errEmail" data-i18n="errEmail"></div>
+
+        <label for="fCategory"><span data-i18n="category"></span><span class="req" data-i18n="required"></span></label>
+        <select id="fCategory" name="category" required>
+          <option value="usage" data-i18n="catUsage"></option>
+          <option value="payment" data-i18n="catPayment"></option>
+          <option value="cancellation" data-i18n="catCancellation"></option>
+          <option value="question-error" data-i18n="catQuestionError"></option>
+          <option value="other" data-i18n="catOther"></option>
+        </select>
+        <div class="cancelguide" id="cancelGuide" data-i18n="cancelGuide"></div>
+        <div class="cancelguide" id="questionGuide" data-i18n="questionGuide"></div>
+
+        <label for="fMessage"><span data-i18n="message"></span><span class="req" data-i18n="required"></span></label>
+        <textarea id="fMessage" name="message" maxlength="5000" required></textarea>
+        <div class="err" id="errMessage" data-i18n="errMessage"></div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="fWebsite">Website</label>
+          <input type="text" id="fWebsite" name="hp_field_x" tabindex="-1" autocomplete="new-password">
+        </div>
+
+        <div class="turnstileWrap" id="turnstileWrap">
+          <div id="turnstileWidget"></div>
+          <div class="err" id="errTurnstile" data-i18n="errTurnstile"></div>
+        </div>
+
+        <button type="submit" id="submitBtn" data-i18n="submit"></button>
+        <div class="msg" id="resultMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="jlpt-terms.html" id="termsLink" data-i18n="termsLink"></a></p>
+  <p>© JLPT合格ナビ</p>
+</footer>
+
+<script>
+'use strict';
+/* 問い合わせフォーム送信先（Google Apps Script ウェブアプリURL）
+   Nikaiが jlpt-contact-gas.js をデプロイしてURLを渡したら、ここに設定する */
+const CONTACT_URL = 'https://script.google.com/macros/s/AKfycbzpxiUKbOMlQHEmo5g4-WshKuVRtzbXO-LobCjIE9fmmYd0nHUKAzUgMdTTIfZT2cEG/exec';
+
+/* Cloudflare Turnstile（スパム対策チェック、無料）
+   NikaiがCloudflareでTurnstileウィジェットを作り、Site Keyを
+   モカに渡したら、'' の中にそのSite Keyを貼る（公開してよいキー）。
+   Secret Keyはここには書かない（GASのスクリプトプロパティ
+   TURNSTILE_SECRET_KEY に設定する。手順は jlpt-contact-gas.js 冒頭）。
+   空の間はチェック欄なしで今まで通り送信できる。 */
+const TURNSTILE_SITE_KEY = '';
+
+const I18N = {
+  'ja': {
+    subtitle: 'お問い合わせ', pageTitle: 'お問い合わせ — JLPT合格ナビ',
+    title: 'お問い合わせフォーム',
+    lead: 'ご質問・ご相談はこちらからお送りください。返信は、入力されたメールアドレス宛にお送りします。返信まで数日かかる場合があります。',
+    cancelNote: '※解約はこのフォームでは受け付けていません。解約は必ずご自身で、Creemの購読管理ページから手続きしてください。フォームで連絡しても解約にはなりません。',
+    name: 'お名前', optional: '（任意）', required: '（必須）',
+    email: '返信用メールアドレス',
+    category: '種別',
+    catUsage: '使い方について',
+    catPayment: '決済について',
+    catCancellation: '解約について',
+    catQuestionError: '問題のミス報告',
+    catOther: 'その他',
+    questionGuide: '問題文・選択肢・正解が本文に自動で入っています。どこがどう間違っていると思うか、本文の最後に書き足して送ってください。',
+    cancelGuide: '解約はご自身での手続きが必要です。Creemから届いた領収書メール、またはCreemの購読管理ページから解約してください。期間の最終日の日本時間23:59までに解約すれば、次回分は課金されません。解約の方法が分からない場合のみ、その旨を本文に書いてお送りください。',
+    message: '本文',
+    errEmail: 'メールアドレスを正しく入力してください。',
+    errMessage: '本文を入力してください。',
+    errTurnstile: '「私はロボットではありません」の確認を完了してください。',
+    submit: '送信する', sending: '送信中です。少しお待ちください…',
+    okMsg: '送信しました。ありがとうございます。返信まで数日かかる場合があります。',
+    ngMsg: '送信できませんでした。時間をおいて、もう一度お試しください。',
+    notReadyMsg: '現在、フォームの準備中です。しばらくしてからもう一度お試しください。',
+    termsLink: '利用規約・返金ポリシー・プライバシーポリシー'
+  },
+  'en': {
+    subtitle: 'Contact', pageTitle: 'Contact — JLPT Goukaku Navi',
+    title: 'Contact form',
+    lead: 'Please send your questions or requests using this form. We will reply to the email address you enter. A reply may take a few days.',
+    cancelNote: 'Please note: cancellations are not accepted through this form. You must cancel your subscription yourself from your Creem subscription management page. Contacting us through this form does not cancel your subscription.',
+    name: 'Your name', optional: '(optional)', required: '(required)',
+    email: 'Email address for our reply',
+    category: 'Category',
+    catUsage: 'How to use the service',
+    catPayment: 'Payment',
+    catCancellation: 'Cancellation',
+    catQuestionError: 'Report an error in a question',
+    catOther: 'Other',
+    questionGuide: 'The question, its options, and the correct answer have been filled in for you below. Please add a note at the end of the message explaining what you think is wrong, then send it.',
+    cancelGuide: 'Cancellation must be done by you. Please cancel from the receipt email sent by Creem, or from your Creem subscription management page. If you cancel by 23:59 Japan time on the last day of your current period, you will not be charged for the next period. Only if you cannot find how to cancel, please describe that in the message below.',
+    message: 'Message',
+    errEmail: 'Please enter a valid email address.',
+    errMessage: 'Please enter your message.',
+    errTurnstile: 'Please complete the “I am not a robot” check.',
+    submit: 'Send', sending: 'Sending…',
+    okMsg: 'Your message has been sent. Thank you. A reply may take a few days.',
+    ngMsg: 'Your message could not be sent. Please wait a while and try again.',
+    notReadyMsg: 'This form is currently being prepared. Please try again later.',
+    termsLink: 'Terms of Service · Refund Policy · Privacy Policy'
+  },
+  'zh-tw': {
+    subtitle: '聯絡我們', pageTitle: '聯絡我們 — JLPT合格ナビ',
+    title: '聯絡表單',
+    lead: '如有任何問題或需求，請透過此表單與我們聯絡。我們將回覆至您填寫的電子郵件地址。回覆可能需要數天時間。',
+    cancelNote: '※本表單不受理取消訂閱。取消訂閱必須由您本人至 Creem 的訂閱管理頁面辦理。透過本表單聯絡並不代表已取消訂閱。',
+    name: '姓名', optional: '（選填）', required: '（必填）',
+    email: '回覆用電子郵件地址',
+    category: '類別',
+    catUsage: '使用方式',
+    catPayment: '付款問題',
+    catCancellation: '取消訂閱',
+    catQuestionError: '題目錯誤回報',
+    catOther: '其他',
+    questionGuide: '題目、選項與正確答案已自動填入下方訊息。請在訊息最後補充說明您認為哪裡有錯誤，再送出。',
+    cancelGuide: '取消訂閱必須由您本人辦理。請從 Creem 寄出的收據郵件，或 Creem 的訂閱管理頁面取消。只要在當期最後一天日本時間23:59（午夜12點之前）取消，就不會收取下一期的費用。若您找不到取消方式，請在下方訊息中說明。',
+    message: '訊息內容',
+    errEmail: '請正確填寫電子郵件地址。',
+    errMessage: '請填寫訊息內容。',
+    errTurnstile: '請完成「我不是機器人」的驗證。',
+    submit: '送出', sending: '傳送中…',
+    okMsg: '已送出，謝謝您。回覆可能需要數天時間。',
+    ngMsg: '無法送出。請稍候片刻後再試一次。',
+    notReadyMsg: '本表單目前準備中，請稍後再試。',
+    termsLink: '服務條款・退款政策・隱私權政策'
+  },
+  'zh-cn': {
+    subtitle: '联系我们', pageTitle: '联系我们 — JLPT合格ナビ',
+    title: '联系表单',
+    lead: '如有任何问题或需求，请通过此表单与我们联系。我们将回复至您填写的邮箱。回复可能需要数天时间。',
+    cancelNote: '※本表单不受理取消订阅。取消订阅必须由您本人到 Creem 的订阅管理页面办理。通过本表单联系并不代表已取消订阅。',
+    name: '姓名', optional: '（选填）', required: '（必填）',
+    email: '回复用邮箱',
+    category: '分类',
+    catUsage: '使用方法',
+    catPayment: '支付问题',
+    catCancellation: '取消订阅',
+    catQuestionError: '题目错误反馈',
+    catOther: '其他',
+    questionGuide: '题目、选项与正确答案已自动填入下方留言。请在留言最后补充说明您认为哪里有错误，再发送。',
+    cancelGuide: '取消订阅必须由您本人办理。请从 Creem 发送的收据邮件，或 Creem 的订阅管理页面取消。只要在当期最后一天日本时间23:59（北京时间22:59）前取消，就不会收取下一期的费用。如果您找不到取消方法，请在下方留言中说明。',
+    message: '留言内容',
+    errEmail: '请正确填写邮箱。',
+    errMessage: '请填写留言内容。',
+    errTurnstile: '请完成“我不是机器人”的验证。',
+    submit: '发送', sending: '发送中…',
+    okMsg: '已发送，谢谢您。回复可能需要数天时间。',
+    ngMsg: '无法发送。请稍等片刻后再试一次。',
+    notReadyMsg: '本表单目前正在准备中，请稍后再试。',
+    termsLink: '服务条款・退款政策・隐私政策'
+  }
+};
+
+let currentLang = 'ja';
+
+function detectLang() {
+  const nav = (navigator.language || 'ja').toLowerCase();
+  if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0 || nav.indexOf('hant') !== -1) return 'zh-tw';
+  if (nav.indexOf('zh') === 0) return 'zh-cn';
+  if (nav.indexOf('ja') === 0) return 'ja';
+  return 'en';
+}
+
+function normalizeLang(v) {
+  const s = String(v || '').toLowerCase();
+  if (s.indexOf('ja') === 0) return 'ja';
+  if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0 || s.indexOf('-hant') !== -1) return 'zh-tw';
+  if (s.indexOf('zh') === 0) return 'zh-cn';
+  if (s.indexOf('en') === 0) return 'en';
+  return null;
+}
+function setLang(lang, save) {
+  if (!I18N[lang]) lang = 'ja';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  if (dict.pageTitle) document.title = dict.pageTitle;
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('.langbtn').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-setlang') === lang);
+  });
+  const brand = document.getElementById('brandLink');
+  if (brand) brand.href = 'index.html?lang=' + encodeURIComponent(lang);
+  const terms = document.getElementById('termsLink');
+  if (terms) terms.href = 'jlpt-terms.html?lang=' + encodeURIComponent(lang);
+  if (save) {
+    try { localStorage.setItem('jlpt-lang', lang); } catch (e) {}
+    try { localStorage.setItem('jlpt-contact-lang', lang); } catch (e) {}
+  }
+}
+
+document.querySelectorAll('.langbtn').forEach(function (btn) {
+  btn.addEventListener('click', function () { setLang(btn.getAttribute('data-setlang'), true); });
+});
+
+const categoryEl = document.getElementById('fCategory');
+function updateCancelGuide() {
+  document.getElementById('cancelGuide').classList.toggle('show', categoryEl.value === 'cancellation');
+  document.getElementById('questionGuide').classList.toggle('show', categoryEl.value === 'question-error');
+}
+categoryEl.addEventListener('change', updateCancelGuide);
+
+function showMsg(text, state) {
+  const msg = document.getElementById('resultMsg');
+  msg.textContent = text;
+  msg.className = 'msg show ' + state;
+  try { msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+}
+
+/* ===== Turnstile（Site Key設定時のみ有効） ===== */
+let turnstileWidgetId = null;
+let turnstileToken = '';
+function initTurnstile() {
+  if (!String(TURNSTILE_SITE_KEY || '').trim()) return;
+  document.getElementById('turnstileWrap').classList.add('show');
+  const render = function () {
+    if (!window.turnstile || turnstileWidgetId !== null) return;
+    turnstileWidgetId = window.turnstile.render('#turnstileWidget', {
+      sitekey: TURNSTILE_SITE_KEY,
+      language: currentLang === 'zh-tw' ? 'zh-tw' : currentLang === 'zh-cn' ? 'zh-cn' : currentLang,
+      callback: function (token) {
+        turnstileToken = token;
+        document.getElementById('errTurnstile').classList.remove('show');
+      },
+      'expired-callback': function () { turnstileToken = ''; },
+      'error-callback': function () { turnstileToken = ''; }
+    });
+  };
+  if (window.turnstile) { render(); return; }
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async = true;
+  script.defer = true;
+  script.onload = render;
+  document.head.appendChild(script);
+}
+function resetTurnstile() {
+  turnstileToken = '';
+  if (window.turnstile && turnstileWidgetId !== null) {
+    try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+  }
+}
+
+let sendingNow = false;
+function sendContact(ev) {
+  if (ev) ev.preventDefault();
+  if (sendingNow) return;
+  const dict = I18N[currentLang];
+  const name = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const category = categoryEl.value;
+  const message = document.getElementById('fMessage').value.trim();
+  const honeypot = document.getElementById('fWebsite').value;
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('errEmail').classList.toggle('show', !emailOk);
+  document.getElementById('errMessage').classList.toggle('show', !message);
+  if (!emailOk || !message) return;
+
+  if (!CONTACT_URL) {
+    showMsg(dict.notReadyMsg, 'ng');
+    return;
+  }
+
+  const turnstileRequired = !!String(TURNSTILE_SITE_KEY || '').trim();
+  document.getElementById('errTurnstile').classList.toggle('show', turnstileRequired && !turnstileToken);
+  if (turnstileRequired && !turnstileToken) return;
+
+  sendingNow = true;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = dict.sending;
+  showMsg(dict.sending, 'sending');
+
+  const params = new URLSearchParams({
+    name: name, email: email, category: category,
+    message: message, lang: currentLang, website: honeypot,
+    turnstileToken: turnstileToken
+  });
+  const img = new Image();
+  let done = false;
+  const startedAt = Date.now();
+  const finish = function (ok) {
+    if (done) return;
+    const wait = 4000 - (Date.now() - startedAt);
+    if (wait > 0) { setTimeout(function () { finish(ok); }, wait); return; }
+    done = true;
+    if (ok) {
+      showMsg(dict.okMsg, 'ok');
+      document.getElementById('contactForm').reset();
+      updateCancelGuide();
+    } else {
+      showMsg(dict.ngMsg, 'ng');
+    }
+    btn.disabled = false;
+    btn.textContent = I18N[currentLang].submit;
+    sendingNow = false;
+    resetTurnstile(); // トークンは1回限りなので次回用にリセット
+  };
+  img.onload = function () { finish(true); };
+  img.onerror = function () { finish(true); }; // GASは画像を返さないため、送信自体は届いている
+  setTimeout(function () { finish(true); }, 4000);
+  img.src = CONTACT_URL + '?' + params.toString();
+}
+document.getElementById('contactForm').addEventListener('submit', sendContact);
+
+let savedLang = null;
+try { savedLang = normalizeLang(localStorage.getItem('jlpt-lang')) || normalizeLang(localStorage.getItem('jlpt-contact-lang')); } catch (e) {}
+let paramLang = null;
+try { paramLang = normalizeLang(new URLSearchParams(window.location.search).get('lang')); } catch (e) {}
+setLang(paramLang || savedLang || detectLang(), !!paramLang);
+/* 問題画面からのミス報告: URLパラメータでカテゴリと本文を自動入力する。
+   カテゴリは許可リストのみ、本文は value への代入のみ（HTMLとして解釈されない）。 */
+try {
+  const preParams = new URLSearchParams(window.location.search);
+  const preCategory = preParams.get('category');
+  const allowedCategories = ['usage', 'payment', 'cancellation', 'question-error', 'other'];
+  if (preCategory && allowedCategories.indexOf(preCategory) !== -1) {
+    categoryEl.value = preCategory;
+  }
+  const preMessage = preParams.get('message');
+  if (preMessage) {
+    document.getElementById('fMessage').value = String(preMessage).slice(0, 5000);
+  }
+} catch (e) {}
+updateCancelGuide();
+initTurnstile();
+</script>
+</body>
+</html>

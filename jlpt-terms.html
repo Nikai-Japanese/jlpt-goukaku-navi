@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms, Refund &amp; Privacy Policy — JLPT合格ナビ</title>
+<meta name="description" content="Terms of Service, Refund Policy, Privacy Policy and seller information for JLPT合格ナビ, a JLPT practice site (N5–N1).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%23008A4C' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='47' font-size='44' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='bold'%3E%E8%A6%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --indigo-950:#1e1b4b;--indigo-900:#312e81;--indigo-800:#3730a3;--indigo-700:#4338ca;
+    --indigo-600:#4f46e5;--indigo-500:#6366f1;--indigo-400:#818cf8;--indigo-200:#c7d2fe;
+    --indigo-100:#e0e7ff;--indigo-50:#eef2ff;
+    --ink:#171a2e;--slate-700:#3f445e;--slate-500:#6b708c;--slate-300:#c9ccdd;--line:#e4e6f2;
+    --bg:#f6f7fc;--card:#ffffff;--amber:#f59e0b;--amber-dark:#b45309;--amber-bg:#fffbeb;
+    --green:#15803d;--green-bg:#f0fdf4;--red:#dc2626;--red-bg:#fef2f2;
+    --shadow-sm:0 1px 2px rgba(30,27,75,.06),0 4px 14px rgba(30,27,75,.06);
+    --shadow-md:0 2px 4px rgba(30,27,75,.06),0 16px 40px -12px rgba(49,46,129,.22);
+    --shadow-lg:0 24px 60px -16px rgba(30,27,75,.35);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif;
+    color:var(--ink);line-height:1.7;font-size:16px;overflow-x:hidden;
+    background:
+      radial-gradient(820px 420px at 92% -60px,rgba(99,102,241,.13),transparent 62%),
+      radial-gradient(680px 380px at -8% 320px,rgba(129,140,248,.10),transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--indigo-200);color:var(--indigo-950)}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--indigo-400);outline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  @media(max-width:560px){.wrap{padding:0 18px}}
+
+  /* ===== hero header (same indigo treatment as the main site) ===== */
+  header.hero{position:relative;overflow:hidden;color:#fff;padding:30px 0 40px;background:
+      radial-gradient(900px 480px at 85% -10%,rgba(99,102,241,.30),transparent 60%),
+      radial-gradient(700px 420px at -10% 115%,rgba(129,140,248,.24),transparent 60%),
+      linear-gradient(160deg,var(--indigo-950) 0%,var(--indigo-900) 52%,var(--indigo-800) 100%)}
+  header.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgba(255,255,255,.14)}
+  .brandRow{display:flex;align-items:center;gap:12px}
+  a.brandRow{color:#fff;text-decoration:none}
+  a.brandRow:hover{text-decoration:none}
+  p,li,.note,.toc li{text-wrap:pretty;line-break:strict}
+  .brandMark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+    background:linear-gradient(140deg,var(--indigo-500),var(--indigo-700));
+    border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.02em;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.55)}
+  header.hero h1.brandName{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:.01em;line-height:1.3}
+  .heroTag{margin-left:auto;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);color:#fde68a;
+    border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .heroTitle{color:#fff;text-wrap:balance;margin:26px 0 6px;font-size:clamp(1.65rem,5vw,2.25rem);font-weight:800;line-height:1.3;letter-spacing:.01em;overflow-wrap:anywhere}
+  .heroSub{margin:0;color:var(--indigo-100);font-size:.98rem;line-height:1.7;overflow-wrap:anywhere}
+
+  /* ===== language bar ===== */
+  .langbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(30,27,75,.25)}
+  .langbar .wrap{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;min-height:58px}
+  @media(max-width:560px){
+    .langbar .wrap{gap:6px;padding:0 12px}
+    .langbar span{display:none}
+    .langbtn{flex:1 1 0;padding:7px 4px;font-size:.85rem;text-align:center}
+  }
+  .langbar span{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--slate-500);white-space:nowrap;margin-right:2px}
+  .langbtn{appearance:none;flex:0 0 auto;border:1.5px solid var(--slate-300);background:#fff;color:var(--slate-700);
+    padding:7px 16px;border-radius:999px;font-size:.9rem;font-weight:600;min-height:38px;white-space:nowrap;
+    transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
+  .langbtn:hover{border-color:var(--indigo-400);background:var(--indigo-50);color:var(--indigo-700)}
+  .langbtn.active{background:linear-gradient(140deg,var(--indigo-600),var(--indigo-800));border-color:var(--indigo-700);
+    color:#fff;font-weight:700;box-shadow:0 8px 18px -8px rgba(67,56,202,.75)}
+
+  main{padding:38px 0 56px}
+  @media(max-width:560px){main{padding:26px 0 44px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px;box-shadow:var(--shadow-md);overflow-wrap:break-word}
+  @media(min-width:700px){.card{padding:40px 44px}}
+  .note{background:linear-gradient(180deg,#fffdf4,var(--amber-bg));border:1px solid #fcd34d;
+    border-left:4px solid var(--amber);border-radius:14px;padding:14px 16px;font-size:.94rem;line-height:1.75;color:#713f12}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--slate-500);font-size:.85rem;text-align:center;line-height:1.8}
+  footer p{margin:4px 0}
+  footer a{color:var(--indigo-700);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline;text-underline-offset:3px}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+
+  .card{margin:0 0 22px;scroll-margin-top:78px}
+  .updated{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-sm);padding:14px 18px;margin:0 0 22px;
+    font-size:.88rem;color:var(--slate-500);line-height:1.75}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+    padding:22px 26px;margin:0 0 22px}
+  @media(max-width:560px){.toc{padding:20px 20px}}
+  .toc h2{margin:0 0 10px;font-size:1.05rem;font-weight:800;color:var(--ink)}
+  .toc h2::before{content:"";display:block;width:40px;height:4px;border-radius:999px;margin-bottom:12px;
+    background:linear-gradient(90deg,var(--indigo-500),var(--indigo-800))}
+  .toc ol{margin:0;padding-left:1.5em;color:var(--slate-500)}
+  .toc li{margin:3px 0;font-size:.95rem}
+  .toc a{display:inline-block;padding:3px 8px;border-radius:8px;font-weight:600}
+  .toc a:hover{background:var(--indigo-50);text-decoration:none}
+  h2{position:relative;font-size:clamp(1.3rem,4vw,1.6rem);font-weight:800;line-height:1.4;color:var(--ink);
+    margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);scroll-margin-top:78px}
+  h2::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:999px;
+    background:linear-gradient(90deg,var(--indigo-500),var(--indigo-800))}
+  .toc h2{border-bottom:none;padding-bottom:0}
+  .toc h2::after{display:none}
+  h3{font-size:1.05rem;font-weight:800;color:var(--indigo-800);margin:26px 0 7px;line-height:1.5;scroll-margin-top:78px}
+  p,li{font-size:.97rem;line-height:1.85;color:#2e324d}
+  p{margin:8px 0 12px}
+  strong{color:var(--ink)}
+  ul{padding-left:1.35em;margin:8px 0 14px}
+  li{margin:5px 0}
+  li::marker{color:var(--indigo-500)}
+  a{color:var(--indigo-700);overflow-wrap:anywhere;text-underline-offset:3px}
+  a:hover{color:var(--indigo-800)}
+  .note{margin:14px 0}
+  .note p{color:#713f12}
+  .ph{background:#fff1f2;border:1px dashed #e11d48;color:#9f1239;border-radius:6px;padding:1px 6px;font-weight:700;white-space:normal}
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0 8px;font-size:.94rem;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:13px 16px;text-align:left;vertical-align:top;overflow-wrap:break-word;line-height:1.8}
+  th{background:var(--indigo-50);color:var(--indigo-900);font-weight:800;width:30%;min-width:120px;
+    border-right:1px solid var(--line)}
+  td{background:#fff;color:#2e324d}
+  tr+tr th,tr+tr td{border-top:1px solid var(--line)}
+  @media(max-width:560px){
+    table{border:none;border-radius:0;overflow:visible}
+    th,td{display:block;width:100%}
+    th{border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:10px 14px}
+    td{border:1px solid var(--line);border-radius:0 0 12px 12px;margin-bottom:12px;padding:12px 14px}
+    tr+tr th,tr+tr td{border-top:1px solid var(--line)}
+    tr+tr td{border-top:none}
+  }
+  .contactbtn{display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(140deg,var(--indigo-600),var(--indigo-800));color:#fff;text-decoration:none;
+    font-weight:800;padding:14px 30px;border-radius:14px;margin:10px 0 6px;font-size:1rem;min-height:52px;
+    box-shadow:0 14px 28px -12px rgba(67,56,202,.8);transition:transform .15s,box-shadow .15s}
+  .contactbtn::after{content:"→";font-weight:800}
+  .contactbtn:hover{color:#fff;text-decoration:none;transform:translateY(-1px);
+    box-shadow:0 18px 34px -12px rgba(67,56,202,.85)}
+  [data-lang]{display:none}
+  [data-lang].show{display:block}
+  @media print{
+    .langbar{display:none}
+    header.hero{background:#fff;color:var(--ink);padding:16px 0}
+    .heroTitle{color:var(--ink)}
+    .heroSub{color:var(--slate-500)}
+    .card,.toc,.updated{box-shadow:none}
+    main{padding:16px 0}
+  }
+/* langbtn-fix */
+@media(max-width:560px){.langbtn{flex:1 1 0!important;padding:7px 4px!important;font-size:.85rem!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="brandRow" id="brandLink" href="index.html" aria-label="JLPT合格ナビ トップへ">
+      <span class="brandMark" aria-hidden="true">JL</span>
+      <h1 class="brandName">JLPT合格ナビ</h1>
+      <span class="heroTag" aria-hidden="true">N5–N1</span>
+    </a>
+    <p class="heroTitle">Terms of Service · Refund Policy · Privacy Policy · Seller Information · Contact</p>
+    <p class="heroSub">利用規約 · 返金ポリシー · プライバシーポリシー · 特定商取引法に準ずる表示 · お問い合わせ</p>
+  </div>
+</header>
+
+<div class="langbar" role="navigation" aria-label="Language">
+  <div class="wrap">
+    <span>Language / 言語：</span>
+    <button type="button" class="langbtn active" data-setlang="en">English</button>
+    <button type="button" class="langbtn" data-setlang="ja">日本語</button>
+    <button type="button" class="langbtn" data-setlang="zh-tw">繁體中文</button>
+    <button type="button" class="langbtn" data-setlang="zh-cn">简体中文</button>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<!-- ================= ENGLISH (authoritative) ================= -->
+<div data-lang="en" class="show">
+  <p class="updated">Last updated: December 30, 2026<br>
+  The English version is the authoritative text. Translations are provided for convenience; if there is any discrepancy, the English version prevails.</p>
+
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#en-tos">Terms of Service</a></li>
+      <li><a href="#en-refund">Refund Policy</a></li>
+      <li><a href="#en-privacy">Privacy Policy</a></li>
+      <li><a href="#en-seller">Seller Information (based on Japan's Act on Specified Commercial Transactions)</a></li>
+      <li><a href="#en-contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="en-tos">
+    <h2>1. Terms of Service</h2>
+
+    <h3>1.1 About this service</h3>
+    <p>“JLPT合格ナビ” (the “Service”) is an online practice site for learners preparing for the Japanese-Language Proficiency Test (JLPT), covering levels N5 to N1, with 1,000 practice questions per level (5,000 in total). The Service is operated by an individual seller (the “Operator”). Payments for the paid plan are processed by Creem, which acts as the Merchant of Record and handles payment processing and applicable tax collection/remittance on the Operator's behalf.</p>
+
+    <h3>1.2 Free and paid plans</h3>
+    <ul>
+      <li><strong>Free plan:</strong> up to 3 practice questions per level (N5–N1) per day may be used free of charge. The limit resets when the date changes.</li>
+      <li><strong>Paid plan:</strong> access to all practice questions at all levels, together with explanations for the questions. You can choose 5 to 100 questions per session.</li>
+    </ul>
+    <p>The content, number of questions, and features of each plan may be improved or changed as described in Section 1.8.</p>
+
+    <h3>1.3 Subscription fee and automatic renewal</h3>
+    <ul>
+      <li>The paid plan costs <strong>US$1.00 per month</strong>. Taxes (such as VAT, GST, or sales tax) may be added depending on your country or region, as calculated and collected by Creem as Merchant of Record. The final amount, including any tax, will be shown at checkout before you pay.</li>
+      <li><strong>The day you sign up is free until 24:00 JST (midnight at the end of that day).</strong> Whatever time of day you sign up, that calendar day is free of charge until 24:00 Japan Standard Time, paid-plan access is available from the moment you sign up, and charging begins on the following day. No charge is made on the signup day.</li>
+      <li><strong>Paid period:</strong> the first paid period begins on the day after you sign up and ends on the same day of the month in the following month. For example, if you sign up on January 10, the paid period runs from <strong>January 11 to February 10</strong>, regardless of whether the month has 30 or 31 days. If the following month has no such date (for example, you sign up on January 31), the period ends on the last day of the following month (February 28, or February 29 in a leap year). Each subsequent paid period begins on the day after the previous period ends and ends on the same day of the month as your signup day (or on the last day of that month if there is no such date).</li>
+      <li>The subscription <strong>renews automatically each month</strong> until you cancel. The first charge is processed on the first day of the first paid period (the day after signup), and each renewal charge is processed on the day after the current paid period ends (the first day of the next paid period); the exact processing time on that day may vary. All dates and times in these Terms are based on <strong>Japan Standard Time (JST, UTC+9)</strong>.</li>
+    </ul>
+
+    <h3>1.4 Cancellation</h3>
+    <ul>
+      <li>You may cancel your subscription <strong>at any time</strong>, but <strong>you must cancel it yourself</strong> through the subscription management page provided by Creem (accessible from your purchase confirmation email or your account). <strong>Cancellation cannot be made by contacting the Operator</strong> — sending us a message, including through the contact form, does not cancel your subscription. If you forget to cancel and a renewal charge is processed, that charge is not refundable.</li>
+      <li>If you cancel on the signup day (the free day), <strong>no charge will be made at all</strong>.</li>
+      <li><strong>Cancellation deadline:</strong> if you cancel by <strong>23:59 JST on the final day of the current paid period</strong>, the next renewal will not be charged. For example, if your paid period ends on February 10 and you cancel by 23:59 JST on February 10, you will not be charged for the period beginning February 11.</li>
+      <li>Even if you cancel partway through a paid period, the US$1.00 already paid for that period is <strong>not refunded</strong> (no pro-rated refund; see the Refund Policy), and you may continue to use the paid plan until 23:59 JST on the final day of that period.</li>
+    </ul>
+
+    <h3>1.5 Account use and prohibited conduct</h3>
+    <ul>
+      <li>Your account is for your personal use only. <strong>Sharing, lending, transferring, or reselling your account or login credentials to any other person is prohibited.</strong></li>
+      <li>You must not use the Service for any unlawful purpose, attempt to gain unauthorized access, interfere with the operation of the Service, or use automated tools to extract its content in bulk.</li>
+      <li>If we reasonably determine that an account is being shared or misused, we may suspend or terminate that account without refund.</li>
+    </ul>
+
+    <h3>1.6 Copyright</h3>
+    <p>All practice questions, explanations, text, design, and other content of the Service are the property of the Operator or its licensors and are protected by copyright and other intellectual property laws. You may use the content only for your own personal study. Reproducing, copying, distributing, publishing, selling, or otherwise using the questions or explanations beyond personal study — including posting them on websites, social media, or in teaching materials — is prohibited without the Operator's prior written permission.</p>
+
+    <h3>1.7 No affiliation with the official JLPT</h3>
+    <div class="note">
+      <p style="margin:0">This Service is an independent, unofficial study aid. It is <strong>not</strong> the official Japanese-Language Proficiency Test website, and it is not affiliated with, endorsed by, or sponsored by the Japan Foundation, Japan Educational Exchanges and Services (JEES), or any other official JLPT organization. “JLPT” and “Japanese-Language Proficiency Test” are trademarks of their respective owners. Practice questions in this Service are original materials created for study purposes; they are not official past exam questions, and using this Service does not guarantee that you will pass any examination. Even if you practice with this Service and do not pass, the Operator bears no responsibility whatsoever for the result.</p>
+    </div>
+
+    <h3>1.8 Changes to, suspension, or termination of the Service</h3>
+    <p>We may change, add, or remove content or features, or change the subscription price, in order to improve the Service. If we change the price, the new price will apply from a future renewal, and we will give reasonable advance notice (for example, on this site or by email) so that you can cancel before it takes effect if you wish. We may suspend or terminate the Service in whole or in part where necessary for maintenance, security, legal, or other reasonable reasons; if the Service is permanently terminated, paid access will continue until the end of the then-current paid period, or an appropriate refund will be considered for any period that cannot be provided.</p>
+
+    <h3>1.9 Disclaimer and limitation of liability</h3>
+    <p>The Service is provided “as is”. While we take care to keep questions and explanations accurate, we do not guarantee that the content is free of errors, that the Service will always be available without interruption, or that it is fit for any particular purpose, including passing any examination. To the maximum extent permitted by applicable law, the Operator's total liability arising from or relating to the Service is limited to the amount you paid for the Service in the one month preceding the event giving rise to the claim. Nothing in these Terms limits liability that cannot be limited under applicable law, including consumer protection law in your country of residence.</p>
+
+    <h3>1.10 Governing law</h3>
+    <p>These Terms are governed by the laws of Taiwan (Republic of China), without regard to conflict-of-laws principles, except where mandatory consumer protection laws of your country of residence provide otherwise.</p>
+
+    <h3>1.11 Contact</h3>
+    <p>For questions about these Terms, please contact us <a href="jlpt-contact.html">here</a>.</p>
+  </section>
+
+  <section class="card" id="en-refund">
+    <h2>2. Refund Policy</h2>
+    <ul>
+      <li><strong>Digital service — refunds in principle not available:</strong> Because the paid plan is a digital service that becomes available immediately after signup, and its content can be viewed and used right away, fees already paid are in principle <strong>non-refundable</strong>, including where you simply change your mind, do not use the Service during a paid period, or cancel partway through a paid period (the US$1.00 paid for that period is not refunded).</li>
+      <li><strong>Exceptions — please contact us:</strong> If you were charged twice for the same period (duplicate charge), or if a technical problem on our side prevented you from using the paid plan, please contact us <a href="jlpt-contact.html">here</a>. We will investigate and, where the problem is confirmed, arrange a refund or other appropriate remedy.</li>
+      <li><strong>Cancellation:</strong> You may cancel at any time, but you must do so yourself through the subscription management page provided by Creem; contacting the Operator does not cancel your subscription, and a renewal charge processed because you forgot to cancel is not refundable (see Section 1.4). If you cancel on the signup day (the free day), no charge is made at all. If you cancel by 23:59 JST on the final day of the current paid period, the next renewal is not charged (for example, canceling by 23:59 JST on February 10 means no charge for the period beginning February 11). Cancelling partway through a paid period does not refund the US$1.00 paid for that period and no pro-rated (partial-month) refund is made; you may use the paid plan until that period ends.</li>
+      <li><strong>How refunds are processed:</strong> Any approved refund is processed through <strong>Creem</strong>, the Merchant of Record, back to your original payment method. Processing times depend on Creem and your payment provider.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="en-privacy">
+    <h2>3. Privacy Policy</h2>
+    <h3>3.1 Information we collect</h3>
+    <ul>
+      <li><strong>Email address</strong> — used for account login, subscription management, and contacting you about the Service.</li>
+      <li><strong>Learning history</strong> — such as which questions you have answered and your results, used to provide the practice features (for example, showing your progress).</li>
+      <li><strong>Visit counter</strong> — we count the number of visits per day only. This counter does not collect personal information and does not identify individual visitors.</li>
+    </ul>
+    <h3>3.2 Payment information</h3>
+    <p>Payments are processed by <strong>Creem</strong> as Merchant of Record. Your card details and other payment information are handled by Creem and its payment providers; <strong>this site does not receive or store your card number or other payment credentials.</strong> Creem's handling of your information is governed by Creem's own privacy policy.</p>
+    <h3>3.3 How we use information; no sale or third-party provision</h3>
+    <p>We use the information above only to operate, maintain, and improve the Service and to respond to your inquiries. We do <strong>not</strong> sell your personal information, and we do not provide it to third parties, except where required by law or where necessary for payment processing through Creem as described above.</p>
+    <h3>3.4 Cookies and local storage</h3>
+    <p>The Service may use cookies and/or browser local storage to keep you logged in, remember your settings (such as language), and save learning progress on your device. You can delete cookies and local storage through your browser settings, but some features may then not work as expected.</p>
+    <h3>3.5 Access, correction, and deletion requests</h3>
+    <p>You may request access to, correction of, or deletion of your personal information (including deletion of your account) by contacting us <a href="jlpt-contact.html">here</a>. We will respond within a reasonable period after verifying your identity.</p>
+    <h3>3.6 Changes to this policy</h3>
+    <p>We may update this Privacy Policy as needed. Material changes will be announced on this page, and the “Last updated” date at the top will be revised.</p>
+  </section>
+
+  <section class="card" id="en-seller">
+    <h2>4. Seller Information</h2>
+    <p>The following information is provided in accordance with the spirit of Japan's Act on Specified Commercial Transactions (特定商取引法に準ずる表示).</p>
+    <table>
+      <tr><th>Seller</th><td>JLPT Goukaku Navi Office (individual seller)</td></tr>
+      <tr><th>Address</th><td>The seller's address will be disclosed without delay upon request made through the contact form <a href="jlpt-contact.html">here</a>.</td></tr>
+      <tr><th>Contact</th><td>Please contact us through the contact form <a href="jlpt-contact.html">here</a>.<br>Phone number: will be disclosed without delay upon request made through the contact form.</td></tr>
+      <tr><th>Product / Service</th><td>JLPT合格ナビ — online JLPT practice service (N5–N1). Free plan: up to 3 questions per level per day (the limit resets when the date changes). Paid plan: all questions with explanations (5 to 100 questions per session).</td></tr>
+      <tr><th>Price</th><td><strong>US$1.00 per month</strong> for the paid plan. Taxes may be added depending on your country or region, as calculated by Creem (Merchant of Record); the total including tax is shown at checkout. No other fees are charged by the Operator.</td></tr>
+      <tr><th>Payment method &amp; timing</th><td>Payment is made through Creem (Merchant of Record) using the payment methods offered at checkout. <strong>The signup day is free until 24:00 JST (midnight at the end of that day), whatever time you sign up, and charging begins on the following day.</strong> The first paid period begins on the day after signup and ends on the same day of the month in the following month (for example, signing up on January 10 gives a paid period of January 11 to February 10; if the following month has no such date, the period ends on its last day). The first charge is processed on the first day of the first paid period, and the subscription then renews automatically each month, with each renewal charge processed on the day after the current paid period ends, until canceled. All dates and times are based on Japan Standard Time (JST, UTC+9).</td></tr>
+      <tr><th>Delivery / provision timing</th><td>Access to the paid plan is available <strong>immediately after signup</strong> (the signup day is free; the first paid period begins the following day), online through this site. No physical goods are shipped.</td></tr>
+      <tr><th>Cancellation &amp; returns</th><td>You may cancel at any time, but you must do so yourself through the subscription management page provided by Creem; contacting the Operator does not cancel your subscription, and a renewal charge processed because you forgot to cancel is not refundable. If you cancel on the signup day, no charge is made at all. If you cancel by <strong>23:59 JST on the final day of the current paid period</strong>, the next renewal will not be charged (for example, canceling by 23:59 JST on February 10 means no charge for the period beginning February 11). You may continue to use the paid plan until the end of the current paid period. Because this is a digital service available immediately, refunds are in principle not available, and canceling partway through a paid period does not refund the US$1.00 paid for that period, except in cases such as duplicate charges or technical problems preventing use — see the Refund Policy above. No pro-rated refunds.</td></tr>
+      <tr><th>Operating environment</th><td>A device with an internet connection and a modern web browser.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="en-contact">
+    <h2>5. Contact</h2>
+    <p>If you have a question about the Service, your subscription, a charge, or anything else, please contact us through the contact form below. This is the way to reach the Operator personally.</p>
+    <p><a class="contactbtn" href="jlpt-contact.html">Contact form</a></p>
+    <ul>
+      <li><strong>Replies:</strong> we will reply to the email address you enter in the contact form. Please make sure the address is correct, as we cannot reply if it is wrong.</li>
+      <li><strong>Response time:</strong> it may take a few days for us to reply. Thank you for your patience.</li>
+      <li><strong>Cancellation:</strong> cancellations are <strong>not</strong> accepted through the contact form. To cancel, please do so yourself through the subscription management page provided by Creem (see Section 1.4). Sending a message through the form does not cancel your subscription.</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ================= 日本語 ================= -->
+<div data-lang="ja">
+  <p class="updated">最終更新日：2026年12月30日<br>
+  本規約は英語版を正文とします。日本語版は便宜のための翻訳であり、英語版と異なる場合は英語版が優先します。</p>
+
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#ja-tos">利用規約</a></li>
+      <li><a href="#ja-refund">返金ポリシー</a></li>
+      <li><a href="#ja-privacy">プライバシーポリシー</a></li>
+      <li><a href="#ja-seller">特定商取引法に準ずる表示</a></li>
+      <li><a href="#ja-contact">お問い合わせ</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="ja-tos">
+    <h2>1. 利用規約</h2>
+
+    <h3>1.1 サービス内容</h3>
+    <p>「JLPT合格ナビ」（以下「本サービス」）は、日本語能力試験（JLPT）のN5〜N1各レベル1,000問・合計5,000問の練習問題を提供するオンライン学習サイトです。本サービスは個人の販売者（以下「運営者」）が運営し、有料プランの決済は、Merchant of Record（販売記録上の販売者）として決済処理および適用される税金の徴収・納付を代行するCreemを通じて行われます。</p>
+
+    <h3>1.2 無料プランと有料プランの範囲</h3>
+    <ul>
+      <li><strong>無料プラン：</strong>N5〜N1の各レベル1日3問まで無料で利用できます。日付が変わるとリセットされます。</li>
+      <li><strong>有料プラン：</strong>全レベルの全問題と、各問題の解説を利用できます。1回に5〜100問を選べます。</li>
+    </ul>
+    <p>各プランの内容・問題数・機能は、1.8に従って改善・変更される場合があります。</p>
+
+    <h3>1.3 月額料金と自動更新</h3>
+    <ul>
+      <li>有料プランの料金は<strong>月額US$1.00</strong>です。お住まいの国・地域により、VAT・GST・売上税等の税金が加算される場合があります。税額の計算・徴収はMerchant of RecordであるCreemが行い、税込みの最終金額はお支払い前に決済画面に表示されます。</li>
+      <li><strong>申し込んだ日は、その日の深夜24時（日本時間）まで無料です。</strong>申し込み時刻が何時でも、その日は深夜24時（日本時間）まで料金がかからず、申し込み後直ちに有料プランを利用できます。課金は翌日から始まります。</li>
+      <li><strong>有料期間：</strong>最初の有料期間は申し込みの翌日から始まり、翌月の同じ日付までです。例えば1月10日に申し込んだ場合、有料期間は<strong>1月11日から2月10日まで</strong>です。その月が30日でも31日でも関係ありません。翌月に同じ日付がない場合（例えば1月31日に申し込んだ場合）は、翌月の末日までとなります（2月28日、うるう年は2月29日）。その後の有料期間は、前期間の終了日の翌日から始まり、申し込み日と同じ日付の日までです（その日付がない月はその月の末日まで）。</li>
+      <li>有料プランは解約するまで<strong>毎月自動的に更新</strong>されます。初回の請求は最初の有料期間の初日（申し込みの翌日）に処理され、更新時の請求は現在の有料期間の終了日の翌日（次期間の初日）に処理されます。処理される時刻はその日の中で前後する場合があります。本規約における日付・時刻はすべて<strong>日本時間（JST、UTC+9）</strong>を基準とします。</li>
+    </ul>
+
+    <h3>1.4 解約</h3>
+    <ul>
+      <li>有料プランは<strong>いつでも解約</strong>できますが、<strong>解約は必ずご自身で</strong>、Creemが提供する購読管理ページ（購入確認メールやアカウントからアクセスできます）から手続きしてください。<strong>解約は運営者への連絡では行えません。</strong>問い合わせフォーム等で運営者に連絡しても解約にはなりません。解約し忘れて更新分が課金された場合、その課金は返金の対象にはなりません。</li>
+      <li>申し込み日（無料の日）に解約した場合、<strong>請求は一切行われません</strong>。</li>
+      <li><strong>解約期限：</strong>現在の有料期間の最終日の<strong>日本時間23:59まで</strong>に解約すれば、次回更新分は課金されません。例えば有料期間が2月10日までで、2月10日23:59（日本時間）までに解約すれば、2月11日から始まる期間分は課金されません。</li>
+      <li>有料期間の途中で解約しても、その期間分としてすでにお支払い済みのUS$1.00は<strong>返金されません</strong>（日割り返金も行いません。返金ポリシー参照）。その期間の最終日の日本時間23:59までは有料プランを引き続き利用できます。</li>
+    </ul>
+
+    <h3>1.5 アカウントの利用と禁止事項</h3>
+    <ul>
+      <li>アカウントはご本人のみが利用できます。<strong>アカウントやログイン情報の共有・貸与・譲渡・転売は禁止します。</strong></li>
+      <li>本サービスを違法な目的で利用すること、不正アクセスを試みること、本サービスの運営を妨害すること、自動化ツールでコンテンツを一括抽出することは禁止します。</li>
+      <li>アカウントの共有や不正利用が合理的に認められる場合、返金なくアカウントを停止・終了することがあります。</li>
+    </ul>
+
+    <h3>1.6 著作権</h3>
+    <p>本サービスの練習問題・解説・文章・デザインその他一切のコンテンツは、運営者またはそのライセンサーに帰属し、著作権その他の知的財産権により保護されています。コンテンツはご自身の学習目的でのみ利用できます。運営者の事前の書面による許可なく、問題や解説を複製・配布・公開・販売すること（ウェブサイト、SNS、教材への掲載を含みます）は禁止します。</p>
+
+    <h3>1.7 JLPT公式とは無関係であること</h3>
+    <div class="note">
+      <p style="margin:0">本サービスは独立した非公式の学習支援サービスであり、<strong>日本語能力試験の公式サイトではありません</strong>。国際交流基金、日本国際教育支援協会（JEES）その他JLPTの公式機関とは一切関係がなく、それらの承認・後援も受けていません。「JLPT」および「日本語能力試験」は各権利者の商標です。本サービスの問題は学習用に作成されたオリジナルであり、公式の過去問題ではありません。本サービスで練習したからといって試験に合格するわけではなく、合格が保証されるものではありません。合格しなかった場合でも、運営者は一切責任を負いません。</p>
+    </div>
+
+    <h3>1.8 サービスの変更・停止・終了</h3>
+    <p>運営者は、サービスの改善のため、コンテンツや機能の変更・追加・削除、または料金の変更を行うことがあります。料金を変更する場合、新料金は将来の更新から適用され、希望すれば適用前に解約できるよう、合理的な期間をもって事前に告知します（本サイトまたはメール等）。保守・セキュリティ・法令その他合理的な理由により、本サービスの全部または一部を停止・終了することがあります。本サービスを恒久的に終了する場合、有料プランはその時点の有料期間の終了まで利用できるようにするか、提供できない期間について適切な返金を検討します。</p>
+
+    <h3>1.9 免責と責任制限</h3>
+    <p>本サービスは現状有姿で提供されます。問題・解説の正確さには配慮しますが、内容に誤りがないこと、本サービスが中断なく利用できること、試験合格を含む特定の目的に適合することは保証しません。適用法令で認められる最大限の範囲において、本サービスに関して運営者が負う責任の総額は、請求の原因となった事象の前1か月間に利用者が本サービスに支払った金額を上限とします。ただし、お住まいの国の消費者保護法など、法令上制限できない責任はこの限りではありません。</p>
+
+    <h3>1.10 準拠法</h3>
+    <p>本規約は、台湾（中華民国）の法令に準拠します。ただし、お住まいの国の強行的な消費者保護法が別途適用される場合はその限りではありません。</p>
+
+    <h3>1.11 お問い合わせ</h3>
+    <p>本規約に関するお問い合わせは、<a href="jlpt-contact.html">こちらから</a>お願いします。</p>
+  </section>
+
+  <section class="card" id="ja-refund">
+    <h2>2. 返金ポリシー</h2>
+    <ul>
+      <li><strong>デジタルサービスの性質上、原則返金不可：</strong>有料プランは申し込み後直ちに利用可能となり、その内容をすぐに閲覧・利用できるデジタルサービスであるため、すでにお支払い済みの料金は原則として<strong>返金できません</strong>。気が変わった場合、有料期間中に利用しなかった場合、有料期間の途中で解約した場合（その期間分のUS$1.00は返金されません）も同様です。</li>
+      <li><strong>例外（ご相談ください）：</strong>同じ期間について二重に課金された場合、または運営者側の技術的問題により有料プランを利用できなかった場合は、<a href="jlpt-contact.html">こちらから</a>ご連絡ください。確認のうえ、問題が認められれば返金その他適切な対応を行います。</li>
+      <li><strong>解約について：</strong>いつでも解約できますが、解約は必ずご自身でCreemの購読管理ページから手続きしてください。運営者への連絡では解約にならず、解約し忘れによる更新課金は返金の対象にはなりません（1.4参照）。申し込み日（無料の日）に解約すれば請求は一切行われません。現在の有料期間の最終日の日本時間23:59までに解約すれば次回更新分は課金されません（例えば2月10日23:59までに解約すれば、2月11日から始まる期間分は課金されません）。有料期間の途中で解約しても、その期間分のUS$1.00は返金されず、日割り返金も行いません。その期間の終了までは有料プランを利用できます。</li>
+      <li><strong>返金方法：</strong>承認された返金は、Merchant of Recordである<strong>Creem</strong>を通じて、元のお支払い方法へ返金されます。処理にかかる日数はCreemおよび決済事業者により異なります。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="ja-privacy">
+    <h2>3. プライバシーポリシー</h2>
+    <h3>3.1 取得する情報</h3>
+    <ul>
+      <li><strong>メールアドレス</strong>——アカウントへのログイン、購読の管理、本サービスに関する連絡のために利用します。</li>
+      <li><strong>学習履歴</strong>——回答した問題やその結果など。学習の進捗表示など、練習機能の提供のために利用します。</li>
+      <li><strong>訪問カウンター</strong>——日別の訪問回数のみを数えます。個人情報は取得せず、訪問者個人を特定するものではありません。</li>
+    </ul>
+    <h3>3.2 決済情報</h3>
+    <p>決済はMerchant of Recordである<strong>Creem</strong>が処理します。カード情報その他の決済情報はCreemおよびその決済事業者が取り扱い、<strong>当サイトがカード番号等の決済情報を受領・保持することはありません</strong>。Creemによる情報の取扱いはCreemのプライバシーポリシーに従います。</p>
+    <h3>3.3 利用目的と第三者提供</h3>
+    <p>上記の情報は、本サービスの運営・維持・改善およびお問い合わせへの対応のためにのみ利用します。個人情報を販売することはなく、法令により求められる場合、または上記のCreemを通じた決済処理に必要な場合を除き、第三者に提供しません。</p>
+    <h3>3.4 Cookieとローカルストレージ</h3>
+    <p>本サービスは、ログイン状態の維持、設定（言語など）の記憶、お使いの端末への学習進捗の保存のために、Cookieおよび／またはブラウザのローカルストレージを利用する場合があります。これらはブラウザの設定で削除できますが、その場合一部の機能が正常に動作しないことがあります。</p>
+    <h3>3.5 開示・訂正・削除の請求</h3>
+    <p>個人情報の開示・訂正・削除（アカウントの削除を含みます）は、<a href="jlpt-contact.html">こちらから</a>ご連絡ください。本人確認のうえ、合理的な期間内に対応します。</p>
+    <h3>3.6 本ポリシーの変更</h3>
+    <p>必要に応じて本プライバシーポリシーを更新することがあります。重要な変更は本ページで告知し、上部の最終更新日を改めます。</p>
+  </section>
+
+  <section class="card" id="ja-seller">
+    <h2>4. 特定商取引法に準ずる表示</h2>
+    <p>特定商取引法の趣旨に準じて、販売者情報を以下のとおり表示します。</p>
+    <table>
+      <tr><th>販売者</th><td>JLPT合格ナビ運営事務局（個人）</td></tr>
+      <tr><th>所在地</th><td>請求があった場合に遅滞なく開示します。請求は問い合わせフォーム<a href="jlpt-contact.html">こちらから</a>お願いします。</td></tr>
+      <tr><th>連絡先</th><td>お問い合わせは<a href="jlpt-contact.html">こちらから</a>お願いします。<br>電話番号：請求があった場合に遅滞なく開示します（請求は問い合わせフォームからお願いします）。</td></tr>
+      <tr><th>商品・サービス</th><td>JLPT合格ナビ——JLPT（N5〜N1）オンライン練習サービス。無料プランは各レベル1日3問まで（日付が変わるとリセット）、有料プランは全問題＋解説（1回に5〜100問）。</td></tr>
+      <tr><th>価格</th><td>有料プラン<strong>月額US$1.00</strong>。お住まいの国・地域により、Creem（Merchant of Record）が計算する税金が加算される場合があります。税込み総額は決済画面に表示されます。運営者が請求するその他の費用はありません。</td></tr>
+      <tr><th>支払方法・支払時期</th><td>Creem（Merchant of Record）を通じ、決済画面で提示される支払方法でお支払いいただきます。<strong>申し込み日は、その日の深夜24時（日本時間）まで無料です。申し込み時刻が何時でも、課金は翌日から始まります。</strong>最初の有料期間は申し込みの翌日から翌月の同じ日付までです（例えば1月10日申し込みの場合、1月11日から2月10日まで。翌月に同じ日付がない場合は翌月の末日まで）。初回の請求は最初の有料期間の初日に処理され、その後は解約するまで毎月自動的に更新され、更新時の請求は現在の有料期間の終了日の翌日に処理されます。日付・時刻は日本時間（JST、UTC+9）を基準とします。</td></tr>
+      <tr><th>提供時期</th><td>申し込み後<strong>直ちに</strong>本サイト上で有料プランを利用できます（申し込み日は無料、最初の有料期間は翌日から）。物品の発送はありません。</td></tr>
+      <tr><th>解約・返品条件</th><td>いつでも解約できますが、解約は必ずご自身でCreemの購読管理ページから手続きしてください。運営者への連絡では解約にならず、解約し忘れによる更新課金は返金の対象にはなりません。申し込み日に解約すれば請求は一切行われません。現在の有料期間の最終日の<strong>日本時間23:59まで</strong>に解約すれば次回更新分は課金されません（例えば2月10日23:59までに解約すれば、2月11日から始まる期間分は課金されません）。現在の有料期間の終了までは引き続き利用できます。直ちに利用可能なデジタルサービスのため返金は原則不可で、有料期間の途中で解約してもその期間分のUS$1.00は返金されません。ただし二重課金や、技術的問題で利用できない場合は上記返金ポリシーに従ってご相談ください。日割り返金はありません。</td></tr>
+      <tr><th>動作環境</th><td>インターネット接続と最新のウェブブラウザを備えた端末。</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="ja-contact">
+    <h2>5. お問い合わせ</h2>
+    <p>本サービスや有料プラン、課金などについてご質問がある場合は、以下の問い合わせフォームからご連絡ください。運営者に直接連絡できる窓口です。</p>
+    <p><a class="contactbtn" href="jlpt-contact.html">問い合わせフォームはこちら</a></p>
+    <ul>
+      <li><strong>返信について：</strong>フォームに入力されたメールアドレス宛に返信します。アドレスが間違っていると返信できませんので、正しく入力してください。</li>
+      <li><strong>返信までの期間：</strong>返信まで数日かかる場合があります。あらかじめご了承ください。</li>
+      <li><strong>解約について：</strong>解約は問い合わせフォームでは受け付けていません。解約は必ずご自身で、Creemの購読管理ページから手続きしてください（1.4参照）。フォームから連絡しても解約にはなりません。</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ================= 繁體中文 ================= -->
+<div data-lang="zh-tw">
+  <p class="updated">最後更新日期：2026年12月30日<br>
+  本條款以英文版為正式文本。繁體中文版僅為方便閱讀之翻譯，如與英文版有任何不一致，以英文版為準。</p>
+
+  <nav class="toc" aria-label="目錄">
+    <h2>目錄</h2>
+    <ol>
+      <li><a href="#tw-tos">服務條款</a></li>
+      <li><a href="#tw-refund">退款政策</a></li>
+      <li><a href="#tw-privacy">隱私權政策</a></li>
+      <li><a href="#tw-seller">賣家資訊（參照日本《特定商取引法》之表示）</a></li>
+      <li><a href="#tw-contact">聯絡我們</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="tw-tos">
+    <h2>1. 服務條款</h2>
+
+    <h3>1.1 服務內容</h3>
+    <p>「JLPT合格ナビ」（以下稱「本服務」）是為準備日本語能力試驗（JLPT）的學習者提供的線上練習網站，涵蓋 N5 至 N1，每個級別 1,000 題、合計 5,000 題練習題。本服務由個人賣家（以下稱「營運者」）經營，付費方案的付款由 Creem 處理；Creem 以 Merchant of Record（銷售紀錄上的賣家）身分，代為處理付款及適用的稅金收取與申報。</p>
+
+    <h3>1.2 免費方案與付費方案</h3>
+    <ul>
+      <li><strong>免費方案：</strong>N5～N1 每個級別每天最多可免費使用 3 題。日期變更後即重置。</li>
+      <li><strong>付費方案：</strong>可使用所有級別的全部題目及每題的解析。每次可選擇 5～100 題。</li>
+    </ul>
+    <p>各方案的內容、題數與功能，可能依第 1.8 條進行改善或變更。</p>
+
+    <h3>1.3 月費與自動續訂</h3>
+    <ul>
+      <li>付費方案費用為<strong>每月 US$1.00</strong>。依您所在國家或地區的不同，可能另加 VAT、GST 或銷售稅等稅金；稅額由 Merchant of Record 的 Creem 計算並收取，含稅的最終金額會在付款前的結帳頁面顯示。</li>
+      <li><strong>申辦當天免費至該日午夜12點（日本時間）為止。</strong>無論您在當天什麼時間申辦，該日均免費至午夜12點（日本時間），且申辦後即可立即使用付費方案。扣款自隔天起開始。</li>
+      <li><strong>付費期間：</strong>第一個付費期間自申辦隔天起，至次月同一日期止。例如1月10日申辦，付費期間為<strong>1月11日至2月10日</strong>，無論該月為30天或31天均相同。如次月無該日期（例如1月31日申辦），則至次月最後一天止（2月28日，閏年為2月29日）。其後每個付費期間自前一期間結束之隔天起，至與申辦日相同日期之日止（該月無該日期時，至該月最後一天止）。</li>
+      <li>訂閱在您取消之前將<strong>每月自動續訂</strong>。首次扣款於第一個付費期間的第一天（申辦隔天）處理，續訂扣款於目前付費期間結束之隔天（下一期間的第一天）處理；當天實際處理時間可能有所前後。本條款所載日期與時間均以<strong>日本標準時間（JST，UTC+9）</strong>為準。</li>
+    </ul>
+
+    <h3>1.4 取消訂閱</h3>
+    <ul>
+      <li>您可以<strong>隨時取消</strong>訂閱，但<strong>必須由您本人自行</strong>透過 Creem 提供的訂閱管理頁面（可由購買確認信或帳號進入）辦理。<strong>取消訂閱無法透過聯絡營運者辦理</strong>——即使透過聯絡表單等方式與我們聯絡，也不構成取消。如因忘記取消而被收取續訂費用，該費用不予退款。</li>
+      <li>如於申辦當天（免費日）取消，<strong>將完全不予扣款</strong>。</li>
+      <li><strong>取消期限：</strong>如於目前付費期間最後一天的<strong>日本時間23:59（含）前</strong>取消，下一次續訂將不予扣款。例如付費期間至2月10日止，如於日本標準時間2月10日23:59（含）前取消，2月11日起之期間將不予扣款。</li>
+      <li>即使於付費期間中途取消，該期間已支付之US$1.00亦<strong>不予退款</strong>（亦不按比例退款，請參閱退款政策），且您可使用付費方案至該期間最後一天的日本時間23:59止。</li>
+    </ul>
+
+    <h3>1.5 帳號使用與禁止事項</h3>
+    <ul>
+      <li>您的帳號僅供您本人使用。<strong>禁止與他人共用、出借、轉讓或轉售您的帳號或登入資訊。</strong></li>
+      <li>您不得將本服務用於任何違法目的，不得試圖未經授權存取、干擾本服務運作，或使用自動化工具大量擷取其內容。</li>
+      <li>如我們合理認定帳號有共用或濫用情形，得暫停或終止該帳號，且不予退款。</li>
+    </ul>
+
+    <h3>1.6 著作權</h3>
+    <p>本服務的所有練習題、解析、文字、設計及其他內容，均屬營運者或其授權人所有，受著作權及其他智慧財產權法律保護。您僅得將內容用於個人學習。未經營運者事前書面許可，禁止複製、散布、公開、販售題目或解析，或將其用於個人學習以外之用途，包括張貼於網站、社群媒體或教材之中。</p>
+
+    <h3>1.7 與 JLPT 官方無關之聲明</h3>
+    <div class="note">
+      <p style="margin:0">本服務為獨立、非官方的學習輔助服務，<strong>並非日本語能力試驗的官方網站</strong>，與國際交流基金、日本國際教育支援協會（JEES）或任何其他 JLPT 官方機構均無隸屬關係，亦未獲得其背書或贊助。「JLPT」與「日本語能力試驗」為其各自權利人之商標。本服務的練習題為學習目的原創之教材，並非官方歷屆試題；使用本服務練習並不代表一定能通過考試，本服務不保證合格。即使未通過考試，營運者亦不負任何責任。</p>
+    </div>
+
+    <h3>1.8 服務之變更、暫停或終止</h3>
+    <p>為改善服務，我們可能變更、新增或移除內容或功能，或調整訂閱價格。如調整價格，新價格將自未來的續訂起適用，我們會給予合理的提前通知（例如於本網站公告或以電子郵件通知），以便您如有意願可在生效前取消。基於維護、資安、法律或其他合理事由，我們得全部或部分暫停或終止本服務；如本服務永久終止，付費使用將持續至當時付費期間結束，或就無法提供之期間考慮適當退款。</p>
+
+    <h3>1.9 免責聲明與責任限制</h3>
+    <p>本服務以「現況」提供。我們雖致力確保題目與解析的正確性，但不保證內容完全無誤、本服務永不中斷，或適合任何特定目的（包括通過任何考試）。在適用法律允許的最大範圍內，營運者因本服務所負之總責任，以引發請求之事件前一個月內您為本服務支付之金額為上限。本條款不限制依適用法律（包括您居住國之消費者保護法）不得限制之責任。</p>
+
+    <h3>1.10 準據法</h3>
+    <p>本條款以台灣（中華民國）之法律為準據法，不適用其法律衝突原則；但您居住國強制性消費者保護法另有規定者，不在此限。</p>
+
+    <h3>1.11 聯絡方式</h3>
+    <p>如對本條款有任何疑問，請<a href="jlpt-contact.html">由此聯絡我們</a>。</p>
+  </section>
+
+  <section class="card" id="tw-refund">
+    <h2>2. 退款政策</h2>
+    <ul>
+      <li><strong>數位服務性質，原則上不予退款：</strong>付費方案為申辦後立即開通、內容可馬上閱覽使用的數位服務，因此已支付之費用原則上<strong>不予退款</strong>，包括單純改變主意、在付費期間內未使用本服務，或於付費期間中途取消之情形（該期間之US$1.00不予退款）。</li>
+      <li><strong>例外情形——請與我們聯絡：</strong>如同一期間被重複扣款，或因我們這邊的技術問題導致您無法使用付費方案，請<a href="jlpt-contact.html">由此聯絡我們</a>。我們將進行調查，如確認屬實，將安排退款或其他適當處理。</li>
+      <li><strong>取消訂閱：</strong>您可以隨時取消，但必須由您本人自行透過 Creem 的訂閱管理頁面辦理；聯絡營運者不構成取消，因忘記取消而收取的續訂費用不予退款（請參閱第 1.4 條）。如於申辦當天（免費日）取消，將完全不予扣款。如於目前付費期間最後一天的日本時間23:59（含）前取消，下一次續訂將不予扣款（例如於2月10日23:59（含）前取消，2月11日起之期間將不予扣款）。於付費期間中途取消，該期間之US$1.00不予退款，亦不按比例退款；您可使用付費方案至該期間結束。</li>
+      <li><strong>退款處理方式：</strong>經核准之退款，將透過 Merchant of Record 的 <strong>Creem</strong> 退回您原本的付款方式。處理時間視 Creem 與您的付款機構而定。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="tw-privacy">
+    <h2>3. 隱私權政策</h2>
+    <h3>3.1 我們蒐集的資訊</h3>
+    <ul>
+      <li><strong>電子郵件地址</strong>——用於帳號登入、訂閱管理，以及與您聯絡本服務相關事項。</li>
+      <li><strong>學習紀錄</strong>——例如您作答過的題目與結果，用於提供練習功能（例如顯示學習進度）。</li>
+      <li><strong>造訪計數器</strong>——僅計算每日造訪次數。此計數器不蒐集個人資料，亦無法識別個別訪客。</li>
+    </ul>
+    <h3>3.2 付款資訊</h3>
+    <p>付款由 Merchant of Record 的 <strong>Creem</strong> 處理。您的卡片資料及其他付款資訊由 Creem 及其付款服務商處理；<strong>本網站不會接收或保存您的卡號或其他付款憑證</strong>。Creem 對您資訊的處理，依 Creem 自身的隱私權政策辦理。</p>
+    <h3>3.3 資訊使用與第三方提供</h3>
+    <p>我們僅將上述資訊用於營運、維護與改善本服務，以及回覆您的詢問。我們<strong>不會</strong>販售您的個人資料，亦不會提供予第三方，但法律要求者，或如上所述為透過 Creem 處理付款所必要者，不在此限。</p>
+    <h3>3.4 Cookie 與本機儲存空間</h3>
+    <p>本服務可能使用 Cookie 及／或瀏覽器的本機儲存空間（local storage），以保持登入狀態、記住您的設定（例如語言），並在您的裝置上保存學習進度。您可以透過瀏覽器設定刪除 Cookie 與本機儲存資料，但部分功能可能因此無法正常運作。</p>
+    <h3>3.5 查閱、更正與刪除請求</h3>
+    <p>您可以<a href="jlpt-contact.html">由此聯絡我們</a>，請求查閱、更正或刪除您的個人資料（包括刪除帳號）。我們將在確認身分後，於合理期間內回覆處理。</p>
+    <h3>3.6 本政策之變更</h3>
+    <p>我們可能視需要更新本隱私權政策。重大變更將於本頁公告，並修訂上方「最後更新日期」。</p>
+  </section>
+
+  <section class="card" id="tw-seller">
+    <h2>4. 賣家資訊</h2>
+    <p>以下資訊係參照日本《特定商取引法》之精神所作之表示。</p>
+    <table>
+      <tr><th>賣家</th><td>JLPT合格ナビ營運事務局（個人賣家）</td></tr>
+      <tr><th>地址</th><td>如有請求，將立即揭露。請求請透過聯絡表單，<a href="jlpt-contact.html">由此聯絡我們</a>。</td></tr>
+      <tr><th>聯絡方式</th><td>請透過聯絡表單，<a href="jlpt-contact.html">由此聯絡我們</a>。<br>電話號碼：如有請求，將立即揭露（請求請透過聯絡表單提出）。</td></tr>
+      <tr><th>商品／服務</th><td>JLPT合格ナビ——JLPT 線上練習服務（N5～N1）。免費方案：每級別每天最多 3 題（日期變更後即重置）；付費方案：全部題目＋解析（每次 5～100 題）。</td></tr>
+      <tr><th>價格</th><td>付費方案<strong>每月 US$1.00</strong>。依您所在國家或地區，可能另加由 Creem（Merchant of Record）計算之稅金；含稅總額將於結帳頁面顯示。營運者不收取其他費用。</td></tr>
+      <tr><th>付款方式與時間</th><td>透過 Creem（Merchant of Record），以結帳頁面提供之付款方式付款。<strong>申辦當天免費至該日午夜12點（日本時間）為止，無論申辦時間為何，扣款自隔天起開始。</strong>第一個付費期間自申辦隔天起至次月同一日期止（例如1月10日申辦，期間為1月11日至2月10日；如次月無該日期，至次月最後一天止）。首次扣款於第一個付費期間的第一天處理，其後訂閱每月自動續訂，續訂扣款於目前付費期間結束之隔天處理，直至取消為止。日期與時間以日本標準時間（JST，UTC+9）為準。</td></tr>
+      <tr><th>提供時間</th><td>申辦後<strong>立即</strong>透過本網站開通付費方案（申辦當天免費，第一個付費期間自隔天起）。不寄送任何實體商品。</td></tr>
+      <tr><th>取消與退貨條件</th><td>可隨時取消，但必須由您本人自行透過 Creem 的訂閱管理頁面辦理；聯絡營運者不構成取消，因忘記取消而收取的續訂費用不予退款。如於申辦當天取消，將完全不予扣款。如於目前付費期間最後一天的<strong>日本時間23:59（含）前</strong>取消，下一次續訂將不予扣款（例如於2月10日23:59（含）前取消，2月11日起之期間將不予扣款）。目前付費期間結束前仍可繼續使用。因本服務為可立即使用之數位服務，原則上不予退款，於付費期間中途取消，該期間之US$1.00亦不予退款；但重複扣款或技術問題導致無法使用等情形，請參閱上方退款政策與我們聯絡。不予按比例退款。</td></tr>
+      <tr><th>使用環境</th><td>具備網路連線與現代網頁瀏覽器之裝置。</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="tw-contact">
+    <h2>5. 聯絡我們</h2>
+    <p>如對本服務、付費方案或扣款等有任何疑問，請透過以下聯絡表單與我們聯絡。這是直接聯絡營運者的窗口。</p>
+    <p><a class="contactbtn" href="jlpt-contact.html">聯絡表單</a></p>
+    <ul>
+      <li><strong>回覆方式：</strong>我們將回覆至您在表單中填寫的電子郵件地址。如地址填寫錯誤，我們將無法回覆，請務必正確填寫。</li>
+      <li><strong>回覆時間：</strong>回覆可能需要數天時間，敬請耐心等候。</li>
+      <li><strong>取消訂閱：</strong>取消訂閱<strong>不</strong>透過聯絡表單受理。如需取消，請務必由您本人自行透過 Creem 的訂閱管理頁面辦理（請參閱第 1.4 條）。透過表單聯絡我們不構成取消。</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ================= 简体中文 ================= -->
+<div data-lang="zh-cn">
+  <p class="updated">最后更新日期：2026年12月30日<br>
+  本条款以英文版为正式文本。简体中文版仅为方便阅读之翻译，如与英文版有任何不一致，以英文版为准。</p>
+
+  <nav class="toc" aria-label="目录">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#cn-tos">服务条款</a></li>
+      <li><a href="#cn-refund">退款政策</a></li>
+      <li><a href="#cn-privacy">隐私政策</a></li>
+      <li><a href="#cn-seller">卖家信息（参照日本《特定商取引法》之表示）</a></li>
+      <li><a href="#cn-contact">联系我们</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="cn-tos">
+    <h2>1. 服务条款</h2>
+
+    <h3>1.1 服务内容</h3>
+    <p>“JLPT合格ナビ”（以下称“本服务”）是为准备日本语能力测试（JLPT）的学习者提供的在线练习网站，涵盖 N5 至 N1，每个级别 1,000 题、合计 5,000 题练习题。本服务由个人卖家（以下称“运营方”）经营，付费方案的支付由 Creem 处理；Creem 以 Merchant of Record（销售记录上的卖家）身份，代为处理支付及适用的税金收取与申报。</p>
+
+    <h3>1.2 免费方案与付费方案</h3>
+    <ul>
+      <li><strong>免费方案：</strong>N5～N1 每个级别每天最多可免费使用 3 题。日期变更后即重置。</li>
+      <li><strong>付费方案：</strong>可使用所有级别的全部题目及每题的解析。每次可选择 5～100 题。</li>
+    </ul>
+    <p>各方案的内容、题数与功能，可能根据第 1.8 条进行改善或变更。</p>
+
+    <h3>1.3 月费与自动续订</h3>
+    <ul>
+      <li>付费方案费用为<strong>每月 US$1.00</strong>。根据您所在国家或地区的不同，可能另加 VAT、GST 或销售税等税金；税额由 Merchant of Record 的 Creem 计算并收取，含税的最终金额会在支付前的结算页面显示。</li>
+      <li><strong>开通当天免费至该日午夜12点（日本时间）为止。</strong>无论您在当天什么时间开通，该日均免费至午夜12点（日本时间），且开通后即可立即使用付费方案。扣款自次日起开始。</li>
+      <li><strong>付费期间：</strong>第一个付费期间自开通次日起，至次月同一日期止。例如1月10日开通，付费期间为<strong>1月11日至2月10日</strong>，无论该月为30天或31天均相同。如次月无该日期（例如1月31日开通），则至次月最后一天止（2月28日，闰年为2月29日）。其后每个付费期间自前一期间结束之次日起，至与开通日相同日期之日止（该月无该日期时，至该月最后一天止）。</li>
+      <li>订阅在您取消之前将<strong>每月自动续订</strong>。首次扣款于第一个付费期间的第一天（开通次日）处理，续订扣款于当前付费期间结束之次日（下一期间的第一天）处理；当天实际处理时间可能有所前后。本条款所载日期与时间均以<strong>日本标准时间（JST，UTC+9）</strong>为准。</li>
+    </ul>
+
+    <h3>1.4 取消订阅</h3>
+    <ul>
+      <li>您可以<strong>随时取消</strong>订阅，但<strong>必须由您本人自行</strong>通过 Creem 提供的订阅管理页面（可由购买确认邮件或账户进入）办理。<strong>取消订阅无法通过联系运营方办理</strong>——即使通过联系表单等方式与我们联系，也不构成取消。如因忘记取消而被收取续订费用，该费用不予退款。</li>
+      <li>如于开通当天（免费日）取消，<strong>将完全不予扣款</strong>。</li>
+      <li><strong>取消期限：</strong>如于当前付费期间最后一天的<strong>日本时间23:59（北京时间22:59）（含）前</strong>取消，下一次续订将不予扣款。例如付费期间至2月10日止，如于日本标准时间2月10日23:59（含）前取消，2月11日起之期间将不予扣款。</li>
+      <li>即使于付费期间中途取消，该期间已支付之US$1.00亦<strong>不予退款</strong>（亦不按比例退款，请参阅退款政策），且您可使用付费方案至该期间最后一天的日本时间23:59（北京时间22:59）止。</li>
+    </ul>
+
+    <h3>1.5 账户使用与禁止事项</h3>
+    <ul>
+      <li>您的账户仅供您本人使用。<strong>禁止与他人共享、出借、转让或转售您的账户或登录信息。</strong></li>
+      <li>您不得将本服务用于任何违法目的，不得试图未经授权访问、干扰本服务运行，或使用自动化工具大量抓取其内容。</li>
+      <li>如我们合理认定账户存在共享或滥用情形，有权暂停或终止该账户，且不予退款。</li>
+    </ul>
+
+    <h3>1.6 著作权</h3>
+    <p>本服务的所有练习题、解析、文字、设计及其他内容，均属运营方或其授权人所有，受著作权及其他知识产权法律保护。您仅可将内容用于个人学习。未经运营方事先书面许可，禁止复制、传播、公开、销售题目或解析，或将其用于个人学习以外之用途，包括发布于网站、社交媒体或教材之中。</p>
+
+    <h3>1.7 与 JLPT 官方无关之声明</h3>
+    <div class="note">
+      <p style="margin:0">本服务为独立、非官方的学习辅助服务，<strong>并非日本语能力测试的官方网站</strong>，与国际交流基金、日本国际教育支援协会（JEES）或任何其他 JLPT 官方机构均无隶属关系，亦未获得其背书或赞助。“JLPT”与“日本语能力测试”为其各自权利人之商标。本服务的练习题为学习目的原创之教材，并非官方历年真题；使用本服务练习并不代表一定能通过考试，本服务不保证合格。即使未通过考试，运营方亦不承担任何责任。</p>
+    </div>
+
+    <h3>1.8 服务之变更、暂停或终止</h3>
+    <p>为改善服务，我们可能变更、新增或移除内容或功能，或调整订阅价格。如调整价格，新价格将自未来的续订起适用，我们会给予合理的提前通知（例如于本网站公告或以邮件通知），以便您如有意愿可在生效前取消。基于维护、安全、法律或其他合理事由，我们可全部或部分暂停或终止本服务；如本服务永久终止，付费使用将持续至当时付费期间结束，或就无法提供之期间考虑适当退款。</p>
+
+    <h3>1.9 免责声明与责任限制</h3>
+    <p>本服务以“现状”提供。我们虽致力确保题目与解析的正确性，但不保证内容完全无误、本服务永不中断，或适合任何特定目的（包括通过任何考试）。在适用法律允许的最大范围内，运营方因本服务承担的总责任，以引发请求之事件前一个月内您为本服务支付之金额为上限。本条款不限制根据适用法律（包括您居住国的消费者保护法）不得限制的责任。</p>
+
+    <h3>1.10 适用法律</h3>
+    <p>本条款适用台湾（中华民国）的法律，不适用其法律冲突规范；但您居住国强制性消费者保护法另有规定的，不在此限。</p>
+
+    <h3>1.11 联系方式</h3>
+    <p>如对本条款有任何疑问，请<a href="jlpt-contact.html">由此联系我们</a>。</p>
+  </section>
+
+  <section class="card" id="cn-refund">
+    <h2>2. 退款政策</h2>
+    <ul>
+      <li><strong>数字服务性质，原则上不予退款：</strong>付费方案开通后可立即使用，内容可马上浏览，是数字服务，因此已支付之费用原则上<strong>不予退款</strong>，包括单纯改变主意、在付费期间内未使用本服务，或于付费期间中途取消之情形（该期间之US$1.00不予退款）。</li>
+      <li><strong>例外情形——请与我们联系：</strong>如同一期间被重复扣款，或因我们这边的技术问题导致您无法使用付费方案，请<a href="jlpt-contact.html">由此联系我们</a>。我们将进行调查，如确认属实，将安排退款或其他适当处理。</li>
+      <li><strong>取消订阅：</strong>您可以随时取消，但必须由您本人自行通过 Creem 的订阅管理页面办理；联系运营方不构成取消，因忘记取消而收取的续订费用不予退款（请参阅第 1.4 条）。如于开通当天（免费日）取消，将完全不予扣款。如于当前付费期间最后一天的日本时间23:59（北京时间22:59）（含）前取消，下一次续订将不予扣款（例如于2月10日23:59（含）前取消，2月11日起之期间将不予扣款）。于付费期间中途取消，该期间之US$1.00不予退款，亦不按比例退款；您可使用付费方案至该期间结束。</li>
+      <li><strong>退款处理方式：</strong>经核准之退款，将通过 Merchant of Record 的 <strong>Creem</strong> 退回您原本的支付方式。处理时间取决于 Creem 和您的支付机构。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="cn-privacy">
+    <h2>3. 隐私政策</h2>
+    <h3>3.1 我们收集的信息</h3>
+    <ul>
+      <li><strong>电子邮箱地址</strong>——用于账户登录、订阅管理，以及与您联系本服务相关事项。</li>
+      <li><strong>学习记录</strong>——例如您做过的题目与结果，用于提供练习功能（例如显示学习进度）。</li>
+      <li><strong>访问计数器</strong>——仅计算每日访问次数。此计数器不收集个人信息，亦无法识别个别访客。</li>
+    </ul>
+    <h3>3.2 支付信息</h3>
+    <p>支付由 Merchant of Record 的 <strong>Creem</strong> 处理。您的支付卡信息及其他支付信息由 Creem 及其支付服务商处理；<strong>本网站不会接收或保存您的卡号或其他支付凭证</strong>。Creem 对您信息的处理，按照 Creem 自身的隐私政策处理。</p>
+    <h3>3.3 信息使用与第三方提供</h3>
+    <p>我们仅将上述信息用于运营、维护与改善本服务，以及回复您的咨询。我们<strong>不会</strong>出售您的个人信息，亦不会提供予第三方，但法律要求者，或如上所述为通过 Creem 处理支付所必要者，不在此限。</p>
+    <h3>3.4 Cookie 与本地存储</h3>
+    <p>本服务可能使用 Cookie 及／或浏览器的本地存储（local storage），以保持登录状态、记住您的设置（例如语言），并在您的设备上保存学习进度。您可以通过浏览器设置删除 Cookie 与本地存储数据，但部分功能可能因此无法正常运作。</p>
+    <h3>3.5 查阅、更正与删除请求</h3>
+    <p>您可以<a href="jlpt-contact.html">由此联系我们</a>，请求查阅、更正或删除您的个人信息（包括删除账户）。我们将在确认身份后，于合理期间内回复处理。</p>
+    <h3>3.6 本政策之变更</h3>
+    <p>我们可能视需要更新本隐私政策。重大变更将于本页公告，并修订上方“最后更新日期”。</p>
+  </section>
+
+  <section class="card" id="cn-seller">
+    <h2>4. 卖家信息</h2>
+    <p>以下信息系参照日本《特定商取引法》之精神所作之表示。</p>
+    <table>
+      <tr><th>卖家</th><td>JLPT合格ナビ运营事务局（个人卖家）</td></tr>
+      <tr><th>地址</th><td>如有请求，将立即披露。请求请通过联系表单，<a href="jlpt-contact.html">由此联系我们</a>。</td></tr>
+      <tr><th>联系方式</th><td>请通过联系表单，<a href="jlpt-contact.html">由此联系我们</a>。<br>电话号码：如有请求，将立即披露（请求请通过联系表单提出）。</td></tr>
+      <tr><th>商品／服务</th><td>JLPT合格ナビ——JLPT 在线练习服务（N5～N1）。免费方案：每级别每天最多 3 题（日期变更后即重置）；付费方案：全部题目＋解析（每次 5～100 题）。</td></tr>
+      <tr><th>价格</th><td>付费方案<strong>每月 US$1.00</strong>。根据您所在国家或地区，可能另加由 Creem（Merchant of Record）计算之税金；含税总额将于结算页面显示。运营方不收取其他费用。</td></tr>
+      <tr><th>支付方式与时间</th><td>通过 Creem（Merchant of Record），以结算页面提供的支付方式支付。<strong>开通当天免费至该日午夜12点（日本时间）为止，无论开通时间为何，扣款自次日起开始。</strong>第一个付费期间自开通次日起至次月同一日期止（例如1月10日开通，期间为1月11日至2月10日；如次月无该日期，至次月最后一天止）。首次扣款于第一个付费期间的第一天处理，其后订阅每月自动续订，续订扣款于当前付费期间结束之次日处理，直至取消为止。日期与时间以日本标准时间（JST，UTC+9）为准。</td></tr>
+      <tr><th>提供时间</th><td>开通后<strong>立即</strong>通过本网站使用付费方案（开通当天免费，第一个付费期间自次日起）。不寄送任何实体商品。</td></tr>
+      <tr><th>取消与退货条件</th><td>可随时取消，但必须由您本人自行通过 Creem 的订阅管理页面办理；联系运营方不构成取消，因忘记取消而收取的续订费用不予退款。如于开通当天取消，将完全不予扣款。如于当前付费期间最后一天的<strong>日本时间23:59（北京时间22:59）（含）前</strong>取消，下一次续订将不予扣款（例如于2月10日23:59（含）前取消，2月11日起之期间将不予扣款）。当前付费期间结束前仍可继续使用。因本服务为可立即使用之数字服务，原则上不予退款，于付费期间中途取消，该期间之US$1.00亦不予退款；但重复扣款或技术问题导致无法使用等情形，请参见上方退款政策与我们联系。不予按比例退款。</td></tr>
+      <tr><th>使用环境</th><td>具备网络连接与现代网页浏览器之设备。</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="cn-contact">
+    <h2>5. 联系我们</h2>
+    <p>如对本服务、付费方案或扣款等有任何疑问，请通过以下联系表单与我们联系。这是直接联系运营方的窗口。</p>
+    <p><a class="contactbtn" href="jlpt-contact.html">联系表单</a></p>
+    <ul>
+      <li><strong>回复方式：</strong>我们将回复至您在表单中填写的电子邮箱地址。如地址填写错误，我们将无法回复，请务必正确填写。</li>
+      <li><strong>回复时间：</strong>回复可能需要数天时间，敬请耐心等待。</li>
+      <li><strong>取消订阅：</strong>取消订阅<strong>不</strong>通过联系表单受理。如需取消，请务必由您本人自行通过 Creem 的订阅管理页面办理（请参阅第 1.4 条）。通过表单联系我们不构成取消。</li>
+    </ul>
+  </section>
+
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">JLPT合格ナビ — Terms / Refund / Privacy / Seller Information / Contact · Last updated: 2026-12-30</div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.langbtn');
+  var blocks = document.querySelectorAll('[data-lang]');
+  function normalizeLang(v){
+    var s = String(v || '').toLowerCase();
+    if (s.indexOf('ja') === 0) return 'ja';
+    if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0 || s.indexOf('-hant') !== -1) return 'zh-tw';
+    if (s.indexOf('zh') === 0) return 'zh-cn';
+    if (s.indexOf('en') === 0) return 'en';
+    return null;
+  }
+  function setLang(lang, save){
+    blocks.forEach(function(b){ b.classList.toggle('show', b.getAttribute('data-lang') === lang); });
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-setlang') === lang); });
+    document.documentElement.lang = (lang === 'zh-tw') ? 'zh-Hant' : (lang === 'zh-cn') ? 'zh-Hans' : lang;
+    document.querySelectorAll('a[href^="jlpt-contact.html"]').forEach(function(a){
+      a.href = 'jlpt-contact.html?lang=' + encodeURIComponent(lang);
+    });
+    var brand = document.getElementById('brandLink');
+    if (brand) brand.href = 'index.html?lang=' + encodeURIComponent(lang);
+    if (save) {
+      try { localStorage.setItem('jlpt-lang', lang); } catch(e) {}
+      try { localStorage.setItem('jlpt-terms-lang', lang); } catch(e) {}
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-setlang'), true); window.scrollTo({top:0, behavior:'smooth'}); });
+  });
+  function langFromHash(){
+    var m = (location.hash || '').match(/^#(ja|en|tw|cn)-/);
+    if (!m) return null;
+    return {ja:'ja', en:'en', tw:'zh-tw', cn:'zh-cn'}[m[1]];
+  }
+  function scrollToHash(){
+    if (!location.hash) return;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', function(){
+    var hl = langFromHash();
+    if (hl) { setLang(hl, true); scrollToHash(); }
+  });
+  var saved = null;
+  try { saved = normalizeLang(localStorage.getItem('jlpt-lang')) || normalizeLang(localStorage.getItem('jlpt-terms-lang')); } catch(e) {}
+  var paramLang = null;
+  try { paramLang = normalizeLang(new URLSearchParams(window.location.search).get('lang')); } catch(e) {}
+  var initial = 'en';
+  if (saved) {
+    initial = saved;
+  } else {
+    var nav = (navigator.language || '').toLowerCase();
+    if (nav.indexOf('ja') === 0) initial = 'ja';
+    else if (nav === 'zh-tw' || nav === 'zh-hk' || nav === 'zh-mo' || nav.indexOf('zh-hant') === 0 || nav.indexOf('-hant') !== -1) initial = 'zh-tw';
+    else if (nav.indexOf('zh') === 0) initial = 'zh-cn';
+  }
+  var hashLang = langFromHash();
+  setLang(hashLang || paramLang || initial, !!(hashLang || paramLang));
+  if (hashLang) scrollToHash();
+})();
+</script>
+</body>
+</html>

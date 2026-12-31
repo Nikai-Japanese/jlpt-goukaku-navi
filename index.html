@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JLPT合格ナビ</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Ctext x='32' y='42' font-size='24' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%23FFC400' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='48' font-size='46' text-anchor='middle' fill='%23111111' font-family='sans-serif' font-weight='bold'%3E%E5%90%88%3C/text%3E%3C/svg%3E">
 <meta name="description" content="JLPT N5〜N1対策。文法・語彙・表現・敬語をカテゴリー別に練習でき、解説は4言語、弱点表示つき。読解・聴解は含まれません。各レベル毎日3問まで無料、有料版は月US$1（予定）。">
 <style>
 :root{
@@ -306,6 +306,8 @@ table.pricing td .no{color:#b9bdd3;font-weight:800;margin-right:6px}
 .lockBox .paidBtn{margin-top:12px}
 .note{font-size:.88rem;color:var(--slate-500);margin-top:8px}
 .quitBtn{background:none;border:0;color:var(--indigo-700);font-weight:700;padding:13px 4px 2px;text-decoration:underline;min-height:44px}
+.reportBtn{display:block;margin:6px auto 0;background:none;border:0;color:var(--slate-500);font-size:.9rem;font-weight:600;padding:10px 12px;text-decoration:underline;text-underline-offset:3px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.reportBtn:hover{color:var(--indigo-700)}
 .score{font-size:2.6rem;text-align:center;font-weight:800;margin:4px 0 2px;color:var(--indigo-900);letter-spacing:.01em}
 .scorePct{text-align:center;color:var(--slate-500);font-weight:700;margin-bottom:24px}
 h2.section{font-size:1.18rem;margin:26px 0 12px;font-weight:800}
@@ -1290,6 +1292,29 @@ function nextQuestion(){
  if(idx<active.length-1){idx++;renderQuestion(true);window.scrollTo(0,0)}
  else finish();
 }
+
+/* ===== 問題ミス報告（問い合わせページへカテゴリ・本文を自動入力して遷移） ===== */
+const REPORT_T={
+ja:{btn:'この問題にミスがあるかも',head:'【問題のミス報告】',level:'レベル',cat:'カテゴリー',q:'問題文',opts:'選択肢',ans:'正解',exp:'解説',detail:'ミスの内容（ここに書いてください）:'},
+en:{btn:'This question might have an error',head:'[Report an error in a question]',level:'Level',cat:'Category',q:'Question',opts:'Options',ans:'Correct answer',exp:'Explanation',detail:'What is wrong? (please describe it here):'},
+'zh-TW':{btn:'這道題目可能有錯誤',head:'【題目錯誤回報】',level:'級別',cat:'類別',q:'題目',opts:'選項',ans:'正確答案',exp:'解析',detail:'錯誤內容（請寫在這裡）：'},
+'zh-CN':{btn:'这道题目可能有错误',head:'【题目错误反馈】',level:'级别',cat:'分类',q:'题目',opts:'选项',ans:'正确答案',exp:'解析',detail:'错误内容（请写在这里）：'}
+};
+function openQuestionReport(q){
+ const r=REPORT_T[lang]||REPORT_T.ja;
+ const lines=[r.head,
+  r.level+': '+q.level,
+  r.cat+': '+catLabel(q.category),
+  r.q+': '+q.sentence.split('（ ）').join('（　）'),
+  r.opts+': '+q.options.map((o,i)=>(i+1)+'. '+o).join(' / '),
+  r.ans+': '+q.ans];
+ /* 解説は有料ロック対象のため、有料利用中（解説表示中）の時だけ含める */
+ if(paid)lines.push(r.exp+': '+explanationOf(q));
+ lines.push('',r.detail,'');
+ const msg=lines.join('\n');
+ window.location.href='jlpt-contact.html?lang='+encodeURIComponent(lang)
+  +'&category=question-error&message='+encodeURIComponent(msg);
+}
 function renderFeedback(){
  const box=el('feedbackBox');box.innerHTML='';
  if(!answered)return;
@@ -1313,6 +1338,8 @@ function renderFeedback(){
  box.appendChild(d);
  const nb=document.createElement('button');nb.type='button';nb.className='nextBtn';nb.id='nextBtn';
  nb.textContent=idx<active.length-1?x.next:x.seeResult;nb.onclick=nextQuestion;box.appendChild(nb);
+ const rb=document.createElement('button');rb.type='button';rb.className='reportBtn';rb.id='reportBtn';
+ rb.textContent=(REPORT_T[lang]||REPORT_T.ja).btn;rb.onclick=()=>openQuestionReport(q);box.appendChild(rb);
 }
 function finish(){
  el('quiz').classList.add('hidden');el('result').classList.remove('hidden');
