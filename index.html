@@ -85,7 +85,7 @@ h1#title{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.16;margin:20px 0 6px
 /* hero mock quiz card */
 .mockCard{background:#fff;color:var(--ink);border-radius:22px;padding:26px 26px 22px;box-shadow:var(--shadow-lg);
  transform:rotate(.6deg);max-width:470px;margin-left:auto;width:100%}
-.mockHead{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.mockHead{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .mockChip{background:var(--indigo-50);color:var(--indigo-700);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px}
 .mockChip.alt{background:var(--amber-bg);color:var(--amber-dark)}
 .mockProgress{height:8px;background:var(--indigo-50);border-radius:999px;overflow:hidden;margin-bottom:18px}
@@ -201,6 +201,34 @@ legend .step{display:inline-flex;align-items:center;justify-content:center;width
  display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .featureCard h3{margin:0 0 9px;font-size:1.08rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
 .featureCard p{margin:0;color:var(--slate-500);line-height:1.8;font-size:.95rem;overflow-wrap:anywhere}
+
+/* teacher */
+.teacherCard{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;
+ box-shadow:var(--shadow-md);padding:40px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:center}
+.teacherProfile{text-align:center}
+.teacherAvatar{width:132px;height:132px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(140deg,var(--indigo-500),var(--indigo-800));color:#fff;font-size:3.2rem;font-weight:800;line-height:1;
+ box-shadow:0 0 0 6px var(--indigo-50),0 16px 32px -12px rgba(67,56,202,.55)}
+.teacherPhoto{width:132px;height:132px;border-radius:50%;margin:0 auto;display:block;object-fit:cover;
+ box-shadow:0 0 0 6px var(--indigo-50),0 16px 32px -12px rgba(67,56,202,.55)}
+.teacherName{margin:18px 0 6px;font-size:1.45rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere;
+ text-wrap:balance;line-break:strict;word-break:normal}
+.teacherRole{margin:0;color:var(--indigo-700);font-weight:700;font-size:.95rem;line-height:1.65;overflow-wrap:anywhere;
+ text-wrap:balance;line-break:strict;word-break:normal}
+.teacherBio p{margin:0 0 14px;color:var(--slate-700);line-height:1.9;font-size:1.02rem;overflow-wrap:anywhere;
+ text-wrap:pretty;line-break:strict;word-break:normal}
+.teacherBio p:last-child{margin-bottom:0}
+.teacherPoints{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.teacherPoints li{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-50);color:var(--indigo-900);
+ border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere;
+ text-wrap:pretty;line-break:strict;word-break:normal}
+.teacherPoints svg{flex:0 0 auto}
+.mockChip.sample{background:var(--green-bg);color:var(--green);border:1px solid #86efac}
+@media(max-width:680px){
+ .teacherCard{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 22px;border-radius:20px}
+ .teacherAvatar,.teacherPhoto{width:104px;height:104px}
+ .teacherAvatar{font-size:2.6rem}
+}
 
 /* pricing */
 .pricingCard{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);
@@ -424,7 +452,7 @@ table.pricing th,table.pricing td,.pricingNote,
    </div>
    <div class="mockCard" aria-hidden="true">
     <div class="mockHead">
-     <span class="mockChip">N3</span><span class="mockChip alt" id="mockCat"></span>
+     <span class="mockChip">N3</span><span class="mockChip alt" id="mockCat"></span><span class="mockChip sample" id="mockSampleTag"></span>
     </div>
     <div class="mockProgress"><div></div></div>
     <p class="mockQ" id="mockQ"></p>
@@ -531,6 +559,28 @@ table.pricing th,table.pricing td,.pricingNote,
    <h2 id="finalTitle"></h2>
    <p id="finalDesc"></p>
    <a class="ctaPrimary" href="#practice" id="finalCta"></a>
+  </div>
+ </section>
+
+ <!-- ===== teacher ===== -->
+ <section class="block wrap" id="teacher">
+  <div class="sectionHead">
+   <p class="sectionEyebrow">Teacher</p>
+   <h2 id="teacherTitle"></h2>
+  </div>
+  <div class="teacherCard">
+   <div class="teacherProfile">
+    <!-- 写真差し替え位置：写真が用意できたら、下の .teacherAvatar（イニシャル「N」の円）を
+         <img class="teacherPhoto" src="写真ファイル名" alt="Nikai先生"> に差し替えてください。
+         .teacherPhoto のCSS（円形・同じ大きさ）は用意済みです。 -->
+    <div class="teacherAvatar" aria-hidden="true">N</div>
+    <h3 class="teacherName" id="teacherName"></h3>
+    <p class="teacherRole" id="teacherRole"></p>
+   </div>
+   <div>
+    <div class="teacherBio" id="teacherBio"></div>
+    <ul class="teacherPoints" id="teacherPoints"></ul>
+   </div>
   </div>
  </section>
 
@@ -1340,6 +1390,7 @@ ja:{
  mockCat:'文法',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
  mockExpLabel:'解説　',mockExp:'「〜にもかかわらず」は「〜なのに」という意味です。忙しいのに勉強している、という逆接の文になります。',
+  mockSampleTag:'無料解説サンプル',
  practiceTitle:'今すぐ練習をはじめる',
  practiceDesc:'レベルとカテゴリーを選んで、テスト開始を押してください。無料版は各レベル毎日3問です。有料版では1回に5〜100問を選べます。',
  levelsTitle:'あなたのレベルから、はじめよう',
@@ -1360,6 +1411,12 @@ ja:{
   ['弱点がひと目で分かる','結果画面でカテゴリー別の正答率と弱点を表示します。次に何を復習すればいいかが、すぐ分かります。'],
   ['スマホでそのまま','アプリのインストールは不要です。通勤や休憩の数分でも、ブラウザを開いてすぐ練習できます。'],
   ['自分のペースで','有料版では1回に5〜100問を選んで、短時間の確認からじっくり演習まで。毎日の学習習慣に合わせて使えます。']],
+  teacherTitle:'先生紹介',
+ teacherName:'Nikai先生',
+ teacherRole:'日本語教師｜Real Japanese with Nikai',
+ teacherBio:['大阪出身です。中国では2年間、日本語教師として教えました。マレーシアには10年間滞在し、中国語をオンラインで教えた経験があります。',
+   '現在は台湾に住んで3年近くになります。日本語教師として、世界中の生徒にオンラインで教えています。'],
+ teacherPoints:['大阪出身','中国で日本語教師2年','マレーシア滞在10年','台湾在住・世界中の生徒にオンライン指導'],
  pricingTitle:'料金プラン',
  pricingDesc:'まずは無料で試して、続けたいと思ったら有料版へ。月US$1の予定です。',
  pricingHead:['','無料','有料版'],freePrice:'US$0',freePer:'/ ずっと',premiumPrice:'US$1',premiumPer:'/ 月（予定）',
@@ -1398,6 +1455,7 @@ en:{
  mockCat:'Grammar',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
  mockExpLabel:'Explanation　',mockExp:'「〜にもかかわらず」 means “despite ~”. He studies Japanese every day despite being busy.',
+  mockSampleTag:'Free explanation sample',
  practiceTitle:'Start practicing now',
  practiceDesc:'Choose a level and category, then press Start practicing. Free: 3 questions per level every day. With Premium, choose 5–100 questions per session.',
  levelsTitle:'Start from your level',
@@ -1418,6 +1476,12 @@ en:{
   ['See your weak points at a glance','The result screen shows accuracy by category and your weak point, so you know exactly what to review next.'],
   ['Right on your phone','No app to install. Open your browser and practice in a few spare minutes, on your commute or a break.'],
   ['At your own pace','With Premium, choose 5–100 questions per session, from a quick check to a full session, and fit practice into your daily routine.']],
+  teacherTitle:'Meet your teacher',
+ teacherName:'Nikai',
+ teacherRole:'Japanese teacher | Real Japanese with Nikai',
+ teacherBio:['Originally from Osaka, Japan. I taught Japanese in China for two years, and during ten years living in Malaysia, I also taught Chinese online.',
+   'Now based in Taiwan, where I have lived for nearly three years, I teach Japanese online to students around the world.'],
+ teacherPoints:['From Osaka, Japan','2 years teaching Japanese in China','10 years living in Malaysia','Now in Taiwan, teaching online worldwide'],
  pricingTitle:'Pricing',
  pricingDesc:'Try it free first. If you want to keep going, Premium is planned at US$1 per month.',
  pricingHead:['','Free','Premium'],freePrice:'US$0',freePer:'/ forever',premiumPrice:'US$1',premiumPer:'/ month (planned)',
@@ -1456,6 +1520,7 @@ en:{
  mockCat:'文法',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
  mockExpLabel:'解析　',mockExp:'「〜にもかかわらず」表示「儘管〜卻…」。雖然很忙，卻每天學習日語，是逆接的句子。',
+  mockSampleTag:'免費解析範例',
  practiceTitle:'馬上開始練習',
  practiceDesc:'選擇級別與類別，按下開始測驗即可。免費版每個級別每天3題；付費版每次可選擇5～100題。',
  levelsTitle:'從你的級別開始',
@@ -1476,6 +1541,12 @@ en:{
   ['弱點一目了然','結果畫面會顯示各類別正確率與弱點，馬上知道接下來該複習什麼。'],
   ['手機直接使用','不需安裝App。通勤或休息的幾分鐘，打開瀏覽器就能練習。'],
   ['依自己的步調','付費版每次可選擇5～100題，從短時間確認到深入演練都能配合，融入每天的學習習慣。']],
+  teacherTitle:'老師介紹',
+ teacherName:'Nikai 老師',
+ teacherRole:'日語老師｜Real Japanese with Nikai',
+ teacherBio:['我來自大阪。曾在中國擔任日語老師兩年，也在馬來西亞生活了十年，期間有線上教中文的經驗。',
+   '目前住在台灣將近三年。作為日語老師，透過線上方式教世界各地的學生。'],
+ teacherPoints:['來自大阪','在中國教日語2年','在馬來西亞生活10年','現居台灣・線上教世界各地的學生'],
  pricingTitle:'方案與價格',
  pricingDesc:'先免費試用，想繼續再升級付費版。預計每月US$1。',
  pricingHead:['','免費','付費版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（預計）',
@@ -1514,6 +1585,7 @@ en:{
  mockCat:'语法',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
  mockExpLabel:'解析　',mockExp:'「〜にもかかわらず」表示“尽管〜却…”。虽然很忙，却每天学习日语，是转折的句子。',
+  mockSampleTag:'免费解析示例',
  practiceTitle:'马上开始练习',
  practiceDesc:'选择级别与分类，按下开始练习即可。免费版每个级别每天3题；付费版每次可选择5～100题。',
  levelsTitle:'从你的级别开始',
@@ -1534,6 +1606,12 @@ en:{
   ['薄弱项一目了然','结果画面会显示各分类正确率与薄弱项，马上知道接下来该复习什么。'],
   ['手机直接使用','不需安装App。通勤或休息的几分钟，打开浏览器就能练习。'],
   ['按自己的步调','付费版每次可选择5～100题，从短时间确认到深入演练都能配合，融入每天的学习习惯。']],
+  teacherTitle:'老师介绍',
+ teacherName:'Nikai 老师',
+ teacherRole:'日语老师｜Real Japanese with Nikai',
+ teacherBio:['我来自大阪。曾在中国担任日语老师两年，也在马来西亚生活了十年，期间有在线教中文的经验。',
+   '目前住在台湾将近三年。作为日语老师，通过在线方式教世界各地的学生。'],
+ teacherPoints:['来自大阪','在中国教日语2年','在马来西亚生活10年','现居台湾・在线教世界各地的学生'],
  pricingTitle:'价格方案',
  pricingDesc:'先免费体验，想继续再升级付费版。预计每月US$1。',
  pricingHead:['','免费','付费版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（预计）',
@@ -1586,7 +1664,7 @@ function renderLanding(){
  L.points.forEach(p=>{const li=document.createElement('li');
   li.innerHTML=svgIcon('<path d="m4.5 12.5 5 5 10-11"/>',17,'#fbbf24');
   li.appendChild(document.createTextNode(p));hp.appendChild(li)});
- setText('mockCat',L.mockCat);setText('mockQ',L.mockQ);
+ setText('mockCat',L.mockCat);setText('mockSampleTag',L.mockSampleTag);setText('mockQ',L.mockQ);
  const mo=el('mockOpts');mo.innerHTML='';
  L.mockOpts.forEach((o,i)=>{const d=document.createElement('div');
   d.className='mockOpt'+(i===L.mockRight?' right':'');
@@ -1616,6 +1694,13 @@ function renderLanding(){
   ic.innerHTML=svgIcon(FEATURE_ICONS[i%FEATURE_ICONS.length],26,'currentColor');d.appendChild(ic);
   const h=document.createElement('h3');h.textContent=f[0];d.appendChild(h);
   const p=document.createElement('p');p.textContent=f[1];d.appendChild(p);fg.appendChild(d)});
+ setText('teacherTitle',L.teacherTitle);setText('teacherName',L.teacherName);setText('teacherRole',L.teacherRole);
+ const tb=el('teacherBio');tb.innerHTML='';
+ L.teacherBio.forEach(txt=>{const p=document.createElement('p');p.textContent=txt;tb.appendChild(p)});
+ const tp2=el('teacherPoints');tp2.innerHTML='';
+ L.teacherPoints.forEach(txt=>{const li=document.createElement('li');
+  li.innerHTML=svgIcon('<path d="m4.5 12.5 5 5 10-11"/>',15,'#4f46e5' /* indigo-600: svg属性ではvar()が使えないため実色 */);
+  li.appendChild(document.createTextNode(txt));tp2.appendChild(li)});
  setText('pricingTitle',L.pricingTitle);setText('pricingDesc',L.pricingDesc);
  const tbl=el('pricingTable');tbl.innerHTML='';
  const thead=document.createElement('thead');const htr=document.createElement('tr');
