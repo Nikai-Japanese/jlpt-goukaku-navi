@@ -100,8 +100,7 @@ select#lang{padding:9px 34px 9px 13px;border-radius:11px;font-size:.93rem;font-w
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#fbbf24}
 h1#title{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.16;margin:20px 0 6px;font-weight:800;letter-spacing:.01em;overflow-wrap:anywhere}
 .heroCatch{font-size:clamp(1.18rem,2.4vw,1.45rem);font-weight:700;line-height:1.55;margin:0 0 14px;color:#fff;overflow-wrap:anywhere}
-.desc{color:var(--indigo-100);margin:0 0 26px;line-height:1.8;font-size:1.02rem;max-width:34em;overflow-wrap:anywhere}
-.heroExam{color:#fff;font-weight:700;margin:-12px 0 16px;line-height:1.7;font-size:1.02rem;max-width:34em;overflow-wrap:anywhere}
+.desc{color:var(--indigo-100);margin:0 0 26px;line-height:1.8;font-size:1.02rem;max-width:34em;overflow-wrap:anywhere;text-align:justify}
 .heroBreakdown{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
 .bdChip{display:inline-flex;align-items:baseline;gap:.3em;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:5px 10px;font-size:.84rem;line-height:1.4;white-space:nowrap}
 .bdChip b{font-weight:800;font-size:1.08em}
@@ -116,19 +115,21 @@ h1#title{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.16;margin:20px 0 6px
 }
 .bdChip.total{background:#fbbf24;border-color:#fbbf24;color:#312e81;font-weight:700}
 .heroCtas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.heroCtas .ctaPrimary{flex:1 1 auto;justify-content:center;text-align:center}
+.heroCtas .ctaPrimary{flex:1 1 auto;justify-content:center;text-align:center;font-size:1.2rem;padding-top:14px;padding-bottom:14px}
 .ctaPrimary{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--indigo-800);border:0;border-radius:14px;
  padding:16px 28px;font-weight:800;font-size:1.05rem;min-height:56px;box-shadow:0 16px 34px -12px rgba(0,0,0,.5);
  transition:transform .15s,box-shadow .15s;text-decoration:none}
 .ctaPrimary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(0,0,0,.55)}
-.heroPrice{display:flex;align-items:baseline;gap:10px;margin-top:24px;flex-wrap:wrap}
+.heroPrice{display:flex;align-items:center;gap:8px 10px;margin-top:24px;flex-wrap:wrap;justify-content:space-between}
+.heroPrice .priceMain{display:inline-flex;align-items:baseline;gap:10px}
 .heroPrice .amount{font-size:1.7rem;font-weight:800;letter-spacing:.01em}
 .heroPrice .per{color:var(--indigo-200);font-weight:600}
 .heroPrice .freeTag{background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);color:#fde68a;
- border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:700;margin-left:auto}
+ border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:700}
 .heroPoints{list-style:none;display:flex;gap:8px 22px;flex-wrap:wrap;margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.16)}
 .heroPoints li{display:flex;align-items:center;gap:8px;color:var(--indigo-100);font-size:.93rem;font-weight:600}
 .heroPoints svg{flex:0 0 auto}
+.heroPoints li.examPoint{flex:1 1 15em;line-height:1.6}
 
 /* hero mock quiz card */
 .mockCard{background:#fff;color:var(--ink);border-radius:22px;padding:26px 26px 22px;box-shadow:var(--shadow-lg);
@@ -468,7 +469,7 @@ table.pricing th,table.pricing td,.pricingNote,
  .paidTop{padding:8px;font-size:.8rem;white-space:nowrap}
  select#lang{padding:8px 22px 8px 7px;font-size:.8rem;max-width:88px}
  .heroGrid{padding:60px 18px 13px}
- .heroCtas .ctaPrimary{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:.98rem}
+ .heroCtas .ctaPrimary{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:1.1rem}
  .mockCard{padding:22px 20px 18px}
  section.block{padding-top:54px;padding-bottom:4px}
  table.pricing{min-width:0;font-size:.92rem}
@@ -537,14 +538,13 @@ table.pricing th,table.pricing td,.pricingNote,
     <h1 id="title"></h1>
     <p class="heroCatch" id="heroCatch"></p>
     <p class="desc" id="desc"></p>
-    <p class="heroExam" id="heroExam"></p>
     <div class="heroBreakdown" id="heroBreakdown"></div>
     <p class="pauseNotice hidden" id="heroPauseNotice" role="status"></p>
     <div class="heroCtas">
      <a class="ctaPrimary" href="#practice" id="heroCta"></a>
     </div>
     <div class="heroPrice">
-     <span class="amount moneyKey">US$1</span><span class="per" id="heroPer"></span>
+     <span class="priceMain"><span class="amount moneyKey">US$1</span><span class="per" id="heroPer"></span></span>
      <span class="freeTag" id="heroFreeTag"></span>
     </div>
     <ul class="heroPoints" id="heroPoints"></ul>
@@ -1879,7 +1879,6 @@ function renderLanding(){
  setText('heroEyebrow',L.eyebrow);setText('heroCatch',L.catch);
  setText('heroCta',L.cta);
  setText('heroPer',L.per);setText('heroFreeTag',L.freeTag);
- setText('heroExam',L.examNote);
  const hpn=el('heroPauseNotice');if(hpn){const hpz=PAID_SIGNUP_PAUSED&&!paid;hpn.classList.toggle('hidden',!hpz);if(hpz)hpn.textContent=t().heroPause||''}
  const hb=el('heroBreakdown');hb.innerHTML='';
  (L.bd||[]).forEach((c,i)=>{const sp=document.createElement('span');sp.className='bdChip'+(i===0?' total':'');
@@ -1889,6 +1888,9 @@ function renderLanding(){
  L.points.forEach(p=>{const li=document.createElement('li');
   li.innerHTML=svgIcon('<path d="m4.5 12.5 5 5 10-11"/>',17,'#fbbf24');
   li.appendChild(document.createTextNode(p));hp.appendChild(li)});
+ if(L.examNote){const li=document.createElement('li');li.className='examPoint';
+  li.innerHTML=svgIcon('<path d="m4.5 12.5 5 5 10-11"/>',17,'#fbbf24');
+  li.appendChild(document.createTextNode(L.examNote));hp.appendChild(li)}
  setText('mockCat',L.mockCat);setText('mockSampleTag',L.mockSampleTag);setBlankText(el('mockQ'),L.mockQ); /* ヒーローの見本問題文も同じ空欄幅で表示 */
  const mo=el('mockOpts');mo.innerHTML='';
  L.mockOpts.forEach((o,i)=>{const d=document.createElement('div');
