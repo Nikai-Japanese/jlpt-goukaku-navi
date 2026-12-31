@@ -261,10 +261,22 @@ legend .step{display:inline-flex;align-items:center;justify-content:center;width
  display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .featureCard h3{margin:0 0 9px;font-size:1.08rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
 .featureCard p{margin:0;color:var(--slate-500);line-height:1.8;font-size:.95rem;overflow-wrap:anywhere}
-.onomatoBanner{display:block;margin-top:18px;padding:20px 24px;border-radius:20px;text-align:center;
- background:#fff7ed;border:1.5px solid #fdba74;color:#c2410c;font-weight:800;font-size:1.05rem;line-height:1.6;
- text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s;overflow-wrap:anywhere}
-.onomatoBanner:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:#ffedd5}
+/* bonus materials (特典教材カード) */
+.bonusSection{margin-top:34px}
+.bonusHead h3{margin:0 0 8px;font-size:1.3rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.bonusHead p{margin:0;color:var(--slate-500);line-height:1.8;font-size:.95rem;overflow-wrap:anywhere}
+.bonusGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.bonusCard{display:flex;align-items:flex-start;gap:16px;max-width:600px;background:#fff7ed;border:1.5px solid #fdba74;
+ border-radius:20px;padding:24px 26px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);
+ transition:transform .18s,box-shadow .18s,background .18s;overflow-wrap:anywhere}
+a.bonusCard:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);background:#ffedd5}
+.bonusIcon{flex:0 0 auto;width:50px;height:50px;border-radius:15px;background:#ffedd5;
+ display:flex;align-items:center;justify-content:center;font-size:1.55rem;line-height:1}
+.bonusText{flex:1;min-width:0}
+.bonusText h4{margin:2px 0 7px;font-size:1.08rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.bonusText p{margin:0;color:#9a3412;line-height:1.7;font-size:.93rem;overflow-wrap:anywhere}
+.bonusBadge{flex:0 0 auto;align-self:center;background:#ea580c;color:#fff;font-weight:800;font-size:.8rem;
+ border-radius:999px;padding:5px 13px;white-space:nowrap}
 
 /* teacher */
 .teacherCard{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;
@@ -483,6 +495,8 @@ table.pricing th,table.pricing td,.pricingNote,
  .levelCard{padding:20px 16px 16px}
  .levelCard:last-child{grid-column:1/-1}
  .featureGrid{grid-template-columns:minmax(0,1fr)}
+ .bonusGrid{grid-template-columns:minmax(0,1fr)}
+ .bonusCard{max-width:none;padding:20px}
  .pricingCtas{grid-template-columns:minmax(0,1fr)}
  table.pricing th,table.pricing td{padding:13px 12px}
  .faqItem .faqBody{padding-left:22px}
@@ -624,7 +638,13 @@ table.pricing th,table.pricing td,.pricingNote,
    <p id="featuresDesc"></p>
   </div>
   <div class="featureGrid" id="featureGrid"></div>
-   <a class="onomatoBanner" id="onomatoBanner" href="onomatopoeia.html"></a>
+  <div class="bonusSection">
+   <div class="bonusHead">
+    <h3 id="bonusTitle"></h3>
+    <p id="bonusDesc"></p>
+   </div>
+   <div class="bonusGrid" id="bonusGrid"></div>
+  </div>
  </section>
 
  <!-- ===== pricing ===== -->
@@ -1608,7 +1628,10 @@ ja:{
   N3:['中級','日常的な場面に加え、少し複雑な文も理解できるレベルです。初級から中級への橋渡しに。'],
   N2:['中上級','幅広い場面で使われる日本語を理解できるレベルです。仕事や留学を目指す方の目標になる級です。'],
   N1:['上級','抽象的・専門的な内容を含む、高度な日本語を理解できるレベルです。最上級を目指す方に。']},
- featuresTitle:'特徴',onomatoBanner:'特典：オノマトペ・表現語表 5000語（有料プランで見られます）',
+ featuresTitle:'特徴',
+ bonusTitle:'有料プランの特典教材',
+ bonusDesc:'有料プランでは、問題練習に加えて、特典教材も見られます。',
+ bonusItems:[['🔊','オノマトペ・表現語表','5,000語・12カテゴリー','利用できます','onomatopoeia.html']],
  featuresDesc:'余計な操作はなし。解く、解説を読む、弱点を復習する。そのくり返しを続けやすくしました。',
  features:[
   ['各レベル1,000問、何度でも','N5からN1まで各レベル1,000問、合計5,000問を用意しています。同じ問題の暗記ではなく、実力で解ける力を育てます。'],
@@ -1676,7 +1699,10 @@ en:{
   N3:['Intermediate','Handle everyday situations and somewhat complex sentences. A bridge from elementary to intermediate.'],
   N2:['Upper-intermediate','Understand Japanese used in a wide range of situations. A common goal for work and study in Japan.'],
   N1:['Advanced','Understand advanced Japanese, including abstract and specialized content. For those aiming at the top level.']},
- featuresTitle:'Features',onomatoBanner:'Bonus: Onomatopoeia & Expressions — 5,000 words (available with Premium)',
+ featuresTitle:'Features',
+ bonusTitle:'Premium Bonus Materials',
+ bonusDesc:'With Premium, you also get access to bonus study materials on top of the practice questions.',
+ bonusItems:[['🔊','Onomatopoeia & Expressions','5,000 words in 12 categories','Available','onomatopoeia.html']],
  featuresDesc:'No unnecessary steps. Answer, read the explanation, review your weak points — and keep repeating.',
  features:[
   ['1,000 questions per level, again and again','Each level from N5 to N1 has 1,000 questions — 5,000 in total — so you build real ability instead of memorizing answers.'],
@@ -1744,7 +1770,10 @@ en:{
   N3:['中級','除了日常場景，也能理解稍複雜句子的級別。從初級邁向中級的橋樑。'],
   N2:['中高級','能理解各種場面所用日語的級別。許多以工作或留學為目標的人會挑戰這一級。'],
   N1:['高級','能理解包含抽象・專業內容的高級日語。挑戰最高級別的選擇。']},
- featuresTitle:'特色',onomatoBanner:'加值特典：擬聲詞・擬態詞・表現語表 5000（付費方案可看）',
+ featuresTitle:'特色',
+ bonusTitle:'付費方案的加值教材',
+ bonusDesc:'付費方案除了問題練習之外，還可以觀看加值教材。',
+ bonusItems:[['🔊','擬聲詞・擬態詞・表現語表','5000語・12個分類','可使用','onomatopoeia.html']],
  featuresDesc:'沒有多餘操作。作答、看解析、複習弱點，輕鬆持續這個循環。',
  features:[
   ['每個級別1,000題，反覆練習','N5到N1每個級別各1,000題、合計5,000題。不是背答案，而是培養真正解題的實力。'],
@@ -1812,7 +1841,10 @@ en:{
   N3:['中级','除了日常场景，也能理解稍复杂句子的级别。从初级迈向中级的桥梁。'],
   N2:['中高级','能理解各种场面所用日语的级别。许多以工作或留学为目标的人会挑战这一级。'],
   N1:['高级','能理解包含抽象・专业内容的高级日语。挑战最高级别的选择。']},
- featuresTitle:'特色',onomatoBanner:'加值特典：拟声词・拟态词・表现语表 5000（付费方案可看）',
+ featuresTitle:'特色',
+ bonusTitle:'付费方案的加值教材',
+ bonusDesc:'付费方案除了问题练习之外，还可以观看加值教材。',
+ bonusItems:[['🔊','拟声词・拟态词・表现语表','5000词・12个分类','可使用','onomatopoeia.html']],
  featuresDesc:'没有多余操作。做题、看解析、复习薄弱项，轻松持续这个循环。',
  features:[
   ['每个级别1,000题，反复练习','N5到N1每个级别各1,000题、合计5,000题。不是背答案，而是培养真正解题的实力。'],
@@ -1855,7 +1887,7 @@ en:{
  disclaimer:'本服务并非日本语能力测试（JLPT）的官方服务。',
  privacyNote:'🔒 隐私：您的电子邮件地址与订阅状态，仅保存在未公开的管理用记录中，只用于确认登录。本网站的页面不会刊登个人资讯。信用卡号等付款资讯由 Creem 处理，本网站不会接收，也不会保存。',
  modalBadge:'PREMIUM',modalPer:'/ 月（含税）'},
- id:{"nav":["Latihan","Level","Fitur","Harga","FAQ","Guru"],"eyebrow":"Latihan JLPT N5–N1","catch":"Berlatih, pahami setiap jawaban, dan perbaiki kelemahan Anda.","cta":"Coba gratis","ctaSub":"Lihat harga","per":"/ bulan (Premium, sudah termasuk pajak)","freeTag":"3 soal gratis per level, setiap hari","points":["1.000 soal per level · total 5.000","Penjelasan dalam 5 bahasa","Laporan titik lemah","Dapat digunakan di ponsel Anda"],"examNote":"Latihan dengan format soal yang mendekati ujian sebenarnya","bd":["1.000 soal per level","Kosakata & Kanji 500","Tata Bahasa 400","Keigo 100"],"mockCat":"Tata Bahasa","mockQ":"彼は忙しい（　）、毎日日本語を勉強しています。","mockOpts":["にもかかわらず","ために","によって","に対して"],"mockRight":0,"mockExpLabel":"Penjelasan　","mockExp":"「〜にもかかわらず」 berarti “meskipun ~”. Ia belajar bahasa Jepang setiap hari meskipun sibuk.","mockSampleTag":"Premium: penjelasan untuk setiap soal","practiceTitle":"Latihan","practiceDesc":"Pilih level dan kategori, lalu tekan Mulai berlatih. Gratis: 3 soal per level setiap hari. Dengan Premium, pilih 10, 30, atau 50 soal per sesi, dan berlatihlah sebanyak yang Anda mau — tidak ada batas jumlah sesi.","levelsTitle":"Level","levelsDesc":"1.000 soal di setiap level dari N5 hingga N1 — total 5.000 soal. Berlatihlah untuk level yang Anda tuju; pilih kartu untuk mengatur latihan di level tersebut.","levelGo":"Berlatih di level ini","levelCount":"1.000 soal","levelInfo":{"N5":["Dasar-dasar untuk pemula","Kanji, kosakata, dan tata bahasa dasar untuk membaca dan menulis kalimat sederhana. Langkah pertama Anda dalam bahasa Jepang."],"N4":["Dasar","Memahami topik sehari-hari dengan tata bahasa dasar. Langkah lanjutan yang alami setelah N5."],"N3":["Menengah","Menghadapi situasi sehari-hari dan kalimat yang agak kompleks. Jembatan dari tingkat dasar ke menengah."],"N2":["Menengah atas","Memahami bahasa Jepang yang digunakan dalam berbagai situasi. Target umum untuk bekerja dan belajar di Jepang."],"N1":["Lanjutan","Memahami bahasa Jepang tingkat lanjut, termasuk konten abstrak dan khusus. Untuk Anda yang menargetkan level tertinggi."]},"featuresTitle":"Fitur","onomatoBanner":"Bonus: Tabel Onomatopoeia & Ungkapan 5.000 kata (tersedia di paket Premium)","featuresDesc":"Tanpa langkah yang tidak perlu. Jawab, baca penjelasannya, tinjau kelemahan Anda — dan terus ulangi.","features":[["1.000 soal per level, lagi dan lagi","Setiap level dari N5 hingga N1 memiliki 1.000 soal — total 5.000 soal — sehingga Anda membangun kemampuan yang sesungguhnya, bukan sekadar menghafal jawaban."],["Berlatih berdasarkan kategori","Pilih dari kosakata & kanji, tata bahasa, dan keigo — atau fokus hanya pada bidang yang paling sulit bagi Anda."],["Penjelasan dalam 5 bahasa","Baca penjelasan dalam bahasa Jepang, Inggris, Mandarin Tradisional, Mandarin Sederhana, atau Indonesia, dan pahami alasannya dalam bahasa Anda sendiri."],["Lihat kelemahan Anda sekilas","Layar hasil menunjukkan tingkat jawaban benar berdasarkan kategori dan titik lemah Anda, sehingga Anda tahu persis apa yang harus ditinjau berikutnya."],["Langsung di ponsel Anda","Tidak perlu memasang aplikasi. Buka browser Anda dan berlatihlah dalam beberapa menit waktu luang, saat perjalanan atau istirahat."],["Sesuai kecepatan Anda sendiri","Dengan Premium, pilih 10, 30, atau 50 soal per sesi, dari pemeriksaan cepat hingga sesi penuh, dan sesuaikan latihan dengan rutinitas harian Anda."]],"teacherTitle":"Guru","teacherName":"Nikai","teacherRole":"Guru bahasa Jepang\nReal Japanese with Nikai","teacherBio":["Berasal dari Osaka, Jepang. Saya mengajar bahasa Jepang di Tiongkok selama dua tahun, dan selama sepuluh tahun tinggal di Malaysia, saya juga mengajar bahasa Mandarin secara online. Saya juga pernah tinggal di Taiwan selama tiga tahun. Saya telah lulus level tertinggi, Level 6, HSK (ujian kemampuan bahasa Mandarin).","Saat ini, saya mengajar bahasa Jepang secara online kepada siswa di seluruh dunia."],"teacherPoints":["Dari Osaka, Jepang","2 tahun mengajar bahasa Jepang di Tiongkok","10 tahun tinggal di Malaysia","Pernah tinggal di Taiwan selama 3 tahun","Lulus HSK Level 6 (tertinggi)","Mengajar siswa secara online di seluruh dunia"],"pricingTitle":"Harga","pricingDesc":"Cobalah gratis terlebih dahulu. Jika Anda ingin melanjutkan, Premium seharga [[US$1 per bulan, sudah termasuk pajak]].","pricingHead":["","Gratis","Premium"],"freePrice":"US$0","freePer":"/ selamanya","premiumPrice":"US$1","premiumPer":"/ bulan (sudah termasuk pajak)","pricingRows":[["Soal","Hingga 3 per level, setiap hari","Semua 1.000 per level",null,true],["Penjelasan","Hingga 3 per hari, dalam 5 bahasa (sama seperti Premium)","Semua soal, dalam 5 bahasa",true,true],["Jumlah soal per sesi","Tetap (3 per level setiap hari, hanya pada hari itu)","Pilih 10, 30, atau 50 (pengulangan tanpa batas)",null,true],["Pemilihan kategori","Termasuk","Termasuk",true,true],["Laporan titik lemah","Termasuk","Termasuk",true,true],["Level","N5–N1","N5–N1",true,true]],"pricingFreeBtn":"Coba gratis","pricingPaidBtn":"Tentang Premium","pricingNote":"Langganan Premium ditangani di halaman pembayaran Creem. Hari pendaftaran gratis, dan masa satu bulan Anda dimulai dari hari berikutnya. Anda masuk dengan alamat email yang Anda gunakan untuk berlangganan.","pricingTerms":"[[Premium diperpanjang secara otomatis setiap bulan]]. Batalkan sendiri dari halaman pengelolaan Creem atau tautan di email tanda terima Anda; [[Anda dapat terus menggunakannya hingga akhir masa berlaku]], dan [[pembatalan pada hari pendaftaran tidak dikenakan biaya]]. [[Harganya US$1 per bulan, sudah termasuk pajak]]. Pembayaran diproses oleh Creem, dan situs ini tidak menyimpan nomor kartu Anda.","faqTitle":"FAQ","faq":[["Bagaimana cara membayar?","Premium seharga [[US$1 per bulan, sudah termasuk pajak]], dengan pembayaran diproses oleh Creem. Hari pendaftaran gratis, dan masa satu bulan Anda dimulai dari hari berikutnya. Silakan berlangganan dengan alamat email yang akan Anda gunakan untuk masuk. Situs ini tidak menyimpan nomor kartu Anda."],["Bisakah saya membatalkan kapan saja?","Ya. [[Premium diperpanjang secara otomatis setiap bulan]], tetapi Anda dapat membatalkannya kapan saja. Batalkan sendiri dari halaman pengelolaan Creem atau tautan di email tanda terima Anda. [[Anda dapat terus menggunakan Premium hingga akhir masa berlaku]], dan [[pembatalan pada hari pendaftaran tidak dikenakan biaya]]. [[Batalkan sebelum pukul 23:59 waktu Jepang pada hari terakhir masa berlaku saat ini, dan Anda tidak akan dikenakan biaya untuk masa berikutnya]]."],["Level mana yang sebaiknya saya pilih?","Jika Anda tidak yakin, cobalah soal gratis di level yang sedikit lebih rendah terlebih dahulu. Jika terasa mudah, naiklah satu level; jika terasa sulit, bangunlah dasar Anda di level tersebut."],["Bisakah saya menggunakannya di ponsel pintar?","Ya. Tidak perlu aplikasi — ini berfungsi di browser pada ponsel, tablet, atau komputer Anda."],["Apa saja yang termasuk secara gratis?","Anda dapat menjawab hingga 3 soal per level setiap hari (jumlahnya diatur ulang pada hari baru), memilih kategori, dan melihat laporan titik lemah Anda. Soal gratis mencakup penjelasan yang sama seperti Premium. Soal selanjutnya merupakan bagian dari Premium, di mana Anda dapat memilih 10, 30, atau 50 soal per sesi."]],"finalTitle":"Mulai gratis dengan 3 soal per level, setiap hari.","finalDesc":"Pilih level dan tekan Mulai berlatih. Dalam beberapa menit, Anda akan melihat level Anda saat ini dan kelemahan Anda.","finalCta":"Coba gratis","footerTagline":"Latihan JLPT dengan 1.000 soal per level dari N5 hingga N1 (total 5.000): jawab, pahami penjelasannya, dan perbaiki kelemahan Anda.","terms":"Ketentuan Layanan","privacy":"Kebijakan Privasi","refund":"Kebijakan Pengembalian Dana","contact":"Kontak","disclaimer":"Layanan ini bukan layanan resmi dari Japanese-Language Proficiency Test (JLPT).","privacyNote":"🔒 Privasi: Alamat email dan status langganan Anda hanya disimpan dalam catatan pribadi yang tidak dipublikasikan, yang digunakan untuk memverifikasi login Anda. Tidak ada informasi pribadi yang dipublikasikan di halaman situs ini. Nomor kartu dan detail pembayaran lainnya ditangani oleh Creem; situs ini tidak pernah menerima atau menyimpannya.","modalBadge":"PREMIUM","modalPer":"/ bulan (sudah termasuk pajak)"}
+ id:{"nav":["Latihan","Level","Fitur","Harga","FAQ","Guru"],"eyebrow":"Latihan JLPT N5–N1","catch":"Berlatih, pahami setiap jawaban, dan perbaiki kelemahan Anda.","cta":"Coba gratis","ctaSub":"Lihat harga","per":"/ bulan (Premium, sudah termasuk pajak)","freeTag":"3 soal gratis per level, setiap hari","points":["1.000 soal per level · total 5.000","Penjelasan dalam 5 bahasa","Laporan titik lemah","Dapat digunakan di ponsel Anda"],"examNote":"Latihan dengan format soal yang mendekati ujian sebenarnya","bd":["1.000 soal per level","Kosakata & Kanji 500","Tata Bahasa 400","Keigo 100"],"mockCat":"Tata Bahasa","mockQ":"彼は忙しい（　）、毎日日本語を勉強しています。","mockOpts":["にもかかわらず","ために","によって","に対して"],"mockRight":0,"mockExpLabel":"Penjelasan　","mockExp":"「〜にもかかわらず」 berarti “meskipun ~”. Ia belajar bahasa Jepang setiap hari meskipun sibuk.","mockSampleTag":"Premium: penjelasan untuk setiap soal","practiceTitle":"Latihan","practiceDesc":"Pilih level dan kategori, lalu tekan Mulai berlatih. Gratis: 3 soal per level setiap hari. Dengan Premium, pilih 10, 30, atau 50 soal per sesi, dan berlatihlah sebanyak yang Anda mau — tidak ada batas jumlah sesi.","levelsTitle":"Level","levelsDesc":"1.000 soal di setiap level dari N5 hingga N1 — total 5.000 soal. Berlatihlah untuk level yang Anda tuju; pilih kartu untuk mengatur latihan di level tersebut.","levelGo":"Berlatih di level ini","levelCount":"1.000 soal","levelInfo":{"N5":["Dasar-dasar untuk pemula","Kanji, kosakata, dan tata bahasa dasar untuk membaca dan menulis kalimat sederhana. Langkah pertama Anda dalam bahasa Jepang."],"N4":["Dasar","Memahami topik sehari-hari dengan tata bahasa dasar. Langkah lanjutan yang alami setelah N5."],"N3":["Menengah","Menghadapi situasi sehari-hari dan kalimat yang agak kompleks. Jembatan dari tingkat dasar ke menengah."],"N2":["Menengah atas","Memahami bahasa Jepang yang digunakan dalam berbagai situasi. Target umum untuk bekerja dan belajar di Jepang."],"N1":["Lanjutan","Memahami bahasa Jepang tingkat lanjut, termasuk konten abstrak dan khusus. Untuk Anda yang menargetkan level tertinggi."]},"featuresTitle":"Fitur","bonusTitle":"Materi Bonus Premium","bonusDesc":"Dengan Premium, selain latihan soal, Anda juga dapat mengakses materi bonus.","bonusItems":[["🔊","Tabel Onomatopoeia & Ungkapan","5.000 kata dalam 12 kategori","Tersedia","onomatopoeia.html"]],"featuresDesc":"Tanpa langkah yang tidak perlu. Jawab, baca penjelasannya, tinjau kelemahan Anda — dan terus ulangi.","features":[["1.000 soal per level, lagi dan lagi","Setiap level dari N5 hingga N1 memiliki 1.000 soal — total 5.000 soal — sehingga Anda membangun kemampuan yang sesungguhnya, bukan sekadar menghafal jawaban."],["Berlatih berdasarkan kategori","Pilih dari kosakata & kanji, tata bahasa, dan keigo — atau fokus hanya pada bidang yang paling sulit bagi Anda."],["Penjelasan dalam 5 bahasa","Baca penjelasan dalam bahasa Jepang, Inggris, Mandarin Tradisional, Mandarin Sederhana, atau Indonesia, dan pahami alasannya dalam bahasa Anda sendiri."],["Lihat kelemahan Anda sekilas","Layar hasil menunjukkan tingkat jawaban benar berdasarkan kategori dan titik lemah Anda, sehingga Anda tahu persis apa yang harus ditinjau berikutnya."],["Langsung di ponsel Anda","Tidak perlu memasang aplikasi. Buka browser Anda dan berlatihlah dalam beberapa menit waktu luang, saat perjalanan atau istirahat."],["Sesuai kecepatan Anda sendiri","Dengan Premium, pilih 10, 30, atau 50 soal per sesi, dari pemeriksaan cepat hingga sesi penuh, dan sesuaikan latihan dengan rutinitas harian Anda."]],"teacherTitle":"Guru","teacherName":"Nikai","teacherRole":"Guru bahasa Jepang\nReal Japanese with Nikai","teacherBio":["Berasal dari Osaka, Jepang. Saya mengajar bahasa Jepang di Tiongkok selama dua tahun, dan selama sepuluh tahun tinggal di Malaysia, saya juga mengajar bahasa Mandarin secara online. Saya juga pernah tinggal di Taiwan selama tiga tahun. Saya telah lulus level tertinggi, Level 6, HSK (ujian kemampuan bahasa Mandarin).","Saat ini, saya mengajar bahasa Jepang secara online kepada siswa di seluruh dunia."],"teacherPoints":["Dari Osaka, Jepang","2 tahun mengajar bahasa Jepang di Tiongkok","10 tahun tinggal di Malaysia","Pernah tinggal di Taiwan selama 3 tahun","Lulus HSK Level 6 (tertinggi)","Mengajar siswa secara online di seluruh dunia"],"pricingTitle":"Harga","pricingDesc":"Cobalah gratis terlebih dahulu. Jika Anda ingin melanjutkan, Premium seharga [[US$1 per bulan, sudah termasuk pajak]].","pricingHead":["","Gratis","Premium"],"freePrice":"US$0","freePer":"/ selamanya","premiumPrice":"US$1","premiumPer":"/ bulan (sudah termasuk pajak)","pricingRows":[["Soal","Hingga 3 per level, setiap hari","Semua 1.000 per level",null,true],["Penjelasan","Hingga 3 per hari, dalam 5 bahasa (sama seperti Premium)","Semua soal, dalam 5 bahasa",true,true],["Jumlah soal per sesi","Tetap (3 per level setiap hari, hanya pada hari itu)","Pilih 10, 30, atau 50 (pengulangan tanpa batas)",null,true],["Pemilihan kategori","Termasuk","Termasuk",true,true],["Laporan titik lemah","Termasuk","Termasuk",true,true],["Level","N5–N1","N5–N1",true,true]],"pricingFreeBtn":"Coba gratis","pricingPaidBtn":"Tentang Premium","pricingNote":"Langganan Premium ditangani di halaman pembayaran Creem. Hari pendaftaran gratis, dan masa satu bulan Anda dimulai dari hari berikutnya. Anda masuk dengan alamat email yang Anda gunakan untuk berlangganan.","pricingTerms":"[[Premium diperpanjang secara otomatis setiap bulan]]. Batalkan sendiri dari halaman pengelolaan Creem atau tautan di email tanda terima Anda; [[Anda dapat terus menggunakannya hingga akhir masa berlaku]], dan [[pembatalan pada hari pendaftaran tidak dikenakan biaya]]. [[Harganya US$1 per bulan, sudah termasuk pajak]]. Pembayaran diproses oleh Creem, dan situs ini tidak menyimpan nomor kartu Anda.","faqTitle":"FAQ","faq":[["Bagaimana cara membayar?","Premium seharga [[US$1 per bulan, sudah termasuk pajak]], dengan pembayaran diproses oleh Creem. Hari pendaftaran gratis, dan masa satu bulan Anda dimulai dari hari berikutnya. Silakan berlangganan dengan alamat email yang akan Anda gunakan untuk masuk. Situs ini tidak menyimpan nomor kartu Anda."],["Bisakah saya membatalkan kapan saja?","Ya. [[Premium diperpanjang secara otomatis setiap bulan]], tetapi Anda dapat membatalkannya kapan saja. Batalkan sendiri dari halaman pengelolaan Creem atau tautan di email tanda terima Anda. [[Anda dapat terus menggunakan Premium hingga akhir masa berlaku]], dan [[pembatalan pada hari pendaftaran tidak dikenakan biaya]]. [[Batalkan sebelum pukul 23:59 waktu Jepang pada hari terakhir masa berlaku saat ini, dan Anda tidak akan dikenakan biaya untuk masa berikutnya]]."],["Level mana yang sebaiknya saya pilih?","Jika Anda tidak yakin, cobalah soal gratis di level yang sedikit lebih rendah terlebih dahulu. Jika terasa mudah, naiklah satu level; jika terasa sulit, bangunlah dasar Anda di level tersebut."],["Bisakah saya menggunakannya di ponsel pintar?","Ya. Tidak perlu aplikasi — ini berfungsi di browser pada ponsel, tablet, atau komputer Anda."],["Apa saja yang termasuk secara gratis?","Anda dapat menjawab hingga 3 soal per level setiap hari (jumlahnya diatur ulang pada hari baru), memilih kategori, dan melihat laporan titik lemah Anda. Soal gratis mencakup penjelasan yang sama seperti Premium. Soal selanjutnya merupakan bagian dari Premium, di mana Anda dapat memilih 10, 30, atau 50 soal per sesi."]],"finalTitle":"Mulai gratis dengan 3 soal per level, setiap hari.","finalDesc":"Pilih level dan tekan Mulai berlatih. Dalam beberapa menit, Anda akan melihat level Anda saat ini dan kelemahan Anda.","finalCta":"Coba gratis","footerTagline":"Latihan JLPT dengan 1.000 soal per level dari N5 hingga N1 (total 5.000): jawab, pahami penjelasannya, dan perbaiki kelemahan Anda.","terms":"Ketentuan Layanan","privacy":"Kebijakan Privasi","refund":"Kebijakan Pengembalian Dana","contact":"Kontak","disclaimer":"Layanan ini bukan layanan resmi dari Japanese-Language Proficiency Test (JLPT).","privacyNote":"🔒 Privasi: Alamat email dan status langganan Anda hanya disimpan dalam catatan pribadi yang tidak dipublikasikan, yang digunakan untuk memverifikasi login Anda. Tidak ada informasi pribadi yang dipublikasikan di halaman situs ini. Nomor kartu dan detail pembayaran lainnya ditangani oleh Creem; situs ini tidak pernah menerima atau menyimpannya.","modalBadge":"PREMIUM","modalPer":"/ bulan (sudah termasuk pajak)"}
 };
 
 const FEATURE_ICONS=[
@@ -1914,7 +1946,17 @@ function renderLanding(){
   const ds=document.createElement('span');ds.className='levelDesc';ds.textContent=info[1];b.appendChild(ds);
   const go=document.createElement('span');go.className='levelGo';go.textContent=L.levelGo+' →';b.appendChild(go);
   b.onclick=()=>selectLevelFromCard(lv);lc.appendChild(b)});
- setText('featuresTitle',L.featuresTitle);setText('featuresDesc',L.featuresDesc);setText('onomatoBanner',L.onomatoBanner);
+ setText('featuresTitle',L.featuresTitle);setText('featuresDesc',L.featuresDesc);
+ setText('bonusTitle',L.bonusTitle);setText('bonusDesc',L.bonusDesc);
+ const bg=el('bonusGrid');bg.innerHTML='';
+ (L.bonusItems||[]).forEach(it=>{const card=document.createElement(it[4]?'a':'div');
+  card.className='bonusCard';if(it[4])card.href=it[4];
+  const ic=document.createElement('div');ic.className='bonusIcon';ic.textContent=it[0];card.appendChild(ic);
+  const tx=document.createElement('div');tx.className='bonusText';
+  const h=document.createElement('h4');h.textContent=it[1];tx.appendChild(h);
+  const p=document.createElement('p');p.textContent=it[2];tx.appendChild(p);card.appendChild(tx);
+  const bd=document.createElement('span');bd.className='bonusBadge';bd.textContent=it[3];card.appendChild(bd);
+  bg.appendChild(card)});
  const fg=el('featureGrid');fg.innerHTML='';
  L.features.forEach((f,i)=>{const d=document.createElement('div');d.className='featureCard';
   const ic=document.createElement('div');ic.className='featureIcon';
