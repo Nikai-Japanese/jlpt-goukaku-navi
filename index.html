@@ -312,6 +312,17 @@ details.reviewWrap>summary{font-weight:800;cursor:pointer;padding:13px 4px}
 .adminPanel th{background:var(--indigo-50);font-weight:700}
 .adminPanel .adminRetry{margin-top:8px;padding:8px 14px;border:1.5px solid var(--indigo-700);border-radius:10px;background:#fff;color:var(--indigo-700);font-weight:700;min-height:40px}
 
+/* ===== 改行の孤立防止（トップの見出し・リード文・CTA・特徴・料金・FAQ等の説明テキストのみ。
+   問題文・選択肢・解説など学習コンテンツには適用しない） ===== */
+h1#title,.heroCatch,.sectionHead h2,.practiceHead h2,
+.levelName,.featureCard h3,.finalCta p{
+ text-wrap:balance;line-break:strict;word-break:normal;overflow-wrap:break-word}
+.desc,.sectionHead p,.practiceHead p,.finalCta h2,
+.modeText,.countFreeText,.freeNote,.levelDesc,.featureCard p,
+table.pricing th,table.pricing td,.pricingNote,
+.faqItem summary,.faqItem .faqBody,.footerBrand p,.footerBottom p{
+ text-wrap:pretty;line-break:strict;word-break:normal;overflow-wrap:break-word}
+
 /* ===== responsive ===== */
 @media(max-width:1020px){
  .headerNav{display:none}
@@ -527,6 +538,7 @@ details.reviewWrap>summary{font-weight:800;cursor:pointer;padding:13px 4px}
      <a href="jlpt-terms.html#ja-tos" id="footerTerms"></a>
      <a href="jlpt-terms.html#ja-privacy" id="footerPrivacy"></a>
      <a href="jlpt-terms.html#ja-refund" id="footerRefund"></a>
+     <a href="jlpt-contact.html" id="footerContact"></a>
     </nav>
    </div>
    <div class="footerBottom">
@@ -1330,7 +1342,7 @@ ja:{
  finalDesc:'レベルを選んで、テスト開始を押すだけ。今の実力と弱点が、数分で分かります。',
  finalCta:'無料で試してみる',
  footerTagline:'N5からN1まで各レベル1,000問・合計5,000問。解いて・解説で納得して・弱点をつぶすJLPT対策練習サービスです。',
- terms:'利用規約',privacy:'プライバシーポリシー',refund:'返金ポリシー',
+ terms:'利用規約',privacy:'プライバシーポリシー',refund:'返金ポリシー',contact:'お問い合わせ',
  disclaimer:'本サービスは、日本語能力試験（JLPT）の公式サービスではありません。',
  modalBadge:'PREMIUM',modalPer:'/ 月（予定）'
 },
@@ -1387,7 +1399,7 @@ en:{
  finalDesc:'Choose a level and press Start. In a few minutes you will see your current level and your weak points.',
  finalCta:'Try it free',
  footerTagline:'JLPT practice with 1,000 questions per level from N5 to N1 (5,000 total): answer, understand the explanation, and fix your weak points.',
- terms:'Terms of Service',privacy:'Privacy Policy',refund:'Refund Policy',
+ terms:'Terms of Service',privacy:'Privacy Policy',refund:'Refund Policy',contact:'Contact',
  disclaimer:'This service is not an official service of the Japanese-Language Proficiency Test (JLPT).',
  modalBadge:'PREMIUM',modalPer:'/ month (planned)'
 },
@@ -1444,7 +1456,7 @@ en:{
  finalDesc:'選擇級別，按下開始測試。幾分鐘就能知道目前的實力與弱點。',
  finalCta:'免費試用',
  footerTagline:'從N5到N1每個級別1,000題・合計5,000題，作答・看懂解說・補強弱點的JLPT備考練習服務。',
- terms:'使用條款',privacy:'隱私權政策',refund:'退款政策',
+ terms:'使用條款',privacy:'隱私權政策',refund:'退款政策',contact:'聯絡我們',
  disclaimer:'本服務並非日本語能力試驗（JLPT）的官方服務。',
  modalBadge:'PREMIUM',modalPer:'/ 月（預定）'
 },
@@ -1501,7 +1513,7 @@ en:{
  finalDesc:'选择级别，按下开始测试。几分钟就能知道目前的实力与弱点。',
  finalCta:'免费试用',
  footerTagline:'从N5到N1每个级别1,000题・合计5,000题，作答・看懂解说・补强弱点的JLPT备考练习服务。',
- terms:'使用条款',privacy:'隐私政策',refund:'退款政策',
+ terms:'使用条款',privacy:'隐私政策',refund:'退款政策',contact:'联系我们',
  disclaimer:'本服务并非日本语能力试验（JLPT）的官方服务。',
  modalBadge:'PREMIUM',modalPer:'/ 月（预定）'
 }};
@@ -1597,7 +1609,7 @@ function renderLanding(){
   fl.appendChild(d)});
  setText('finalTitle',L.finalTitle);setText('finalDesc',L.finalDesc);setText('finalCta',L.finalCta);
  setText('footerTagline',L.footerTagline);
- setText('footerTerms',L.terms);setText('footerPrivacy',L.privacy);setText('footerRefund',L.refund);
+ setText('footerTerms',L.terms);setText('footerPrivacy',L.privacy);setText('footerRefund',L.refund);setText('footerContact',L.contact);
  const tp={ja:'ja',en:'en','zh-TW':'tw','zh-CN':'cn'}[lang]||'ja';
  el('footerTerms').href='jlpt-terms.html#'+tp+'-tos';el('footerPrivacy').href='jlpt-terms.html#'+tp+'-privacy';el('footerRefund').href='jlpt-terms.html#'+tp+'-refund';
  setText('footerCopy','© 2026 '+t().title);
