@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日本語 擬音語・擬態語 5000｜Japanese Onomatopoeia 5000</title>
-<meta name="description" content="5000 Japanese onomatopoeia in 12 categories, with pictures, romaji, example sentences, English and Traditional Chinese meanings. Searchable by Japanese, romaji, English and Traditional Chinese.">
+<title>日本語 オノマトペ・表現語表 5000｜Japanese Onomatopoeia & Expression Words 5000</title>
+<meta name="description" content="5000 Japanese onomatopoeia and expression words in 12 categories, with pictures, romaji, example sentences, English and Traditional Chinese meanings. Searchable by Japanese, romaji, English and Traditional Chinese.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f97316'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E9%9F%B3%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -270,6 +270,16 @@ body:not(.gate-unlocked) .layout{display:none!important}
 @media (max-width:767px){.tocBackWrap{position:static;padding:0 0 8px;margin:0}}
 @media print{#gateOverlay,#authChip{display:none!important}}
 @media print{.gateBackWrap,.tocBackWrap{display:none!important}}
+
+/* ===== Floating back-to-top button (table screen only in practice: it sits under the gate overlay; placed above the auth chip) ===== */
+#toTopBtn{position:fixed;right:16px;bottom:66px;z-index:8000;width:52px;height:52px;border-radius:50%;
+  background:var(--orange);border:2px solid #ffffff;color:#fff;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(194,65,12,.35);transition:background .15s}
+#toTopBtn:hover{background:#ea580c}
+#toTopBtn:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+#toTopBtn svg{display:block}
+@media print{#toTopBtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -278,8 +288,8 @@ body:not(.gate-unlocked) .layout{display:none!important}
  <div class="gateCard">
   <div class="gateBackWrap"><a class="backToJlptTop" href="index.html"><span class="backArrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5.5 4.5 12 11 18.5"/></svg></span><span class="backLabel"><span class="backLine1">JLPT合格ナビ</span><span class="backLine2">トップページへ戻る</span></span></a></div>
   <span class="gateBadge">JLPT合格ナビ 有料プラン特典</span>
-  <h1 id="gateTitle">オノマトペ表 5000</h1>
-  <p class="gateLead">このオノマトペ表（擬音語・擬態語 5,000語）は、JLPT合格ナビ有料プランの特典です。有料プランにご登録のメールアドレスでログインすると見られます。</p>
+  <h1 id="gateTitle">オノマトペ・表現語表 5000</h1>
+  <p class="gateLead">このオノマトペ・表現語表（擬音語・擬態語・表現語 5,000語）は、JLPT合格ナビ有料プランの特典です。有料プランにご登録のメールアドレスでログインすると見られます。</p>
   <form id="gateForm" novalidate>
    <label for="gateEmail">メールアドレス</label>
    <input id="gateEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
@@ -296,13 +306,14 @@ body:not(.gate-unlocked) .layout{display:none!important}
   </form>
   <div class="gateSignup">
    <p><strong>まだ購読していない方</strong></p>
-   <p>月US$1（税込）の有料プランで、JLPT問題5,000問（N5〜N1・各レベル1,000問）と、このオノマトペ表が見られます。</p>
+   <p>月US$1（税込）の有料プランで、JLPT問題5,000問（N5〜N1・各レベル1,000問）と、このオノマトペ・表現語表が見られます。</p>
    <a class="gateSignupBtn" href="https://jlpt.nikai-japanese.com/">JLPT合格ナビで申し込む</a>
   </div>
   <p class="gateNote">ログインには、お申し込み時に使ったメールアドレスをお使いください。JLPT合格ナビでログイン済みの場合は、このページもそのまま開けます。</p>
  </div>
 </div>
 <div id="authChip" hidden><span id="authChipEmail"></span><button type="button" id="authLogoutBtn">ログアウト</button></div>
+<button type="button" id="toTopBtn" aria-label="トップへ戻る" title="トップへ戻る"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <div class="layout">
 
 <nav class="toc" aria-label="目次">
@@ -334,7 +345,7 @@ body:not(.gate-unlocked) .layout{display:none!important}
       <input id="searchInput" type="text" inputmode="search" enterkeyhint="search"
              autocomplete="off" autocapitalize="off" spellcheck="false"
              placeholder="検索：にこにこ / niko / smile / 微笑"
-             aria-label="擬音語・擬態語を検索（日本語・ローマ字・英語・繁體字）">
+             aria-label="オノマトペ・表現語を検索（日本語・ローマ字・英語・繁體字）">
       <button id="clearBtn" type="button" hidden>✕ クリア</button>
     </div>
   </div>
@@ -343,8 +354,8 @@ body:not(.gate-unlocked) .layout{display:none!important}
 
 <header>
   <span class="badge">にほんご ・ 5000</span>
-  <h1>擬音語・擬態語 5000</h1>
-  <p class="subtitle"><span>Japanese Onomatopoeia Chart</span> ｜ <span>日語擬聲詞・擬態詞圖表</span></p>
+  <h1>オノマトペ・表現語表 5000</h1>
+  <p class="subtitle"><span>Japanese Onomatopoeia & Expression Words</span> ｜ <span>日語擬聲詞・擬態詞・表現語圖表</span></p>
   <p class="howto">🖼️ <strong>絵を見て</strong>、声に出して読んでみましょう。全5000語・12カテゴリー。上の検索で日本語・ローマ字・英語・繁體字からすぐ探せます。目次からもジャンプできます。<br>
   Look at the picture, then say it out loud. Search above in Japanese, romaji, English or Traditional Chinese. ｜ 先看圖片，再大聲唸出來吧。可用日語、羅馬字、英語、繁體字搜尋。</p>
 </header>
@@ -486,7 +497,7 @@ body:not(.gate-unlocked) .layout{display:none!important}
 </section>
 </div>
 
-<footer>擬音語・擬態語 5000（全5000語・12カテゴリー）｜ Japanese Onomatopoeia ｜ 日語擬聲詞・擬態詞</footer>
+<footer>オノマトペ・表現語表 5000（全5000語・12カテゴリー）｜ Japanese Onomatopoeia & Expression Words ｜ 日語擬聲詞・擬態詞・表現語</footer>
 </div>
 </main>
 </div>
@@ -816,7 +827,7 @@ var AUTH_KEY='jlptAuthV1'; /* {token, email, expires, periodEnd} */
 var MSG={
  authSendCode:'確認コードを送信',authSending:'送信中…',
  authCodeSent:'確認コードを送信しました。メールをご確認ください。',
- authVerify:'コードを確認してオノマトペ表を開く',authVerifying:'確認中…',
+ authVerify:'コードを確認してオノマトペ・表現語表を開く',authVerifying:'確認中…',
  authSuccess:'確認できました。有料プランが有効になりました。',
  authInvalidEmail:'メールアドレスの形式を確認してください。',
  authInvalidCode:'確認コードが正しくありません。もう一度入力してください。',
@@ -991,6 +1002,23 @@ el('authLogoutBtn').addEventListener('click',function(){
 });
 updateButtons();
 loadStoredAuth();
+})();
+</script>
+<script>
+/* ===== Floating back-to-top: scroll the right pane and the page to the very top ===== */
+(function(){
+  var btn=document.getElementById('toTopBtn');
+  if(!btn){return;}
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pane=document.getElementById('content');
+    /* Far jumps use an instant jump (same rule as the TOC jumps): smooth-scrolling a
+       huge distance gets interrupted when lazy-rendered categories grow the height. */
+    var far=pane&&pane.scrollTop>pane.clientHeight*3;
+    var behavior=(reduce||far)?'auto':'smooth';
+    if(pane){pane.scrollTo({top:0,behavior:behavior});}
+    window.scrollTo({top:0,behavior:behavior});
+  });
 })();
 </script>
 </body>
