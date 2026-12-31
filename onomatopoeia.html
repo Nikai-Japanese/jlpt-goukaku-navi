@@ -251,14 +251,22 @@ body:not(.gate-unlocked) .layout{display:none!important}
 #authLogoutBtn{flex:0 0 auto;border:none;cursor:pointer;background:#fff1e0;color:#c2410c;
   font:inherit;font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 13px}
 #authLogoutBtn:hover{background:#ffe4c4}
-/* ===== Back-to-JLPT-top button (added; matches terms/contact .backHomeFoot design) ===== */
-.backToJlptTop{display:inline-block;background:#fff;border:1.5px solid #a5b4fc;color:#3730a3;
-  font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:10px 18px;line-height:1.4}
-.backToJlptTop:hover{background:#eef2ff;text-decoration:none}
-.backToJlptTop:focus-visible{outline:3px solid #3730a3;outline-offset:2px}
+/* ===== Back-to-JLPT-top button (redesigned: pale peach bg, SVG arrow chip, fixed 2-line label) ===== */
+.backToJlptTop{display:inline-flex;align-items:center;gap:10px;background:#fff1e0;border:1.5px solid #fdba74;color:#9a3412;
+  font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:9px 18px 9px 11px;line-height:1.3;
+  box-shadow:0 2px 8px rgba(194,65,12,.10);transition:background .15s,border-color .15s,box-shadow .15s}
+.backToJlptTop:hover{background:#ffe4c4;border-color:#fb923c;box-shadow:0 3px 10px rgba(194,65,12,.16);text-decoration:none}
+.backToJlptTop:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+.backArrow{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#f97316;
+  display:inline-flex;align-items:center;justify-content:center}
+.backArrow svg{display:block}
+.backLabel{display:inline-block;text-align:left}
+.backLine1,.backLine2{display:block;white-space:nowrap}
+.backLine1{font-weight:800;font-size:.98rem;letter-spacing:.02em}
+.backLine2{font-weight:700;font-size:.9rem}
 .gateBackWrap{margin:0 0 16px}
 .tocBackWrap{position:sticky;top:0;z-index:6;background:#fff2df;padding:2px 0 10px;margin:0 0 2px}
-.tocBackWrap .backToJlptTop{display:block;text-align:center}
+.tocBackWrap .backToJlptTop{display:flex;justify-content:center}
 @media (max-width:767px){.tocBackWrap{position:static;padding:0 0 8px;margin:0}}
 @media print{#gateOverlay,#authChip{display:none!important}}
 @media print{.gateBackWrap,.tocBackWrap{display:none!important}}
@@ -268,7 +276,7 @@ body:not(.gate-unlocked) .layout{display:none!important}
 
 <div id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gateCard">
-  <div class="gateBackWrap"><a class="backToJlptTop" href="index.html"><span aria-hidden="true">←</span> JLPT合格ナビ トップページへ戻る</a></div>
+  <div class="gateBackWrap"><a class="backToJlptTop" href="index.html"><span class="backArrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5.5 4.5 12 11 18.5"/></svg></span><span class="backLabel"><span class="backLine1">JLPT合格ナビ</span><span class="backLine2">トップページへ戻る</span></span></a></div>
   <span class="gateBadge">JLPT合格ナビ 有料プラン特典</span>
   <h1 id="gateTitle">オノマトペ表 4505</h1>
   <p class="gateLead">このオノマトペ表（擬音語・擬態語 4,505語）は、JLPT合格ナビ有料プランの特典です。有料プランにご登録のメールアドレスでログインすると見られます。</p>
@@ -298,7 +306,7 @@ body:not(.gate-unlocked) .layout{display:none!important}
 <div class="layout">
 
 <nav class="toc" aria-label="目次">
-  <div class="tocBackWrap"><a class="backToJlptTop" href="index.html"><span aria-hidden="true">←</span> JLPT合格ナビ トップページへ戻る</a></div>
+  <div class="tocBackWrap"><a class="backToJlptTop" href="index.html"><span class="backArrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M11 5.5 4.5 12 11 18.5"/></svg></span><span class="backLabel"><span class="backLine1">JLPT合格ナビ</span><span class="backLine2">トップページへ戻る</span></span></a></div>
   <p class="toc-title">目次 ｜ CONTENTS ｜ 目錄</p>
   <ul>
       <li><a class="toc-link" href="#sec-feel"><span class="toc-icon" aria-hidden="true">💗</span><span class="toc-name">感情・気持ち</span><span class="toc-count">352</span></a></li>
