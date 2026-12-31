@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JLPT合格ナビ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Ctext x='32' y='42' font-size='24' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EJL%3C/text%3E%3C/svg%3E">
-<meta name="description" content="JLPT N5〜N1対策。文法・語彙・表現・敬語をカテゴリー別に練習でき、解説は4言語、弱点表示つき。各レベル毎日3問まで無料、有料版は月US$1（予定）。">
+<meta name="description" content="JLPT N5〜N1対策。文法・語彙・表現・敬語をカテゴリー別に練習でき、解説は4言語、弱点表示つき。読解・聴解は含まれません。各レベル毎日3問まで無料、有料版は月US$1（予定）。">
 <style>
 :root{
  --indigo-950:#1e1b4b;--indigo-900:#312e81;--indigo-800:#3730a3;--indigo-700:#4338ca;
@@ -54,8 +54,10 @@ select#lang{padding:9px 34px 9px 13px;border-radius:11px;font-size:.93rem;font-w
  radial-gradient(900px 480px at 85% -10%,rgba(99,102,241,.28),transparent 60%),
  radial-gradient(700px 420px at -10% 110%,rgba(129,140,248,.22),transparent 60%),
  linear-gradient(160deg,var(--indigo-950) 0%,var(--indigo-900) 52%,var(--indigo-800) 100%);
- color:#fff}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgba(255,255,255,.14)}
+ background-color:var(--indigo-900);color:#fff;
+ /* 下端の白い隙間対策: 背景を2px延ばして次セクションへ重ね、レイアウト位置は不変にする。
+    以前あった下端1pxの白線(::after)は淡い帯に見えるため置かない */
+ padding-bottom:2px;margin-bottom:-2px}
 .heroGrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center;padding:76px 24px 84px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
  color:var(--indigo-100);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:700;letter-spacing:.08em}
@@ -155,7 +157,7 @@ legend .step{display:inline-flex;align-items:center;justify-content:center;width
 .grid{display:grid;gap:10px}
 .grid5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .gridCat{grid-template-columns:repeat(5,minmax(0,1fr))}
-.choice{padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:#fbfbfe;color:var(--ink);
+.choice{padding:8px 6px;text-wrap:balance;border-radius:14px;border:1.5px solid var(--line);background:#fbfbfe;color:var(--ink);
  font-weight:700;height:64px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;
  overflow-wrap:anywhere;line-height:1.35;transition:border-color .15s,background .15s,transform .15s}
 .choice:hover{border-color:var(--indigo-400);transform:translateY(-1px)}
@@ -303,6 +305,11 @@ details.reviewWrap>summary{font-weight:800;cursor:pointer;padding:13px 4px}
 .modalPrice .per{color:var(--slate-500);font-weight:600}
 .modal p{line-height:1.8;color:var(--slate-700);margin:8px 0}
 .modal ul{line-height:1.9;padding-left:1.25em;margin:14px 0 20px;color:var(--slate-700);font-weight:600}
+.modal h2{text-wrap:balance;line-break:strict}
+.modal p,.modal li,.weakBox,.lockBox,.feedback,.authHelp,.authStatus{text-wrap:pretty;line-break:strict;overflow-wrap:break-word}
+.pricingTerms{padding:0 24px 24px;margin:-14px 0 0;color:var(--slate-500);font-size:.88rem;line-height:1.75;text-align:center;text-wrap:pretty;line-break:strict}
+html[lang="en"] .choice{font-size:.92rem;padding-left:4px;padding-right:4px}
+@media(max-width:680px){html[lang="en"] .choice{font-size:.82rem}}
 /* admin counter (only with ?admin) */
 .adminPanel{max-width:820px;margin:0 auto 48px;border:1.5px dashed #94a3b8;background:#f8fafc;border-radius:16px;padding:16px 18px;font-size:.92rem;line-height:1.6;color:#334155;overflow-wrap:anywhere}
 .adminPanel h2{font-size:1rem;margin:0 0 6px;color:#1e293b}
@@ -508,6 +515,7 @@ table.pricing th,table.pricing td,.pricingNote,
     <button type="button" class="paidBtn" id="pricingPaidBtn" onclick="goPremium()"></button>
    </div>
    <p class="pricingNote" id="pricingNote"></p>
+    <p class="pricingTerms" id="pricingTerms"></p>
   </div>
  </section>
 
@@ -587,7 +595,7 @@ table.pricing th,table.pricing td,.pricingNote,
   <ul id="modalList"></ul>
   <button type="button" class="paidBtn" id="modalSubscribeBtn" onclick="goPremium()"></button>
   <p class="authStatus ok hidden" id="modalPaidNote" role="status"></p>
-  <hr class="modalDivider">
+  <hr class="modalDivider" id="modalDivider">
   <div id="modalAuthWrap">
    <button type="button" class="authToggle" id="modalAuthToggle" onclick="toggleAuthForm('modal')" aria-expanded="false"></button>
    <form class="authBox hidden" id="modalAuthForm" onsubmit="return authSubmit('modal',event)" novalidate>
@@ -633,7 +641,34 @@ const CREEM_CHECKOUT_URL='';
    手順は jlpt-auth-gas.js / jlpt-contact-gas.js 冒頭）。
    空の間はチェック欄なしで今まで通りコード送信できる。 */
 const TURNSTILE_SITE_KEY='';
-let lang='ja', paid=false, paidEmail='', paidPeriodEnd='';
+const LANG_KEY='jlpt-lang';
+function normalizeLang(v){
+ const s=String(v||'').toLowerCase();
+ if(s.indexOf('ja')===0)return 'ja';
+ if(s==='zh-tw'||s==='zh-hk'||s==='zh-mo'||s.indexOf('zh-hant')===0||s.indexOf('-hant')!==-1)return 'zh-TW';
+ if(s.indexOf('zh')===0)return 'zh-CN';
+ if(s.indexOf('en')===0)return 'en';
+ return null;
+}
+function detectBrowserLang(){
+ const nav=String(navigator.language||'').toLowerCase();
+ if(nav.indexOf('ja')===0)return 'ja';
+ if(nav==='zh-tw'||nav==='zh-hk'||nav==='zh-mo'||nav.indexOf('zh-hant')===0||nav.indexOf('-hant')!==-1)return 'zh-TW';
+ if(nav.indexOf('zh')===0)return 'zh-CN';
+ return 'en';
+}
+function initialLang(){
+ try{
+  const q=normalizeLang(new URLSearchParams(window.location.search).get('lang'));
+  if(q){try{localStorage.setItem(LANG_KEY,q)}catch(e){}return q}
+ }catch(e){}
+ try{
+  const saved=normalizeLang(localStorage.getItem(LANG_KEY));
+  if(saved)return saved;
+ }catch(e){}
+ return detectBrowserLang();
+}
+let lang=initialLang(), paid=false, paidEmail='', paidPeriodEnd='';
 let selLevel='N5', selCat='ALL', selCount=10; /* 有料版のデフォルトは10問。無料版は開始時に残り無料分（最大3問）へ丸める */
 let active=[], idx=0, log=[], answered=false, selectedOpt=null, shuffledOpts=[];
 const FREE_USED_KEY='jlptFreeUsedV1'; /* {date:'YYYY-MM-DD', used:{N5:0,...}} */
@@ -642,7 +677,7 @@ let freeUsedDate='';
 const freeUsed={N5:0,N4:0,N3:0,N2:0,N1:0};
 
 const T={
-ja:{title:'JLPT合格ナビ',desc:'N5からN1まで各レベル1,000問、合計5,000問。文法・語彙・表現・敬語をカテゴリー別に練習できるJLPT対策サービスです。まずは無料で試してみてください。',
+ja:{title:'JLPT合格ナビ',desc:'N5からN1まで各レベル1,000問、合計5,000問。文法・語彙・表現・敬語をカテゴリー別に練習できるJLPT対策サービスです。まずは無料で試してみてください。文法・語彙・表現・敬語の練習です。読解・聴解は含まれません。',
  level:'レベル',cat:'カテゴリー',count:'1回の問題数',countFreeGuide:'無料版は各レベル毎日3問です。有料版では、1回に5〜100問を選べます。',start:'テスト開始',retry:'もう一度（同じ設定）',top:'トップへ戻る',
  cats:{ALL:'すべて',文法:'文法',語彙:'語彙',表現:'表現',敬語:'敬語'},
  paidTop:'有料版',paidTopActive:'有料利用中',paidBtn:'有料版を見る',freeMode:'無料モード',paidMode:'有料プラン利用中',
@@ -655,11 +690,11 @@ ja:{title:'JLPT合格ナビ',desc:'N5からN1まで各レベル1,000問、合計
  correct:'○ 正解！',wrong:'× 不正解',correctAns:'正解',yourAns:'あなたの回答',exp:'💡 解説',
  lockedExp:'🔒 解説は有料版で見られます。',next:'次の問題へ',seeResult:'結果を見る',
  breakTitle:'カテゴリー別 正答率',weak:(c,p)=>'弱点は「'+c+'」です（正答率 '+p+'%）。このカテゴリーを中心に復習しましょう。',
- perfect:'全問正解！すばらしいです。',review:'回答と解説を見直す',
+ perfect:'全問正解！すばらしいです。',review:'回答と解説を見直す',reviewFree:'回答を見直す',weakNote:n=>'（'+n+'問での参考です）',retryPremium:'有料版を見る',startPremium:'有料版を見る',
  resultFree:'今日の無料分はここまでです。有料版では、続きの問題とすべての解説が見られます。明日また各レベル3問解けます。',
  modalTitle:'有料版について',modalBody:'有料版は準備中です。決済ページへのリンクは、決まり次第ここに入ります。',
  modalBodyReady:'月US$1で、すべての問題と解説が利用できます。申し込み日は無料、翌日から1か月間有効です。',
- modalList:['各レベル1,000問、合計5,000問すべてを解けます','すべての解説が見られます','1回に5〜100問を選べます','申し込み日は無料、翌日から1か月間有効'],
+ modalList:['各レベル1,000問、合計5,000問すべてを解けます','すべての解説が見られます','1回に5〜100問を選べます','申し込み日は無料、翌日から1か月間有効','毎月自動更新されます。解約はCreemの管理ページ／領収メール内のリンクからご自身で手続きでき、解約後も期間末まで利用できます。申し込み日当日に解約すれば無課金です','価格はUS$1に、国により税金が加算される場合があります。総額は決済画面で表示されます。決済はCreemが処理し、カード番号を当サイトで保持しません'],
  subscribeBtn:'有料版に申し込む',subscribeSoon:'有料版は準備中です',close:'閉じる',scoreOf:(a,b)=>a+' / '+b+' 問正解',
  authAlready:'すでに購読中の方はこちら',authTitle:'購読中の方（ログイン）',
  authHelp:'お申し込み時のメールアドレスを入力してください。確認コードを送信します。',
@@ -678,24 +713,24 @@ ja:{title:'JLPT合格ナビ',desc:'N5からN1まで各レベル1,000問、合計
  authTurnstile:'「私はロボットではありません」の確認を完了してから、もう一度押してください。',
  authLogout:'ログアウト（この端末の有料判定を解除）',
  paidAs:e=>'購読中：'+e,paidUntil:d=>'有効期限：'+d},
-en:{title:'JLPT Pass Navigator',desc:'1,000 questions at each level from N5 to N1 — 5,000 in total — covering grammar, vocabulary, expressions and keigo by category. Try it free first.',
- level:'Level',cat:'Category',count:'Questions per session',countFreeGuide:'Free: 3 questions per level every day. With Premium, choose 5–100 questions per session.',start:'Start test',retry:'Try again (same settings)',top:'Back to top',
- cats:{ALL:'All',文法:'Grammar（文法）',語彙:'Vocabulary（語彙）',表現:'Expressions（表現）',敬語:'Keigo（敬語）'},
- paidTop:'Premium',paidTopActive:'Premium active',paidBtn:'See Premium',freeMode:'Free mode',paidMode:'Premium plan active',
+en:{title:'JLPT Pass Navigator',desc:'1,000 questions at each level from N5 to N1 — 5,000 in total — covering grammar, vocabulary, expressions and keigo by category. Try it free first. Practice covers grammar, vocabulary, expressions and keigo. Reading and listening are not included.',
+ level:'Level',cat:'Category',count:'Questions per session',countFreeGuide:'Free: 3 questions per level every day. With Premium, choose 5–100 questions per session.',start:'Start practicing',retry:'Try again (same settings)',top:'Back to top',
+ cats:{ALL:'All',文法:'Grammar',語彙:'Vocabulary',表現:'Expressions',敬語:'Keigo'},
+ paidTop:'Premium',paidTopActive:'Premium active',paidBtn:'Unlock explanations',freeMode:'Free mode',paidMode:'Premium plan active',
  freeDesc:'In free mode you can answer up to 3 questions per level every day. Explanations are available in Premium.',
  paidDesc:'Your Premium plan is active. All questions and explanations are available. Choose 5–100 questions per session.',
- freeLeft:n=>'Free mode: '+n+' question(s) left for this level today.',
+ freeLeft:n=>'Free mode: '+n+(n===1?' question':' questions')+' left for this level today.',
  freeDone:'You have used today\'s 3 free questions for this level. You can answer 3 more tomorrow — or continue now with Premium.',
  lock:'🔒 Premium',instruction:'Choose the most appropriate word for （　）.',
  keigoInstruction:'Choose the most appropriate keigo (honorific) expression.',
  correct:'○ Correct!',wrong:'× Incorrect',correctAns:'Correct answer',yourAns:'Your answer',exp:'💡 Explanation',
  lockedExp:'🔒 Explanations are available in Premium.',next:'Next question',seeResult:'See result',
  breakTitle:'Accuracy by category',weak:(c,p)=>'Your weak point is "'+c+'" ('+p+'% correct). Focus your review on this category.',
- perfect:'All correct! Excellent.',review:'Review answers and explanations',
+ perfect:'All correct! Excellent.',review:'Review answers and explanations',reviewFree:'Review your answers',weakNote:n=>'(Based on only '+n+(n===1?' question':' questions')+' — just a rough guide.)',retryPremium:'Unlock explanations',startPremium:'Unlock explanations',
  resultFree:'That is today\'s free set. With Premium you can continue now and see all explanations — or come back tomorrow for 3 more per level.',
  modalTitle:'About Premium',modalBody:'Premium is coming soon. A link to the payment page will be placed here once it is ready.',
  modalBodyReady:'Get all questions and explanations for US$1/month. The sign-up day is free; your month runs from the next day.',
- modalList:['Access all 5,000 questions (1,000 per level)','See all explanations','Choose 5–100 questions per session','Sign-up day free, then valid for one month from the next day'],
+ modalList:['Access all 5,000 questions (1,000 per level)','See all explanations','Choose 5–100 questions per session','Sign-up day free, then valid for one month from the next day','Renews automatically each month. Cancel it yourself from Creem’s management page or the link in your receipt email; you can keep using Premium until the end of the period, and canceling on the signup day is free of charge','The price is US$1 plus tax where applicable in your country; the total is shown at checkout. Payments are processed by Creem, and this site does not store your card number'],
  subscribeBtn:'Subscribe to Premium',subscribeSoon:'Premium is coming soon',close:'Close',scoreOf:(a,b)=>a+' / '+b+' correct',
  authAlready:'Already subscribed? Log in here',authTitle:'Subscribers (log in)',
  authHelp:'Enter the email address you used when subscribing. We will send you a verification code.',
@@ -714,25 +749,25 @@ en:{title:'JLPT Pass Navigator',desc:'1,000 questions at each level from N5 to N
  authTurnstile:'Please complete the “I am not a robot” check, then try again.',
  authLogout:'Log out (remove Premium from this device)',
  paidAs:e=>'Subscribed as: '+e,paidUntil:d=>'Valid until: '+d},
-'zh-TW':{title:'JLPT 合格導航',desc:'從N5到N1每個級別1,000題、合計5,000題，依文法・詞彙・表現・敬語等類別練習的JLPT備考服務。先免費試用看看吧。',
- level:'級別',cat:'類別',count:'每次題數',countFreeGuide:'免費版每個級別每天3題。付費版每次可選擇5～100題。',start:'開始測試',retry:'再試一次（相同設定）',top:'回到首頁',
- cats:{ALL:'全部',文法:'文法',語彙:'詞彙（語彙）',表現:'表現',敬語:'敬語'},
+'zh-TW':{title:'JLPT 合格導航',desc:'從N5到N1每個級別1,000題、合計5,000題，依文法・詞彙・表現・敬語等類別練習的JLPT備考服務。先免費試用看看吧。練習範圍為文法、詞彙、表現與敬語，不含閱讀與聽力。',
+ level:'級別',cat:'類別',count:'每次題數',countFreeGuide:'免費版每個級別每天3題。付費版每次可選擇5～100題。',start:'開始測驗',retry:'再試一次（相同設定）',top:'回到首頁',
+ cats:{ALL:'全部',文法:'文法',語彙:'詞彙',表現:'表現',敬語:'敬語'},
  paidTop:'付費版',paidTopActive:'付費版使用中',paidBtn:'查看付費版',freeMode:'免費模式',paidMode:'付費方案使用中',
- freeDesc:'免費模式每個級別每天可作答3題。解說可在付費版查看。',
- paidDesc:'付費方案使用中。可查看所有題目與解說。每次可選擇5～100題。',
+ freeDesc:'免費模式每個級別每天可作答3題。解析可在付費版查看。',
+ paidDesc:'付費方案使用中。可查看所有題目與解析。每次可選擇5～100題。',
  freeLeft:n=>'免費模式：此級別今天還可作答'+n+'題。',
- freeDone:'今天此級別的免費3題已作答完畢。明天可再作答3題；付費版可立即繼續作答並查看解說。',
+ freeDone:'今天此級別的免費3題已作答完畢。明天可再作答3題；付費版可立即繼續作答並查看解析。',
  lock:'🔒 付費',instruction:'請選出最適合填入（　）的選項。',
  keigoInstruction:'請選出最恰當的敬語。',
- correct:'○ 答對了！',wrong:'× 答錯了',correctAns:'正確答案',yourAns:'你的回答',exp:'💡 解說',
- lockedExp:'🔒 解說可在付費版查看。',next:'下一題',seeResult:'查看結果',
+ correct:'○ 答對了！',wrong:'× 答錯了',correctAns:'正確答案',yourAns:'你的答案',exp:'💡 解析',
+ lockedExp:'🔒 解析可在付費版查看。',next:'下一題',seeResult:'查看結果',
  breakTitle:'各類別正確率',weak:(c,p)=>'你的弱點是「'+c+'」（正確率 '+p+'%）。建議以此類別為主複習。',
- perfect:'全部答對！太棒了。',review:'查看回答與解說',
- resultFree:'今天的免費題目到此為止。付費版可立即繼續作答並查看所有解說；明天每個級別可再作答3題。',
- modalTitle:'關於付費版',modalBody:'付費版準備中。付款頁面連結確定後會放在這裡。',
- modalBodyReady:'每月US$1即可使用所有題目與解說。申辦當天免費，翌日起有效1個月。',
- modalList:['可作答每個級別1,000題、合計5,000題','可查看所有解說','每次可選擇5～100題','申辦當天免費，翌日起有效1個月'],
- subscribeBtn:'申辦付費版',subscribeSoon:'付費版準備中',close:'關閉',scoreOf:(a,b)=>'答對 '+a+' / '+b+' 題',
+ perfect:'全部答對！太棒了。',review:'查看答案與解析',reviewFree:'查看你的答案',weakNote:n=>'（僅以'+n+'題判斷，僅供參考）',retryPremium:'查看方案與價格',startPremium:'查看方案與價格',
+ resultFree:'今天的免費題目到此為止。付費版可立即繼續作答並查看所有解析；明天每個級別可再作答3題。',
+ modalTitle:'關於付費版',modalBody:'付費版即將推出。付款頁面連結確定後會放在這裡。',
+ modalBodyReady:'每月US$1即可使用所有題目與解析。申辦當天免費，隔天起有效1個月。',
+ modalList:['可作答每個級別1,000題、合計5,000題','可查看所有解析','每次可選擇5～100題','申辦當天免費，隔天起有效1個月','每月自動續訂。取消訂閱可由您本人透過 Creem 管理頁面／收據郵件中的連結辦理，取消後仍可使用至當期結束。申辦當天取消不收費','價格為 US$1，依國家不同可能另加稅金，總額會顯示在結帳頁面。付款由 Creem 處理，本站不會保存您的卡號'],
+ subscribeBtn:'申辦付費版',subscribeSoon:'付費版即將推出',close:'關閉',scoreOf:(a,b)=>'答對 '+a+' / '+b+' 題',
  authAlready:'已訂閱者請點此',authTitle:'訂閱者登入',
  authHelp:'請輸入申辦時使用的電子郵件地址，我們會寄送確認碼。',
  authEmailLabel:'電子郵件地址',authEmailPh:'you@example.com',
@@ -750,41 +785,41 @@ en:{title:'JLPT Pass Navigator',desc:'1,000 questions at each level from N5 to N
  authTurnstile:'請完成「我不是機器人」驗證後再試一次。',
  authLogout:'登出（解除此裝置的付費判定）',
  paidAs:e=>'訂閱中：'+e,paidUntil:d=>'有效期限：'+d},
-'zh-CN':{title:'JLPT 合格导航',desc:'从N5到N1每个级别1,000题、合计5,000题，按语法・词汇・表达・敬语等类别练习的JLPT备考服务。先免费试用看看吧。',
- level:'级别',cat:'类别',count:'每次题数',countFreeGuide:'免费版每个级别每天3题。付费版每次可选择5～100题。',start:'开始测试',retry:'再试一次（相同设置）',top:'回到首页',
- cats:{ALL:'全部',文法:'语法（文法）',語彙:'词汇（語彙）',表現:'表达（表現）',敬語:'敬语（敬語）'},
+'zh-CN':{title:'JLPT 合格导航',desc:'从N5到N1每个级别1,000题、合计5,000题，按语法・词汇・表达・敬语等分类练习的JLPT备考服务。先免费体验一下。练习范围为语法、词汇、表达和敬语，不包含阅读和听力。',
+ level:'级别',cat:'分类',count:'每次题数',countFreeGuide:'免费版每个级别每天3题。付费版每次可选择5～100题。',start:'开始练习',retry:'再试一次（相同设置）',top:'回到首页',
+ cats:{ALL:'全部',文法:'语法',語彙:'词汇',表現:'表达',敬語:'敬语'},
  paidTop:'付费版',paidTopActive:'付费版使用中',paidBtn:'查看付费版',freeMode:'免费模式',paidMode:'付费方案使用中',
- freeDesc:'免费模式每个级别每天可作答3题。解说可在付费版查看。',
- paidDesc:'付费方案使用中。可查看所有题目与解说。每次可选择5～100题。',
- freeLeft:n=>'免费模式：此级别今天还可作答'+n+'题。',
- freeDone:'今天此级别的免费3题已作答完毕。明天可再作答3题；付费版可立即继续作答并查看解说。',
+ freeDesc:'免费模式每个级别每天可做3题。解析可在付费版查看。',
+ paidDesc:'付费方案使用中。可查看所有题目与解析。每次可选择5～100题。',
+ freeLeft:n=>'免费模式：此级别今天还可做'+n+'题。',
+ freeDone:'今天此级别的免费3题已做完。明天可再做3题；付费版可立即继续做题并查看解析。',
  lock:'🔒 付费',instruction:'请选择最适合填入（　）的选项。',
  keigoInstruction:'请选择最恰当的敬语。',
- correct:'○ 答对了！',wrong:'× 答错了',correctAns:'正确答案',yourAns:'你的回答',exp:'💡 解说',
- lockedExp:'🔒 解说可在付费版查看。',next:'下一题',seeResult:'查看结果',
- breakTitle:'各类别正确率',weak:(c,p)=>'你的弱点是「'+c+'」（正确率 '+p+'%）。建议以此类别为主复习。',
- perfect:'全部答对！太棒了。',review:'查看回答与解说',
- resultFree:'今天的免费题目到此为止。付费版可立即继续作答并查看所有解说；明天每个级别可再作答3题。',
- modalTitle:'关于付费版',modalBody:'付费版准备中。付款页面链接确定后会放在这里。',
- modalBodyReady:'每月US$1即可使用所有题目与解说。申办当天免费，次日起有效1个月。',
- modalList:['可作答每个级别1,000题、合计5,000题','可查看所有解说','每次可选择5～100题','申办当天免费，次日起有效1个月'],
- subscribeBtn:'申办付费版',subscribeSoon:'付费版准备中',close:'关闭',scoreOf:(a,b)=>'答对 '+a+' / '+b+' 题',
+ correct:'○ 答对了！',wrong:'× 答错了',correctAns:'正确答案',yourAns:'你的答案',exp:'💡 解析',
+ lockedExp:'🔒 解析可在付费版查看。',next:'下一题',seeResult:'查看结果',
+ breakTitle:'各分类正确率',weak:(c,p)=>'你的薄弱项是「'+c+'」（正确率 '+p+'%）。建议以此分类为主复习。',
+ perfect:'全部答对！太棒了。',review:'查看答案与解析',reviewFree:'查看你的答案',weakNote:n=>'（仅根据'+n+'题判断，仅供参考）',retryPremium:'查看价格',startPremium:'查看价格',
+ resultFree:'今天的免费题目到此为止。付费版可立即继续做题并查看所有解析；明天每个级别可再做题3题。',
+ modalTitle:'关于付费版',modalBody:'付费版准备中。支付页面链接确定后会放在这里。',
+ modalBodyReady:'每月US$1即可使用所有题目与解析。开通当天免费，次日起有效1个月。',
+ modalList:['每个级别1,000题、合计5,000题全部可做','可查看所有解析','每次可选择5～100题','开通当天免费，次日起有效1个月','每月自动续订。取消订阅可由您本人通过 Creem 管理页面／收据邮件中的链接办理，取消后仍可使用至当期结束。开通当天取消不收费','价格为 US$1，根据国家不同可能另加税金，总额会在支付页面显示。支付由 Creem 处理，本站不会保存您的卡号'],
+ subscribeBtn:'开通付费版',subscribeSoon:'付费版准备中',close:'关闭',scoreOf:(a,b)=>'答对 '+a+' / '+b+' 题',
  authAlready:'已订阅者请点此',authTitle:'订阅者登录',
- authHelp:'请输入申办时使用的电子邮件地址，我们会发送确认码。',
- authEmailLabel:'电子邮件地址',authEmailPh:'you@example.com',
- authSendCode:'发送确认码',authSending:'发送中…',
- authCodeSent:'若此电子邮件有有效订阅，确认码已发送，请查看邮箱。',
- authCodeLabel:'确认码（6位数字）',authVerify:'确认并开启付费版',authVerifying:'确认中…',
- authResend:'重新发送确认码',authChangeEmail:'变更电子邮件地址',
+ authHelp:'请输入开通时使用的邮箱，我们会发送验证码。',
+ authEmailLabel:'邮箱',authEmailPh:'you@example.com',
+ authSendCode:'发送验证码',authSending:'发送中…',
+ authCodeSent:'若此邮箱有有效订阅，验证码已发送，请查收。',
+ authCodeLabel:'验证码（6位数字）',authVerify:'验证并开通付费版',authVerifying:'验证中…',
+ authResend:'重新发送验证码',authChangeEmail:'更换邮箱',
  authSuccess:'确认完成，付费方案已启用。',
- authInvalidEmail:'请确认电子邮件地址格式。',
- authInvalidCode:'确认码不正确，请重新输入。',
- authExpiredCode:'确认码已过期，请重新发送。',
- authNotPaid:'无法确认此电子邮件的订阅，请确认是否为申办时使用的地址。',
+ authInvalidEmail:'请确认邮箱格式。',
+ authInvalidCode:'验证码不正确，请重新输入。',
+ authExpiredCode:'验证码已过期，请重新发送。',
+ authNotPaid:'无法确认此邮箱的订阅，请确认是否为开通时使用的邮箱。',
  authError:'发生连接错误，请稍后再试。',
  authComingSoon:'此功能准备中，请稍候。',
  authTurnstile:'请完成“我不是机器人”验证后再试一次。',
- authLogout:'登出（解除此设备的付费判定）',
+ authLogout:'退出登录（取消此设备的付费状态）',
  paidAs:e=>'订阅中：'+e,paidUntil:d=>'有效期限：'+d}
 };
 function t(){return T[lang]}
@@ -821,6 +856,7 @@ function buildChoices(){
  }
  syncLevelCards();
 }
+function isFreeExhausted(){return !paid&&freeUsed[selLevel]>=FREE_LIMIT}
 function updateSetup(){
  const x=t();ensureFreeDate();
  el('modeCard').classList.toggle('paidOn',paid);
@@ -835,7 +871,7 @@ function updateSetup(){
  el('paidBtnSetup').classList.toggle('hidden',paid);
  el('logoutBtn').classList.toggle('hidden',!paid);
  el('logoutBtn').textContent=x.authLogout;
- el('setupAuthWrap').classList.toggle('hidden',paid);
+ el('setupAuthWrap').classList.toggle('hidden',paid||!String(AUTH_URL||'').trim());
  el('paidTopBtn').textContent=paid?x.paidTopActive:x.paidTop;
  const pp=el('pricingPaidBtn');
  if(pp){pp.disabled=paid;if(paid)pp.textContent=x.paidMode}
@@ -846,16 +882,17 @@ function updateSetup(){
   note.textContent=left>0?x.freeLeft(left):x.freeDone;
   note.classList.remove('hidden');
  }
+ el('startBtn').textContent=isFreeExhausted()?x.startPremium:x.start;
 }
 function applyLang(){
- const x=t();document.documentElement.lang=lang;
+ const x=t();document.documentElement.lang=lang;el('lang').value=lang;
  el('title').textContent=x.title;el('desc').textContent=x.desc;
  el('paidBtnSetup').textContent=x.paidBtn;
  el('levelLabel').textContent=x.level;el('catLabel').textContent=x.cat;el('countLabel').textContent=x.count;
  el('countFreeText').textContent=x.countFreeGuide;el('countFreeBtn').textContent=x.paidBtn;
  el('startBtn').textContent=x.start;el('quitBtn').textContent=x.top;
- el('retryBtn').textContent=x.retry;el('topBtn').textContent=x.top;
- el('breakTitle').textContent=x.breakTitle;el('reviewSummary').textContent=x.review;
+ el('retryBtn').textContent=isFreeExhausted()?x.retryPremium:x.retry;el('topBtn').textContent=x.top;
+ el('breakTitle').textContent=x.breakTitle;el('reviewSummary').textContent=paid?x.review:x.reviewFree;
  document.title=x.title;
  renderLanding();
  applyModalLang();
@@ -864,7 +901,7 @@ function applyLang(){
  if(!el('quiz').classList.contains('hidden')&&active.length)renderQuestion(false);
  if(!el('result').classList.contains('hidden')&&log.length)renderResult();
 }
-function changeLanguage(){lang=el('lang').value;applyLang()}
+function changeLanguage(){lang=el('lang').value;try{localStorage.setItem(LANG_KEY,lang)}catch(e){}applyLang()}
 /* ===== 有料判定（メール＋確認コード、GAS JSONP） ===== */
 function todayStr(){const d=new Date();
  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -965,7 +1002,9 @@ function applyModalLang(){
  sb.textContent=ready?x.subscribeBtn:x.subscribeSoon;
  sb.disabled=!ready;
  sb.classList.toggle('hidden',paid);
- el('modalAuthWrap').classList.toggle('hidden',paid);
+ const authHidden=paid||!String(AUTH_URL||'').trim();
+ el('modalAuthWrap').classList.toggle('hidden',authHidden);
+ el('modalDivider').classList.toggle('hidden',authHidden);
  const note=el('modalPaidNote');
  note.classList.toggle('hidden',!paid);
  if(paid)note.textContent=(Date.now()<modalSuccessUntil)?x.authSuccess
@@ -1253,7 +1292,9 @@ function renderResult(){
   const fill=document.createElement('div');fill.style.width=p+'%';bar.appendChild(fill);row.appendChild(bar);
   bd.appendChild(row);
  });
- el('weakBox').textContent=(score===total)?x.perfect:x.weak(catLabel(weakest.c),weakest.p);
+ el('weakBox').textContent=((score===total)?x.perfect:x.weak(catLabel(weakest.c),weakest.p))+(total<=3?' '+x.weakNote(total):'');
+ el('reviewSummary').textContent=paid?x.review:x.reviewFree;
+ el('retryBtn').textContent=isFreeExhausted()?x.retryPremium:x.retry;
  // paid guidance
  const rp=el('resultPaid');rp.innerHTML='';
  if(!paid){
@@ -1331,14 +1372,15 @@ ja:{
   ['対応レベル','N5〜N1','N5〜N1',true,true]],
  pricingFreeBtn:'無料で試してみる',pricingPaidBtn:'有料版について',
  pricingNote:'有料版は現在準備中です。決済方法が決まり次第、このページでご案内します。',
+  pricingTerms:'有料版は毎月自動更新です。解約はCreemの管理ページ／領収メール内のリンクからご自身で手続きでき、解約後も期間末まで利用できます。申し込み日当日に解約すれば無課金です。価格はUS$1に、国により税金が加算される場合があり、総額は決済画面で表示されます。決済はCreemが処理し、カード番号を当サイトで保持しません。',
  faqTitle:'よくある質問',
  faq:[
-  ['支払い方法を教えてください。','有料版は現在準備中です。月US$1を予定しており、決済方法が決まり次第、このページでご案内します。それまでは無料でお試しいただけます。'],
-  ['解約はいつでもできますか？','月単位のプランを予定しています。解約の方法については、有料版の開始時に分かりやすくご案内する予定です。'],
+  ['支払い方法を教えてください。','有料版は現在準備中です。月US$1を予定しており、決済はCreemが処理します。価格はUS$1に、国により税金が加算される場合があり、総額は決済画面で表示されます。カード番号を当サイトで保持することはありません。それまでは無料でお試しいただけます。'],
+  ['解約はいつでもできますか？','はい。有料版は毎月自動更新ですが、いつでも解約できます。解約はCreemの管理ページ／領収メール内のリンクからご自身で手続きしてください。解約後も期間末まで利用でき、申し込み日当日に解約すれば無課金です。現在の有料期間の最終日の日本時間23:59までに解約すれば、次回分は課金されません。'],
   ['どのレベルを選べばいいですか？','迷ったら、少し低めのレベルから無料で試してみてください。スラスラ解けるようなら一つ上へ、難しいと感じたらそのレベルを固めるのがおすすめです。'],
   ['スマートフォンで使えますか？','はい。アプリは不要で、スマートフォン・タブレット・パソコンのブラウザでそのまま使えます。'],
   ['無料ではどこまで使えますか？','各レベル毎日3問まで解けます。日付が変わるとリセットされます。カテゴリーの選択や弱点表示も無料で使えます。解説と続きの問題は有料版でご利用いただけます。有料版では1回に5〜100問を選べます。']],
- finalTitle:'まずは無料で、3問解いてみてください。',
+ finalTitle:'まずは無料で、各レベル毎日3問解いてみてください。',
  finalDesc:'レベルを選んで、テスト開始を押すだけ。今の実力と弱点が、数分で分かります。',
  finalCta:'無料で試してみる',
  footerTagline:'N5からN1まで各レベル1,000問・合計5,000問。解いて・解説で納得して・弱点をつぶすJLPT対策練習サービスです。',
@@ -1347,34 +1389,34 @@ ja:{
  modalBadge:'PREMIUM',modalPer:'/ 月（予定）'
 },
 en:{
- nav:['Practise','Levels','Features','Pricing','FAQ'],
+ nav:['Practice','Levels','Features','Pricing','FAQ'],
  eyebrow:'JLPT N5–N1 practice',
- catch:'Practise, understand every answer, and fix your weak points.',
+ catch:'Practice, understand every answer, and fix your weak points.',
  cta:'Try it free',ctaSub:'See pricing',
  per:'/ month (Premium, planned)',freeTag:'3 free questions per level, every day',
  points:['1,000 questions per level · 5,000 total','Explanations in 4 languages','Weak-point report','Works on your phone'],
  mockCat:'Grammar',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
  mockExpLabel:'Explanation　',mockExp:'「〜にもかかわらず」 means “despite ~”. He studies Japanese every day despite being busy.',
- practiceTitle:'Start practising now',
- practiceDesc:'Choose a level and category, then press Start. Free: 3 questions per level every day. With Premium, choose 5–100 questions per session.',
+ practiceTitle:'Start practicing now',
+ practiceDesc:'Choose a level and category, then press Start practicing. Free: 3 questions per level every day. With Premium, choose 5–100 questions per session.',
  levelsTitle:'Start from your level',
- levelsDesc:'1,000 questions at each level from N5 to N1 — 5,000 in total. Practise for the level you are aiming at; select a card to set up practice at that level.',
- levelGo:'Practise at this level',levelCount:'1,000 questions',
+ levelsDesc:'1,000 questions at each level from N5 to N1 — 5,000 in total. Practice for the level you are aiming at; select a card to set up practice at that level.',
+ levelGo:'Practice at this level',levelCount:'1,000 questions',
  levelInfo:{
   N5:['Beginner basics','Basic grammar and vocabulary for reading and writing simple sentences. Your first step in Japanese.'],
   N4:['Elementary','Understand everyday topics using basic grammar. The natural next step after N5.'],
   N3:['Intermediate','Handle everyday situations and somewhat complex sentences. A bridge from elementary to intermediate.'],
   N2:['Upper-intermediate','Understand Japanese used in a wide range of situations. A common goal for work and study in Japan.'],
-  N1:['Advanced','Understand advanced Japanese, including abstract and specialised content. For those aiming at the top level.']},
- featuresTitle:'A simple system that moves you towards passing',
+  N1:['Advanced','Understand advanced Japanese, including abstract and specialized content. For those aiming at the top level.']},
+ featuresTitle:'A simple system that moves you toward passing',
  featuresDesc:'No unnecessary steps. Answer, read the explanation, review your weak points — and keep repeating.',
  features:[
-  ['1,000 questions per level, again and again','Each level from N5 to N1 has 1,000 questions — 5,000 in total — so you build real ability instead of memorising answers.'],
-  ['Practise by category','Choose from grammar, vocabulary, expressions and keigo — or focus only on the area you find hardest.'],
+  ['1,000 questions per level, again and again','Each level from N5 to N1 has 1,000 questions — 5,000 in total — so you build real ability instead of memorizing answers.'],
+  ['Practice by category','Choose from grammar, vocabulary, expressions and keigo — or focus only on the area you find hardest.'],
   ['Explanations in 4 languages','Read explanations in Japanese, English, Traditional Chinese or Simplified Chinese, and understand the reason in your own language.'],
   ['See your weak points at a glance','The result screen shows accuracy by category and your weak point, so you know exactly what to review next.'],
-  ['Right on your phone','No app to install. Open your browser and practise in a few spare minutes, on your commute or a break.'],
+  ['Right on your phone','No app to install. Open your browser and practice in a few spare minutes, on your commute or a break.'],
   ['At your own pace','With Premium, choose 5–100 questions per session, from a quick check to a full session, and fit practice into your daily routine.']],
  pricingTitle:'Pricing',
  pricingDesc:'Try it free first. If you want to keep going, Premium is planned at US$1 per month.',
@@ -1388,15 +1430,16 @@ en:{
   ['Levels','N5–N1','N5–N1',true,true]],
  pricingFreeBtn:'Try it free',pricingPaidBtn:'About Premium',
  pricingNote:'Premium is coming soon. Payment details will be announced on this page once they are ready.',
+  pricingTerms:'Premium renews automatically each month. Cancel it yourself from Creem’s management page or the link in your receipt email; you can keep using it until the end of the period, and canceling on the signup day is free of charge. The price is US$1 plus tax where applicable in your country, and the total is shown at checkout. Payments are processed by Creem, and this site does not store your card number.',
  faqTitle:'Frequently asked questions',
  faq:[
-  ['How can I pay?','Premium is currently in preparation, planned at US$1 per month. Payment details will be announced on this page once ready. Until then, please try the free questions.'],
-  ['Can I cancel at any time?','A monthly plan is planned. How to cancel will be explained clearly when Premium launches.'],
+  ['How can I pay?','Premium is currently in preparation, planned at US$1 per month, with payments processed by Creem. The price is US$1 plus tax where applicable in your country, and the total is shown at checkout. This site does not store your card number. Until then, please try the free questions.'],
+  ['Can I cancel at any time?','Yes. Premium renews automatically each month, but you can cancel at any time. Cancel it yourself from Creem’s management page or the link in your receipt email. You can keep using Premium until the end of the period, and canceling on the signup day is free of charge. Cancel by 23:59 Japan time on the last day of the current period and you will not be charged for the next period.'],
   ['Which level should I choose?','If you are unsure, try the free questions at a slightly lower level first. If they feel easy, move up one level; if they feel hard, build your foundation there.'],
   ['Can I use it on my smartphone?','Yes. No app is needed — it works in the browser on your phone, tablet or computer.'],
   ['What is included for free?','You can answer up to 3 questions per level every day (the count resets on a new day), choose categories and see your weak-point report. Explanations and further questions are part of Premium, where you can choose 5–100 questions per session.']],
- finalTitle:'Start with 3 free questions.',
- finalDesc:'Choose a level and press Start. In a few minutes you will see your current level and your weak points.',
+ finalTitle:'Start free with 3 questions per level, every day.',
+ finalDesc:'Choose a level and press Start practicing. In a few minutes you will see your current level and your weak points.',
  finalCta:'Try it free',
  footerTagline:'JLPT practice with 1,000 questions per level from N5 to N1 (5,000 total): answer, understand the explanation, and fix your weak points.',
  terms:'Terms of Service',privacy:'Privacy Policy',refund:'Refund Policy',contact:'Contact',
@@ -1404,17 +1447,17 @@ en:{
  modalBadge:'PREMIUM',modalPer:'/ month (planned)'
 },
 'zh-TW':{
- nav:['開始練習','級別','特色','收費','常見問題'],
+ nav:['開始練習','級別','特色','價格','常見問題'],
  eyebrow:'JLPT N5〜N1 備考',
- catch:'作答、看懂解說、補強弱點，一步步邁向合格。',
- cta:'免費試用',ctaSub:'查看收費',
- per:'/ 月（付費版・預定）',freeTag:'每個級別每天免費3題',
- points:['每個級別1,000題・合計5,000題','4種語言解說','弱點分析','手機也能用'],
+ catch:'作答、看懂解析、補強弱點，一步步邁向合格。',
+ cta:'免費試用',ctaSub:'查看方案與價格',
+ per:'/ 月（預計）',freeTag:'每個級別每天免費3題',
+ points:['每個級別1,000題・合計5,000題','4種語言解析','弱點分析','手機也能用'],
  mockCat:'文法',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
- mockExpLabel:'解說　',mockExp:'「〜にもかかわらず」表示「儘管〜卻…」。雖然很忙，卻每天學習日語，是逆接的句子。',
+ mockExpLabel:'解析　',mockExp:'「〜にもかかわらず」表示「儘管〜卻…」。雖然很忙，卻每天學習日語，是逆接的句子。',
  practiceTitle:'馬上開始練習',
- practiceDesc:'選擇級別與類別，按下開始測試即可。免費版每個級別每天3題；付費版每次可選擇5～100題。',
+ practiceDesc:'選擇級別與類別，按下開始測驗即可。免費版每個級別每天3題；付費版每次可選擇5～100題。',
  levelsTitle:'從你的級別開始',
  levelsDesc:'從N5到N1每個級別1,000題、合計5,000題，依目標級別練習。點選卡片即可設定該級別的練習。',
  levelGo:'練習這個級別',levelCount:'1,000題',
@@ -1425,53 +1468,54 @@ en:{
   N2:['中高級','能理解各種場面所用日語的級別。許多以工作或留學為目標的人會挑戰這一級。'],
   N1:['高級','能理解包含抽象・專業內容的高級日語。挑戰最高級別的選擇。']},
  featuresTitle:'邁向合格的簡單機制',
- featuresDesc:'沒有多餘操作。作答、看解說、複習弱點，輕鬆持續這個循環。',
+ featuresDesc:'沒有多餘操作。作答、看解析、複習弱點，輕鬆持續這個循環。',
  features:[
   ['每個級別1,000題，反覆練習','N5到N1每個級別各1,000題、合計5,000題。不是背答案，而是培養真正解題的實力。'],
   ['依類別練習','可從文法・詞彙・表現・敬語4個類別中選擇練習，也能集中加強最不擅長的領域。'],
-  ['4種語言解說','解說可用日語・英語・繁體中文・简体中文閱讀。用母語理解原因，下次就能活用。'],
+  ['4種語言解析','解析可用日語・英語・繁體中文・简体中文閱讀。用母語理解原因，下次就能活用。'],
   ['弱點一目了然','結果畫面會顯示各類別正確率與弱點，馬上知道接下來該複習什麼。'],
   ['手機直接使用','不需安裝App。通勤或休息的幾分鐘，打開瀏覽器就能練習。'],
   ['依自己的步調','付費版每次可選擇5～100題，從短時間確認到深入演練都能配合，融入每天的學習習慣。']],
- pricingTitle:'收費方案',
- pricingDesc:'先免費試用，想繼續再升級付費版。預定每月US$1。',
- pricingHead:['','免費','付費版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（預定）',
+ pricingTitle:'方案與價格',
+ pricingDesc:'先免費試用，想繼續再升級付費版。預計每月US$1。',
+ pricingHead:['','免費','付費版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（預計）',
  pricingRows:[
   ['可作答題目','每個級別每天3題','每個級別1,000題全部',null,true],
-  ['解說','無','4種語言顯示',false,true],
+  ['解析','無','4種語言顯示',false,true],
   ['每次題數','固定（每個級別每天3題）','可選5～100題',null,true],
   ['類別選擇','可以','可以',true,true],
   ['弱點分析','可以','可以',true,true],
   ['對應級別','N5〜N1','N5〜N1',true,true]],
  pricingFreeBtn:'免費試用',pricingPaidBtn:'關於付費版',
- pricingNote:'付費版目前準備中。付款方式確定後會在此頁面公告。',
+ pricingNote:'付費版即將推出。付款方式確定後會在此頁面公告。',
+  pricingTerms:'付費版每月自動續訂。取消訂閱可由您本人透過 Creem 管理頁面／收據郵件中的連結辦理，取消後仍可使用至當期結束。申辦當天取消不收費。價格為 US$1，依國家不同可能另加稅金，總額會顯示在結帳頁面。付款由 Creem 處理，本站不會保存您的卡號。',
  faqTitle:'常見問題',
  faq:[
-  ['付款方式是什麼？','付費版目前準備中，預定每月US$1。付款方式確定後會在此頁面公告。在那之前，歡迎先免費試用。'],
-  ['可以隨時解約嗎？','預定採月費方案。解約方式會在付費版推出時清楚說明。'],
+  ['付款方式是什麼？','付費版即將推出，預計每月US$1，付款由 Creem 處理。價格為 US$1，依國家不同可能另加稅金，總額會顯示在結帳頁面。本站不會保存您的卡號。在那之前，歡迎先免費試用。'],
+  ['可以隨時取消訂閱嗎？','可以。付費版每月自動續訂，但您可以隨時取消。請由您本人透過 Creem 管理頁面／收據郵件中的連結辦理取消。取消後仍可使用至當期結束，申辦當天取消不收費。只要在當期最後一天日本時間23:59前取消，就不會收取下一期的費用。'],
   ['應該選哪個級別？','不確定的話，先從稍低的級別免費試做看看。覺得輕鬆就往上一級，覺得困難就先打好該級別的基礎。'],
   ['可以用智慧型手機嗎？','可以。不需安裝App，手機・平板・電腦的瀏覽器都能直接使用。'],
-  ['免費版可以使用到什麼程度？','每個級別每天可作答3題，日期變更後重置。類別選擇與弱點分析也可免費使用。解說與後續題目為付費版內容，付費版每次可選擇5～100題。']],
- finalTitle:'先免費作答3題看看吧。',
- finalDesc:'選擇級別，按下開始測試。幾分鐘就能知道目前的實力與弱點。',
+  ['免費版可以使用到什麼程度？','每個級別每天可作答3題，日期變更後重置。類別選擇與弱點分析也可免費使用。解析與後續題目為付費版內容，付費版每次可選擇5～100題。']],
+ finalTitle:'先免費練習：每個級別每天3題。',
+ finalDesc:'選擇級別，按下開始測驗。幾分鐘就能知道目前的實力與弱點。',
  finalCta:'免費試用',
- footerTagline:'從N5到N1每個級別1,000題・合計5,000題，作答・看懂解說・補強弱點的JLPT備考練習服務。',
+ footerTagline:'從N5到N1每個級別1,000題・合計5,000題，作答・看懂解析・補強弱點的JLPT備考練習服務。',
  terms:'使用條款',privacy:'隱私權政策',refund:'退款政策',contact:'聯絡我們',
  disclaimer:'本服務並非日本語能力試驗（JLPT）的官方服務。',
- modalBadge:'PREMIUM',modalPer:'/ 月（預定）'
+ modalBadge:'PREMIUM',modalPer:'/ 月（預計）'
 },
 'zh-CN':{
- nav:['开始练习','级别','特色','收费','常见问题'],
+ nav:['开始练习','级别','特色','价格','常见问题'],
  eyebrow:'JLPT N5〜N1 备考',
- catch:'作答、看懂解说、补强弱点，一步步迈向合格。',
- cta:'免费试用',ctaSub:'查看收费',
- per:'/ 月（付费版・预定）',freeTag:'每个级别每天免费3题',
- points:['每个级别1,000题・合计5,000题','4种语言解说','弱点分析','手机也能用'],
+ catch:'做题、看懂解析、补齐薄弱项，一步步迈向合格。',
+ cta:'免费体验',ctaSub:'查看价格',
+ per:'/ 月（付费版・预计）',freeTag:'每个级别每天免费3题',
+ points:['每个级别1,000题・合计5,000题','4种语言解析','薄弱项分析','手机也能用'],
  mockCat:'语法',mockQ:'彼は忙しい（　）、毎日日本語を勉強しています。',
  mockOpts:['にもかかわらず','ために','によって','に対して'],mockRight:0,
- mockExpLabel:'解说　',mockExp:'「〜にもかかわらず」表示“尽管〜却…”。虽然很忙，却每天学习日语，是转折的句子。',
+ mockExpLabel:'解析　',mockExp:'「〜にもかかわらず」表示“尽管〜却…”。虽然很忙，却每天学习日语，是转折的句子。',
  practiceTitle:'马上开始练习',
- practiceDesc:'选择级别与类别，按下开始测试即可。免费版每个级别每天3题；付费版每次可选择5～100题。',
+ practiceDesc:'选择级别与分类，按下开始练习即可。免费版每个级别每天3题；付费版每次可选择5～100题。',
  levelsTitle:'从你的级别开始',
  levelsDesc:'从N5到N1每个级别1,000题、合计5,000题，按目标级别练习。点选卡片即可设置该级别的练习。',
  levelGo:'练习这个级别',levelCount:'1,000题',
@@ -1482,40 +1526,41 @@ en:{
   N2:['中高级','能理解各种场面所用日语的级别。许多以工作或留学为目标的人会挑战这一级。'],
   N1:['高级','能理解包含抽象・专业内容的高级日语。挑战最高级别的选择。']},
  featuresTitle:'迈向合格的简单机制',
- featuresDesc:'没有多余操作。作答、看解说、复习弱点，轻松持续这个循环。',
+ featuresDesc:'没有多余操作。做题、看解析、复习薄弱项，轻松持续这个循环。',
  features:[
   ['每个级别1,000题，反复练习','N5到N1每个级别各1,000题、合计5,000题。不是背答案，而是培养真正解题的实力。'],
-  ['按类别练习','可从语法・词汇・表达・敬语4个类别中选择练习，也能集中加强最不擅长的领域。'],
-  ['4种语言解说','解说可用日语・英语・繁體中文・简体中文阅读。用母语理解原因，下次就能活用。'],
-  ['弱点一目了然','结果画面会显示各类别正确率与弱点，马上知道接下来该复习什么。'],
+  ['按分类练习','可从语法・词汇・表达・敬语4个分类中选择练习，也能集中加强最不擅长的领域。'],
+  ['4种语言解析','解析可用日语・英语・繁體中文・简体中文阅读。用母语理解原因，下次就能活用。'],
+  ['薄弱项一目了然','结果画面会显示各分类正确率与薄弱项，马上知道接下来该复习什么。'],
   ['手机直接使用','不需安装App。通勤或休息的几分钟，打开浏览器就能练习。'],
   ['按自己的步调','付费版每次可选择5～100题，从短时间确认到深入演练都能配合，融入每天的学习习惯。']],
- pricingTitle:'收费方案',
- pricingDesc:'先免费试用，想继续再升级付费版。预定每月US$1。',
- pricingHead:['','免费','付费版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（预定）',
+ pricingTitle:'价格方案',
+ pricingDesc:'先免费体验，想继续再升级付费版。预计每月US$1。',
+ pricingHead:['','免费','付费版'],freePrice:'US$0',freePer:'/ 永久',premiumPrice:'US$1',premiumPer:'/ 月（预计）',
  pricingRows:[
-  ['可作答题目','每个级别每天3题','每个级别1,000题全部',null,true],
-  ['解说','无','4种语言显示',false,true],
+  ['可做题目','每个级别每天3题','每个级别1,000题全部',null,true],
+  ['解析','无','4种语言显示',false,true],
   ['每次题数','固定（每个级别每天3题）','可选5～100题',null,true],
-  ['类别选择','可以','可以',true,true],
-  ['弱点分析','可以','可以',true,true],
+  ['分类选择','可以','可以',true,true],
+  ['薄弱项分析','可以','可以',true,true],
   ['对应级别','N5〜N1','N5〜N1',true,true]],
- pricingFreeBtn:'免费试用',pricingPaidBtn:'关于付费版',
- pricingNote:'付费版目前准备中。付款方式确定后会在此页面公告。',
+ pricingFreeBtn:'免费体验',pricingPaidBtn:'关于付费版',
+ pricingNote:'付费版目前准备中。支付方式确定后会在此页面公告。',
+  pricingTerms:'付费版每月自动续订。取消订阅可由您本人通过 Creem 管理页面／收据邮件中的链接办理，取消后仍可使用至当期结束。开通当天取消不收费。价格为 US$1，根据国家不同可能另加税金，总额会在支付页面显示。支付由 Creem 处理，本站不会保存您的卡号。',
  faqTitle:'常见问题',
  faq:[
-  ['付款方式是什么？','付费版目前准备中，预定每月US$1。付款方式确定后会在此页面公告。在那之前，欢迎先免费试用。'],
-  ['可以随时解约吗？','预定采用月费方案。解约方式会在付费版推出时清楚说明。'],
+  ['支付方式是什么？','付费版目前准备中，预计每月US$1，支付由 Creem 处理。价格为 US$1，根据国家不同可能另加税金，总额会在支付页面显示。本站不会保存您的卡号。在那之前，欢迎先免费体验。'],
+  ['可以随时取消订阅吗？','可以。付费版每月自动续订，但您可以随时取消。请由您本人通过 Creem 管理页面／收据邮件中的链接办理取消。取消后仍可使用至当期结束，开通当天取消不收费。只要在当期最后一天日本时间23:59（北京时间22:59）前取消，就不会收取下一期的费用。'],
   ['应该选哪个级别？','不确定的话，先从稍低的级别免费试做看看。觉得轻松就往上一级，觉得困难就先打好该级别的基础。'],
   ['可以用智能手机吗？','可以。不需安装App，手机・平板・电脑的浏览器都能直接使用。'],
-  ['免费版可以使用到什么程度？','每个级别每天可作答3题，日期变更后重置。类别选择与弱点分析也可免费使用。解说与后续题目为付费版内容，付费版每次可选择5～100题。']],
- finalTitle:'先免费作答3题看看吧。',
- finalDesc:'选择级别，按下开始测试。几分钟就能知道目前的实力与弱点。',
- finalCta:'免费试用',
- footerTagline:'从N5到N1每个级别1,000题・合计5,000题，作答・看懂解说・补强弱点的JLPT备考练习服务。',
+  ['免费版可以使用到什么程度？','每个级别每天可做3题，日期变更后重置。分类选择与薄弱项分析也可免费使用。解析与后续题目为付费版内容，付费版每次可选择5～100题。']],
+ finalTitle:'先免费练习：每个级别每天3题。',
+ finalDesc:'选择级别，按下开始练习。几分钟就能知道目前的实力与薄弱项。',
+ finalCta:'免费体验',
+ footerTagline:'从N5到N1每个级别1,000题・合计5,000题，做题・看懂解析・补齐薄弱项的JLPT备考练习服务。',
  terms:'使用条款',privacy:'隐私政策',refund:'退款政策',contact:'联系我们',
- disclaimer:'本服务并非日本语能力试验（JLPT）的官方服务。',
- modalBadge:'PREMIUM',modalPer:'/ 月（预定）'
+ disclaimer:'本服务并非日本语能力测试（JLPT）的官方服务。',
+ modalBadge:'PREMIUM',modalPer:'/ 月（预计）'
 }};
 
 const FEATURE_ICONS=[
@@ -1595,7 +1640,7 @@ function renderLanding(){
   tbody.appendChild(tr)});
  tbl.appendChild(tbody);
  setText('pricingFreeBtn',L.pricingFreeBtn);setText('pricingPaidBtn',L.pricingPaidBtn);
- setText('pricingNote',L.pricingNote);
+ setText('pricingNote',L.pricingNote);setText('pricingTerms',L.pricingTerms||'');
  setText('faqTitle',L.faqTitle);
  const fl=el('faqList');fl.innerHTML='';
  L.faq.forEach(pair=>{const d=document.createElement('details');d.className='faqItem';
@@ -1612,6 +1657,7 @@ function renderLanding(){
  setText('footerTerms',L.terms);setText('footerPrivacy',L.privacy);setText('footerRefund',L.refund);setText('footerContact',L.contact);
  const tp={ja:'ja',en:'en','zh-TW':'tw','zh-CN':'cn'}[lang]||'ja';
  el('footerTerms').href='jlpt-terms.html#'+tp+'-tos';el('footerPrivacy').href='jlpt-terms.html#'+tp+'-privacy';el('footerRefund').href='jlpt-terms.html#'+tp+'-refund';
+ el('footerContact').href='jlpt-contact.html?lang='+encodeURIComponent(lang);
  setText('footerCopy','© 2026 '+t().title);
  setText('footerDisclaimer',L.disclaimer);
  setText('modalBadge',L.modalBadge);setText('modalPer',L.modalPer);
