@@ -825,6 +825,11 @@ function initialLang(){
  return detectBrowserLang();
 }
 let lang=initialLang(), paid=false, paidEmail='', paidPeriodEnd='';
+/* 管理者モード（?admin）: 制作者本人が全問・全カテゴリを制限なく試すためのもの。
+   判定は?adminパネルと同じ（URLクエリに admin がある場合のみ有効）。一般訪問者には無効。
+   有料判定（paid）とは独立で、申込導線・有料申込の一時停止には影響しない。 */
+const adminMode=(()=>{try{return new URLSearchParams(window.location.search).has('admin')}
+ catch(e){return /[?&]admin(=|&|$)/.test(window.location.search||'')}})();
 let selLevel='N5', selCat='ALL', selCount=10; /* 有料版のデフォルトは10問。無料版は開始時に残り無料分（最大3問）へ丸める */
 let active=[], idx=0, log=[], answered=false, selectedOpt=null, shuffledOpts=[];
 const FREE_USED_KEY='jlptFreeUsedV1'; /* {date:'YYYY-MM-DD', used:{N5:0,...}} */
@@ -1022,10 +1027,10 @@ function buildChoices(){
   b.setAttribute('aria-pressed',String(c===selCat));b.onclick=()=>{selCat=c;buildChoices()};cg.appendChild(b)});
  const ng=el('countGrid');ng.innerHTML='';
  /* 無料版: 問題数の選択肢は出さず案内文＋有料案内ボタンのみ（毎日3問固定と混同させない）。
-    有料版: 10・30・50から選択。paidの変化時はapplyLang経由でここが再描画される。 */
- ng.classList.toggle('hidden',!paid);
- el('countFreeGuide').classList.toggle('hidden',paid);
- if(paid){
+    有料版・管理者モード: 10・30・50から選択。paidの変化時はapplyLang経由でここが再描画される。 */
+ ng.classList.toggle('hidden',!(paid||adminMode));
+ el('countFreeGuide').classList.toggle('hidden',paid||adminMode);
+ if(paid||adminMode){
   if(COUNTS.indexOf(selCount)===-1)selCount=10; /* 無料に戻った際の3等、選択肢外の値をデフォルトへ */
   COUNTS.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='choice';
    b.textContent=String(n);
@@ -1035,7 +1040,7 @@ function buildChoices(){
  }
  syncLevelCards();
 }
-function isFreeExhausted(){return !paid&&freeUsed[selLevel]>=FREE_LIMIT}
+function isFreeExhausted(){return !paid&&!adminMode&&freeUsed[selLevel]>=FREE_LIMIT}
 function updateSetup(){
  const x=t();ensureFreeDate();
  el('modeCard').classList.toggle('paidOn',paid);
@@ -1059,6 +1064,10 @@ function updateSetup(){
  if(ppn){const pz=PAID_SIGNUP_PAUSED&&!paid;ppn.classList.toggle('hidden',!pz);if(pz)ppn.textContent=x.pauseNotice}
  const note=el('freeNote');
  if(paid){note.classList.add('hidden')}
+ else if(adminMode){ /* 管理者モード: 残り問数ではなく管理者向け注記を出す */
+  note.textContent='管理者モード（?admin）: 無料制限なしで全問試せます。';
+  note.classList.remove('hidden');
+ }
  else{
   const left=Math.max(0,FREE_LIMIT-freeUsed[selLevel]);
   note.textContent=left>0?x.freeLeft(left):x.freeDone;
@@ -1411,11 +1420,11 @@ function onAuthSuccess(p,email,res){
 
 function startTest(){
  ensureFreeDate();
- if(!paid&&freeUsed[selLevel]>=FREE_LIMIT){openPaidModal();return}
+ if(!paid&&!adminMode&&freeUsed[selLevel]>=FREE_LIMIT){openPaidModal();return}
  const pool=QUESTIONS.filter(q=>q.level===selLevel&&(selCat==='ALL'||q.category===selCat));
  if(paid&&COUNTS.indexOf(selCount)===-1)selCount=10;
  let n=selCount;
- if(!paid)n=Math.min(n,FREE_LIMIT-freeUsed[selLevel]); /* 無料版は選択肢なし・残り無料分（最大3問）だけ実施 */
+ if(!paid&&!adminMode)n=Math.min(n,FREE_LIMIT-freeUsed[selLevel]); /* 無料版は選択肢なし・残り無料分（最大3問）だけ実施。管理者モードは丸めない */
  active=shuffle(pool).slice(0,Math.min(n,pool.length));
  idx=0;log=[];answered=false;selectedOpt=null;
  el('landing').classList.add('hidden');el('focusWrap').classList.remove('hidden');
@@ -1471,7 +1480,7 @@ function answer(o){
  const q=active[idx];answered=true;selectedOpt=o;
  const ok=o===q.ans;
  log.push({q:q,chosen:o,ok:ok});
- if(!paid){ensureFreeDate();freeUsed[q.level]++;saveFreeUsed()}
+ if(!paid&&!adminMode){ensureFreeDate();freeUsed[q.level]++;saveFreeUsed()}
  renderQuestion(false);
  const nb=el('nextBtn');if(nb)nb.focus();
 }
@@ -1533,7 +1542,7 @@ function renderResult(){
  el('retryBtn').textContent=isFreeExhausted()?x.retryPremium:x.retry;
  // paid guidance
  const rp=el('resultPaid');rp.innerHTML='';
- if(!paid){
+ if(!paid&&!adminMode){
   const card=document.createElement('div');card.className='modeCard';card.style.marginTop='18px';
   const p=document.createElement('p');p.className='modeText';p.textContent=x.resultFree;card.appendChild(p);
   const b=document.createElement('button');b.type='button';b.className='paidBtn';b.textContent=x.paidBtn;b.onclick=openPaidModal;card.appendChild(b);
@@ -2163,8 +2172,11 @@ const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbxT0srq73T3fdF0aL72
       var panel=document.createElement('section');
       panel.className='adminPanel'; panel.id='adminPanel';
       var h=document.createElement('h2'); h.textContent='訪問者・購読者（管理者用）';
+      var modeNote=document.createElement('div');
+      modeNote.textContent='管理者モード有効中: このページ（?admin）では無料制限（1日3問）を受けず、全問・全カテゴリを試せます。';
+      modeNote.style.margin='0 0 8px';
       var pbody=document.createElement('div'); pbody.id='adminPanelBody';
-      panel.appendChild(h); panel.appendChild(pbody);
+      panel.appendChild(h); panel.appendChild(modeNote); panel.appendChild(pbody);
       var hdr=document.querySelector('header.siteHeader');
       if(hdr&&hdr.parentNode){
         hdr.parentNode.insertBefore(panel,hdr);
