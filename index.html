@@ -359,11 +359,11 @@ table.pricing td .no{color:#b9bdd3;font-weight:800;margin-right:6px}
 .instruction{background:var(--indigo-50);border-left:5px solid var(--indigo-600);border-radius:12px;padding:13px 16px;
  font-weight:700;line-height:1.65;margin-bottom:20px;color:var(--indigo-900)}
 .q{font-size:1.38rem;font-weight:700;line-height:1.9;overflow-wrap:anywhere;margin:6px 0 24px}
-/* 空欄は（　）だけ。下線・色付けはしない。
-   v26: 空欄の幅は表示側でのみ半角分ほど広げ、問題文・指示文・振り返り・見本で統一する。
-   span.blankをinline-block化し min-width:4.5em（自然幅は約3em＝（＋全角空白＋））＋中央寄せ。
+/* 空欄は（　　）だけ。下線・色付けはしない。
+   v44（2026-12-31・Nikai提示例に基づく）: 空欄の中身は全角スペース2つ分（　　）。
+   span.blankはinline-blockのまま、幅は字形の自然幅（min-widthなし）。カッコの外側に余分な余白を作らない。
    問題データ（sentence文字列）自体は変更しないため、正解判定・解説照合に影響しない */
-.blank{display:inline-block;min-width:4.5em;text-align:center;vertical-align:baseline;
+.blank{display:inline-block;vertical-align:baseline;
  color:inherit;font-weight:inherit;white-space:nowrap;border:0;text-decoration:none}
 .option{display:block;width:100%;text-align:left;padding:17px 19px;margin:11px 0;border-radius:15px;background:#fbfbfe;
  color:var(--ink);border:1.5px solid var(--line);font-size:1.1rem;font-weight:600;min-height:60px;overflow-wrap:anywhere;line-height:1.55;
@@ -1433,17 +1433,17 @@ function renderSentence(q,container,keep){
  const parts=q.sentence.split('（ ）');
  parts.forEach((p,i)=>{
   container.appendChild(document.createTextNode(p));
-  /* 空欄の幅はCSS（.blank の min-width）で広げる。spanの中身は（　）のまま。
+  /* v44（2026-12-31・Nikai提示例に基づく）: spanの中身は（　　）＝全角スペース2つ。幅はCSS側で字形の自然幅。
      問題データ（sentence文字列）自体は変更しない。他の括弧には影響しない。 */
-  if(i<parts.length-1){const s=document.createElement('span');s.className='blank';s.textContent='（　）';container.appendChild(s)}
+  if(i<parts.length-1){const s=document.createElement('span');s.className='blank';s.textContent='（　　）';container.appendChild(s)}
  });
 }
-/* 「（　）」を含むプレーン文（指示文・見本問題文）を、空欄span付きで描く（幅を問題文と統一） */
+/* 「（　）」を含むプレーン文（指示文・見本問題文）を、空欄span付きで描く（v44: spanの中身は（　　）＝全角スペース2つ、問題文と統一） */
 function setBlankText(container,text){
  container.innerHTML='';
  String(text).split('（　）').forEach((p,i,arr)=>{
   container.appendChild(document.createTextNode(p));
-  if(i<arr.length-1){const s=document.createElement('span');s.className='blank';s.textContent='（　）';container.appendChild(s)}
+  if(i<arr.length-1){const s=document.createElement('span');s.className='blank';s.textContent='（　　）';container.appendChild(s)}
  });
 }
 function renderQuestion(newQ){
