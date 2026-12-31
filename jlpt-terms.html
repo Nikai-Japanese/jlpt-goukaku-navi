@@ -44,10 +44,16 @@
   a.brandRow{color:#fff;text-decoration:none}
   a.brandRow:hover{text-decoration:none}
   p,li,.note,.toc li{text-wrap:pretty;line-break:strict}
-  .brandMark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;
-    background:linear-gradient(140deg,var(--indigo-500),var(--indigo-700));
-    border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.02em;
-    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.55)}
+  .brandMark{width:40px;height:40px;flex:0 0 40px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+  .brandMark svg{width:100%;height:100%;display:block}
+  /* v27: 戻る導線 */
+  .backHome{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.7);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
+  .backHome:hover{background:rgba(255,255,255,.26);text-decoration:none}
+  .backHomeFoot{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;
+    background:#fff;border:1.5px solid #a5b4fc;color:var(--indigo-800);font-weight:700;font-size:.95rem;text-decoration:none}
+  .backHomeFoot:hover{background:var(--indigo-50);text-decoration:none}
+  footer .copyline{margin-top:10px;font-size:.82rem}
   header.hero h1.brandName{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:.01em;line-height:1.3}
   .heroTag{margin-left:auto;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);color:#fde68a;
     border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
@@ -160,12 +166,13 @@
 <header class="hero">
   <div class="wrap">
     <a class="brandRow" id="brandLink" href="index.html" aria-label="JLPT合格ナビ トップへ">
-      <span class="brandMark" aria-hidden="true">JL</span>
+      <span class="brandMark" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="jlgm" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6366F1"/><stop offset=".55" stop-color="#4338CA"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#jlgm)"/><path d="M31 10.5v17.2c0 5.1-3.5 8.3-8.4 8.3-3.3 0-5.9-1.3-7.5-3.5" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/><path d="M8.5 33.5c6.5 6.8 16.5 8.6 24.5 4.6" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" opacity=".95"/><path d="M38 5.8c.7 3.3 2.3 4.9 5.6 5.6-3.3.7-4.9 2.3-5.6 5.6-.7-3.3-2.3-4.9-5.6-5.6 3.3-.7 4.9-2.3 5.6-5.6z" fill="#FCD34D"/></svg></span>
       <h1 class="brandName">JLPT合格ナビ</h1>
       <span class="heroTag" aria-hidden="true">N5–N1</span>
     </a>
     <p class="heroTitle">Terms of Service · Refund Policy · Privacy Policy · Seller Information · Contact</p>
     <p class="heroSub">利用規約 · 返金ポリシー · プライバシーポリシー · 特定商取引法に準ずる表示 · お問い合わせ</p>
+    <div><a class="backHome backHomeLink" href="index.html"><span aria-hidden="true">←</span><span class="backHomeText">トップページへ戻る</span></a></div>
   </div>
 </header>
 
@@ -207,13 +214,13 @@
     <h3>1.2 Free and paid plans</h3>
     <ul>
       <li><strong>Free plan:</strong> up to 3 practice questions per level (N5–N1) per day may be used free of charge. The limit resets when the date changes.</li>
-      <li><strong>Paid plan:</strong> access to all practice questions at all levels, together with explanations for the questions. You can choose 5 to 100 questions per session.</li>
+      <li><strong>Paid plan:</strong> access to all practice questions at all levels, together with explanations for the questions. You can choose 10, 30 or 50 questions per session.</li>
     </ul>
     <p>The content, number of questions, and features of each plan may be improved or changed as described in Section 1.8.</p>
 
     <h3>1.3 Subscription fee and automatic renewal</h3>
     <ul>
-      <li>The paid plan costs <strong>US$1.00 per month</strong>. Taxes (such as VAT, GST, or sales tax) may be added depending on your country or region, as calculated and collected by Creem as Merchant of Record. The final amount, including any tax, will be shown at checkout before you pay.</li>
+      <li>The paid plan costs <strong>US$1.00 per month, tax included</strong>. No tax is charged on top of this amount; Creem, as Merchant of Record, handles any applicable tax collection and remittance within this price. The final amount will be shown at checkout before you pay.</li>
       <li><strong>The day you sign up is free until 24:00 JST (midnight at the end of that day).</strong> Whatever time of day you sign up, that calendar day is free of charge until 24:00 Japan Standard Time, paid-plan access is available from the moment you sign up, and charging begins on the following day. No charge is made on the signup day.</li>
       <li><strong>Paid period:</strong> the first paid period begins on the day after you sign up and ends on the same day of the month in the following month. For example, if you sign up on January 10, the paid period runs from <strong>January 11 to February 10</strong>, regardless of whether the month has 30 or 31 days. If the following month has no such date (for example, you sign up on January 31), the period ends on the last day of the following month (February 28, or February 29 in a leap year). Each subsequent paid period begins on the day after the previous period ends and ends on the same day of the month as your signup day (or on the last day of that month if there is no such date).</li>
       <li>The subscription <strong>renews automatically each month</strong> until you cancel. The first charge is processed on the first day of the first paid period (the day after signup), and each renewal charge is processed on the day after the current paid period ends (the first day of the next paid period); the exact processing time on that day may vary. All dates and times in these Terms are based on <strong>Japan Standard Time (JST, UTC+9)</strong>.</li>
@@ -292,8 +299,8 @@
       <tr><th>Seller</th><td>JLPT Goukaku Navi Office (individual seller)</td></tr>
       <tr><th>Address</th><td>The seller's address will be disclosed without delay upon request made through the contact form <a href="jlpt-contact.html">here</a>.</td></tr>
       <tr><th>Contact</th><td>Please contact us through the contact form <a href="jlpt-contact.html">here</a>.<br>Phone number: will be disclosed without delay upon request made through the contact form.</td></tr>
-      <tr><th>Product / Service</th><td>JLPT合格ナビ — online JLPT practice service (N5–N1). Free plan: up to 3 questions per level per day (the limit resets when the date changes). Paid plan: all questions with explanations (5 to 100 questions per session).</td></tr>
-      <tr><th>Price</th><td><strong>US$1.00 per month</strong> for the paid plan. Taxes may be added depending on your country or region, as calculated by Creem (Merchant of Record); the total including tax is shown at checkout. No other fees are charged by the Operator.</td></tr>
+      <tr><th>Product / Service</th><td>JLPT合格ナビ — online JLPT practice service (N5–N1). Free plan: up to 3 questions per level per day (the limit resets when the date changes). Paid plan: all questions with explanations (10, 30 or 50 questions per session).</td></tr>
+      <tr><th>Price</th><td><strong>US$1.00 per month, tax included</strong> for the paid plan. No tax is charged on top of this amount; any applicable tax is handled by Creem (Merchant of Record) within this price, and the total is shown at checkout. No other fees are charged by the Operator.</td></tr>
       <tr><th>Payment method &amp; timing</th><td>Payment is made through Creem (Merchant of Record) using the payment methods offered at checkout. <strong>The signup day is free until 24:00 JST (midnight at the end of that day), whatever time you sign up, and charging begins on the following day.</strong> The first paid period begins on the day after signup and ends on the same day of the month in the following month (for example, signing up on January 10 gives a paid period of January 11 to February 10; if the following month has no such date, the period ends on its last day). The first charge is processed on the first day of the first paid period, and the subscription then renews automatically each month, with each renewal charge processed on the day after the current paid period ends, until canceled. All dates and times are based on Japan Standard Time (JST, UTC+9).</td></tr>
       <tr><th>Delivery / provision timing</th><td>Access to the paid plan is available <strong>immediately after signup</strong> (the signup day is free; the first paid period begins the following day), online through this site. No physical goods are shipped.</td></tr>
       <tr><th>Cancellation &amp; returns</th><td>You may cancel at any time, but you must do so yourself through the subscription management page provided by Creem; contacting the Operator does not cancel your subscription, and a renewal charge processed because you forgot to cancel is not refundable. If you cancel on the signup day, no charge is made at all. If you cancel by <strong>23:59 JST on the final day of the current paid period</strong>, the next renewal will not be charged (for example, canceling by 23:59 JST on February 10 means no charge for the period beginning February 11). You may continue to use the paid plan until the end of the current paid period. Because this is a digital service available immediately, refunds are in principle not available, and canceling partway through a paid period does not refund the US$1.00 paid for that period, except in cases such as duplicate charges or technical problems preventing use — see the Refund Policy above. No pro-rated refunds.</td></tr>
@@ -339,13 +346,13 @@
     <h3>1.2 無料プランと有料プランの範囲</h3>
     <ul>
       <li><strong>無料プラン：</strong>N5〜N1の各レベル1日3問まで無料で利用できます。日付が変わるとリセットされます。</li>
-      <li><strong>有料プラン：</strong>全レベルの全問題と、各問題の解説を利用できます。1回に5〜100問を選べます。</li>
+      <li><strong>有料プラン：</strong>全レベルの全問題と、各問題の解説を利用できます。1回に10・30・50問から選べます。</li>
     </ul>
     <p>各プランの内容・問題数・機能は、1.8に従って改善・変更される場合があります。</p>
 
     <h3>1.3 月額料金と自動更新</h3>
     <ul>
-      <li>有料プランの料金は<strong>月額US$1.00</strong>です。お住まいの国・地域により、VAT・GST・売上税等の税金が加算される場合があります。税額の計算・徴収はMerchant of RecordであるCreemが行い、税込みの最終金額はお支払い前に決済画面に表示されます。</li>
+      <li>有料プランの料金は<strong>月額US$1.00（税込）</strong>です。この金額のほかに税金が加わることはありません。適用される税金の徴収・納付はMerchant of RecordであるCreemがこの価格の範囲内で行い、最終金額はお支払い前に決済画面に表示されます。</li>
       <li><strong>申し込んだ日は、その日の深夜24時（日本時間）まで無料です。</strong>申し込み時刻が何時でも、その日は深夜24時（日本時間）まで料金がかからず、申し込み後直ちに有料プランを利用できます。課金は翌日から始まります。</li>
       <li><strong>有料期間：</strong>最初の有料期間は申し込みの翌日から始まり、翌月の同じ日付までです。例えば1月10日に申し込んだ場合、有料期間は<strong>1月11日から2月10日まで</strong>です。その月が30日でも31日でも関係ありません。翌月に同じ日付がない場合（例えば1月31日に申し込んだ場合）は、翌月の末日までとなります（2月28日、うるう年は2月29日）。その後の有料期間は、前期間の終了日の翌日から始まり、申し込み日と同じ日付の日までです（その日付がない月はその月の末日まで）。</li>
       <li>有料プランは解約するまで<strong>毎月自動的に更新</strong>されます。初回の請求は最初の有料期間の初日（申し込みの翌日）に処理され、更新時の請求は現在の有料期間の終了日の翌日（次期間の初日）に処理されます。処理される時刻はその日の中で前後する場合があります。本規約における日付・時刻はすべて<strong>日本時間（JST、UTC+9）</strong>を基準とします。</li>
@@ -424,8 +431,8 @@
       <tr><th>販売者</th><td>JLPT合格ナビ運営事務局（個人）</td></tr>
       <tr><th>所在地</th><td>請求があった場合に遅滞なく開示します。請求は問い合わせフォーム<a href="jlpt-contact.html">こちらから</a>お願いします。</td></tr>
       <tr><th>連絡先</th><td>お問い合わせは<a href="jlpt-contact.html">こちらから</a>お願いします。<br>電話番号：請求があった場合に遅滞なく開示します（請求は問い合わせフォームからお願いします）。</td></tr>
-      <tr><th>商品・サービス</th><td>JLPT合格ナビ——JLPT（N5〜N1）オンライン練習サービス。無料プランは各レベル1日3問まで（日付が変わるとリセット）、有料プランは全問題＋解説（1回に5〜100問）。</td></tr>
-      <tr><th>価格</th><td>有料プラン<strong>月額US$1.00</strong>。お住まいの国・地域により、Creem（Merchant of Record）が計算する税金が加算される場合があります。税込み総額は決済画面に表示されます。運営者が請求するその他の費用はありません。</td></tr>
+      <tr><th>商品・サービス</th><td>JLPT合格ナビ——JLPT（N5〜N1）オンライン練習サービス。無料プランは各レベル1日3問まで（日付が変わるとリセット）、有料プランは全問題＋解説（1回に10・30・50問）。</td></tr>
+      <tr><th>価格</th><td>有料プラン<strong>月額US$1.00（税込）</strong>。この金額のほかに税金が加わることはありません。適用される税金はCreem（Merchant of Record）がこの価格の範囲内で処理し、総額は決済画面に表示されます。運営者が請求するその他の費用はありません。</td></tr>
       <tr><th>支払方法・支払時期</th><td>Creem（Merchant of Record）を通じ、決済画面で提示される支払方法でお支払いいただきます。<strong>申し込み日は、その日の深夜24時（日本時間）まで無料です。申し込み時刻が何時でも、課金は翌日から始まります。</strong>最初の有料期間は申し込みの翌日から翌月の同じ日付までです（例えば1月10日申し込みの場合、1月11日から2月10日まで。翌月に同じ日付がない場合は翌月の末日まで）。初回の請求は最初の有料期間の初日に処理され、その後は解約するまで毎月自動的に更新され、更新時の請求は現在の有料期間の終了日の翌日に処理されます。日付・時刻は日本時間（JST、UTC+9）を基準とします。</td></tr>
       <tr><th>提供時期</th><td>申し込み後<strong>直ちに</strong>本サイト上で有料プランを利用できます（申し込み日は無料、最初の有料期間は翌日から）。物品の発送はありません。</td></tr>
       <tr><th>解約・返品条件</th><td>いつでも解約できますが、解約は必ずご自身でCreemの購読管理ページから手続きしてください。運営者への連絡では解約にならず、解約し忘れによる更新課金は返金の対象にはなりません。申し込み日に解約すれば請求は一切行われません。現在の有料期間の最終日の<strong>日本時間23:59まで</strong>に解約すれば次回更新分は課金されません（例えば2月10日23:59までに解約すれば、2月11日から始まる期間分は課金されません）。現在の有料期間の終了までは引き続き利用できます。直ちに利用可能なデジタルサービスのため返金は原則不可で、有料期間の途中で解約してもその期間分のUS$1.00は返金されません。ただし二重課金や、技術的問題で利用できない場合は上記返金ポリシーに従ってご相談ください。日割り返金はありません。</td></tr>
@@ -471,13 +478,13 @@
     <h3>1.2 免費方案與付費方案</h3>
     <ul>
       <li><strong>免費方案：</strong>N5～N1 每個級別每天最多可免費使用 3 題。日期變更後即重置。</li>
-      <li><strong>付費方案：</strong>可使用所有級別的全部題目及每題的解析。每次可選擇 5～100 題。</li>
+      <li><strong>付費方案：</strong>可使用所有級別的全部題目及每題的解析。每次可選擇 10・30・50 題。</li>
     </ul>
     <p>各方案的內容、題數與功能，可能依第 1.8 條進行改善或變更。</p>
 
     <h3>1.3 月費與自動續訂</h3>
     <ul>
-      <li>付費方案費用為<strong>每月 US$1.00</strong>。依您所在國家或地區的不同，可能另加 VAT、GST 或銷售稅等稅金；稅額由 Merchant of Record 的 Creem 計算並收取，含稅的最終金額會在付款前的結帳頁面顯示。</li>
+      <li>付費方案費用為<strong>每月 US$1.00（含稅）</strong>。不會在此金額之外再收取稅金；適用的稅金收取與申報由 Merchant of Record 的 Creem 在此價格內處理，最終金額會在付款前的結帳頁面顯示。</li>
       <li><strong>申辦當天免費至該日午夜12點（日本時間）為止。</strong>無論您在當天什麼時間申辦，該日均免費至午夜12點（日本時間），且申辦後即可立即使用付費方案。扣款自隔天起開始。</li>
       <li><strong>付費期間：</strong>第一個付費期間自申辦隔天起，至次月同一日期止。例如1月10日申辦，付費期間為<strong>1月11日至2月10日</strong>，無論該月為30天或31天均相同。如次月無該日期（例如1月31日申辦），則至次月最後一天止（2月28日，閏年為2月29日）。其後每個付費期間自前一期間結束之隔天起，至與申辦日相同日期之日止（該月無該日期時，至該月最後一天止）。</li>
       <li>訂閱在您取消之前將<strong>每月自動續訂</strong>。首次扣款於第一個付費期間的第一天（申辦隔天）處理，續訂扣款於目前付費期間結束之隔天（下一期間的第一天）處理；當天實際處理時間可能有所前後。本條款所載日期與時間均以<strong>日本標準時間（JST，UTC+9）</strong>為準。</li>
@@ -556,8 +563,8 @@
       <tr><th>賣家</th><td>JLPT合格ナビ營運事務局（個人賣家）</td></tr>
       <tr><th>地址</th><td>如有請求，將立即揭露。請求請透過聯絡表單，<a href="jlpt-contact.html">由此聯絡我們</a>。</td></tr>
       <tr><th>聯絡方式</th><td>請透過聯絡表單，<a href="jlpt-contact.html">由此聯絡我們</a>。<br>電話號碼：如有請求，將立即揭露（請求請透過聯絡表單提出）。</td></tr>
-      <tr><th>商品／服務</th><td>JLPT合格ナビ——JLPT 線上練習服務（N5～N1）。免費方案：每級別每天最多 3 題（日期變更後即重置）；付費方案：全部題目＋解析（每次 5～100 題）。</td></tr>
-      <tr><th>價格</th><td>付費方案<strong>每月 US$1.00</strong>。依您所在國家或地區，可能另加由 Creem（Merchant of Record）計算之稅金；含稅總額將於結帳頁面顯示。營運者不收取其他費用。</td></tr>
+      <tr><th>商品／服務</th><td>JLPT合格ナビ——JLPT 線上練習服務（N5～N1）。免費方案：每級別每天最多 3 題（日期變更後即重置）；付費方案：全部題目＋解析（每次 10・30・50 題）。</td></tr>
+      <tr><th>價格</th><td>付費方案<strong>每月 US$1.00（含稅）</strong>。不會在此金額之外再收取稅金；適用的稅金由 Creem（Merchant of Record）在此價格內處理，總額將於結帳頁面顯示。營運者不收取其他費用。</td></tr>
       <tr><th>付款方式與時間</th><td>透過 Creem（Merchant of Record），以結帳頁面提供之付款方式付款。<strong>申辦當天免費至該日午夜12點（日本時間）為止，無論申辦時間為何，扣款自隔天起開始。</strong>第一個付費期間自申辦隔天起至次月同一日期止（例如1月10日申辦，期間為1月11日至2月10日；如次月無該日期，至次月最後一天止）。首次扣款於第一個付費期間的第一天處理，其後訂閱每月自動續訂，續訂扣款於目前付費期間結束之隔天處理，直至取消為止。日期與時間以日本標準時間（JST，UTC+9）為準。</td></tr>
       <tr><th>提供時間</th><td>申辦後<strong>立即</strong>透過本網站開通付費方案（申辦當天免費，第一個付費期間自隔天起）。不寄送任何實體商品。</td></tr>
       <tr><th>取消與退貨條件</th><td>可隨時取消，但必須由您本人自行透過 Creem 的訂閱管理頁面辦理；聯絡營運者不構成取消，因忘記取消而收取的續訂費用不予退款。如於申辦當天取消，將完全不予扣款。如於目前付費期間最後一天的<strong>日本時間23:59（含）前</strong>取消，下一次續訂將不予扣款（例如於2月10日23:59（含）前取消，2月11日起之期間將不予扣款）。目前付費期間結束前仍可繼續使用。因本服務為可立即使用之數位服務，原則上不予退款，於付費期間中途取消，該期間之US$1.00亦不予退款；但重複扣款或技術問題導致無法使用等情形，請參閱上方退款政策與我們聯絡。不予按比例退款。</td></tr>
@@ -603,13 +610,13 @@
     <h3>1.2 免费方案与付费方案</h3>
     <ul>
       <li><strong>免费方案：</strong>N5～N1 每个级别每天最多可免费使用 3 题。日期变更后即重置。</li>
-      <li><strong>付费方案：</strong>可使用所有级别的全部题目及每题的解析。每次可选择 5～100 题。</li>
+      <li><strong>付费方案：</strong>可使用所有级别的全部题目及每题的解析。每次可选择 10・30・50 题。</li>
     </ul>
     <p>各方案的内容、题数与功能，可能根据第 1.8 条进行改善或变更。</p>
 
     <h3>1.3 月费与自动续订</h3>
     <ul>
-      <li>付费方案费用为<strong>每月 US$1.00</strong>。根据您所在国家或地区的不同，可能另加 VAT、GST 或销售税等税金；税额由 Merchant of Record 的 Creem 计算并收取，含税的最终金额会在支付前的结算页面显示。</li>
+      <li>付费方案费用为<strong>每月 US$1.00（含税）</strong>。不会在此金额之外再收取税金；适用的税金收取与申报由 Merchant of Record 的 Creem 在此价格内处理，最终金额会在支付前的结算页面显示。</li>
       <li><strong>开通当天免费至该日午夜12点（日本时间）为止。</strong>无论您在当天什么时间开通，该日均免费至午夜12点（日本时间），且开通后即可立即使用付费方案。扣款自次日起开始。</li>
       <li><strong>付费期间：</strong>第一个付费期间自开通次日起，至次月同一日期止。例如1月10日开通，付费期间为<strong>1月11日至2月10日</strong>，无论该月为30天或31天均相同。如次月无该日期（例如1月31日开通），则至次月最后一天止（2月28日，闰年为2月29日）。其后每个付费期间自前一期间结束之次日起，至与开通日相同日期之日止（该月无该日期时，至该月最后一天止）。</li>
       <li>订阅在您取消之前将<strong>每月自动续订</strong>。首次扣款于第一个付费期间的第一天（开通次日）处理，续订扣款于当前付费期间结束之次日（下一期间的第一天）处理；当天实际处理时间可能有所前后。本条款所载日期与时间均以<strong>日本标准时间（JST，UTC+9）</strong>为准。</li>
@@ -688,8 +695,8 @@
       <tr><th>卖家</th><td>JLPT合格ナビ运营事务局（个人卖家）</td></tr>
       <tr><th>地址</th><td>如有请求，将立即披露。请求请通过联系表单，<a href="jlpt-contact.html">由此联系我们</a>。</td></tr>
       <tr><th>联系方式</th><td>请通过联系表单，<a href="jlpt-contact.html">由此联系我们</a>。<br>电话号码：如有请求，将立即披露（请求请通过联系表单提出）。</td></tr>
-      <tr><th>商品／服务</th><td>JLPT合格ナビ——JLPT 在线练习服务（N5～N1）。免费方案：每级别每天最多 3 题（日期变更后即重置）；付费方案：全部题目＋解析（每次 5～100 题）。</td></tr>
-      <tr><th>价格</th><td>付费方案<strong>每月 US$1.00</strong>。根据您所在国家或地区，可能另加由 Creem（Merchant of Record）计算之税金；含税总额将于结算页面显示。运营方不收取其他费用。</td></tr>
+      <tr><th>商品／服务</th><td>JLPT合格ナビ——JLPT 在线练习服务（N5～N1）。免费方案：每级别每天最多 3 题（日期变更后即重置）；付费方案：全部题目＋解析（每次 10・30・50 题）。</td></tr>
+      <tr><th>价格</th><td>付费方案<strong>每月 US$1.00（含税）</strong>。不会在此金额之外再收取税金；适用的税金由 Creem（Merchant of Record）在此价格内处理，总额将于结算页面显示。运营方不收取其他费用。</td></tr>
       <tr><th>支付方式与时间</th><td>通过 Creem（Merchant of Record），以结算页面提供的支付方式支付。<strong>开通当天免费至该日午夜12点（日本时间）为止，无论开通时间为何，扣款自次日起开始。</strong>第一个付费期间自开通次日起至次月同一日期止（例如1月10日开通，期间为1月11日至2月10日；如次月无该日期，至次月最后一天止）。首次扣款于第一个付费期间的第一天处理，其后订阅每月自动续订，续订扣款于当前付费期间结束之次日处理，直至取消为止。日期与时间以日本标准时间（JST，UTC+9）为准。</td></tr>
       <tr><th>提供时间</th><td>开通后<strong>立即</strong>通过本网站使用付费方案（开通当天免费，第一个付费期间自次日起）。不寄送任何实体商品。</td></tr>
       <tr><th>取消与退货条件</th><td>可随时取消，但必须由您本人自行通过 Creem 的订阅管理页面办理；联系运营方不构成取消，因忘记取消而收取的续订费用不予退款。如于开通当天取消，将完全不予扣款。如于当前付费期间最后一天的<strong>日本时间23:59（北京时间22:59）（含）前</strong>取消，下一次续订将不予扣款（例如于2月10日23:59（含）前取消，2月11日起之期间将不予扣款）。当前付费期间结束前仍可继续使用。因本服务为可立即使用之数字服务，原则上不予退款，于付费期间中途取消，该期间之US$1.00亦不予退款；但重复扣款或技术问题导致无法使用等情形，请参见上方退款政策与我们联系。不予按比例退款。</td></tr>
@@ -714,13 +721,16 @@
 </main>
 
 <footer>
+  <div class="wrap"><a class="backHomeFoot backHomeLink" href="index.html"><span aria-hidden="true">←</span><span class="backHomeText">トップページへ戻る</span></a></div>
   <div class="wrap">JLPT合格ナビ — Terms / Refund / Privacy / Seller Information / Contact · Last updated: 2026-12-30</div>
+  <div class="wrap copyline">© 2026 JLPT合格ナビ All rights reserved.</div>
 </footer>
 
 <script>
 (function(){
   var btns = document.querySelectorAll('.langbtn');
   var blocks = document.querySelectorAll('[data-lang]');
+  var BACKTOP = {ja:'トップページへ戻る', en:'Back to top page', 'zh-tw':'回到首頁', 'zh-cn':'回到首页'};
   function normalizeLang(v){
     var s = String(v || '').toLowerCase();
     if (s.indexOf('ja') === 0) return 'ja';
@@ -738,6 +748,8 @@
     });
     var brand = document.getElementById('brandLink');
     if (brand) brand.href = 'index.html?lang=' + encodeURIComponent(lang);
+    document.querySelectorAll('.backHomeLink').forEach(function(a){ a.href = 'index.html?lang=' + encodeURIComponent(lang); });
+    document.querySelectorAll('.backHomeText').forEach(function(el){ el.textContent = BACKTOP[lang] || BACKTOP.ja; });
     if (save) {
       try { localStorage.setItem('jlpt-lang', lang); } catch(e) {}
       try { localStorage.setItem('jlpt-terms-lang', lang); } catch(e) {}
