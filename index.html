@@ -102,23 +102,30 @@ h1#title{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.16;margin:20px 0 6px
 .heroCatch{font-size:clamp(1.18rem,2.4vw,1.45rem);font-weight:700;line-height:1.55;margin:0 0 14px;color:#fff;overflow-wrap:anywhere}
 .desc{color:var(--indigo-100);margin:0 0 26px;line-height:1.8;font-size:1.02rem;max-width:34em;overflow-wrap:anywhere}
 .heroExam{color:#fff;font-weight:700;margin:-12px 0 16px;line-height:1.7;font-size:1.02rem;max-width:34em;overflow-wrap:anywhere}
-.heroBreakdown{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;max-width:40em}
-.bdChip{display:inline-flex;align-items:baseline;gap:.3em;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:6px 13px;font-size:.93rem;line-height:1.4}
-.bdChip b{font-weight:800;font-size:1.15em}
+.heroBreakdown{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.bdChip{display:inline-flex;align-items:baseline;gap:.3em;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:5px 10px;font-size:.84rem;line-height:1.4;white-space:nowrap}
+.bdChip b{font-weight:800;font-size:1.08em}
+/* v45: 681px以上では内訳チップを一列にし、行幅いっぱいに広げて右端を揃える。
+   1021px以上は左カラムが約535pxに固定されるため、最も長い英語でも収まるよう微縮小 */
+@media(min-width:681px){
+ .heroBreakdown{flex-wrap:nowrap}
+ .heroBreakdown .bdChip{flex:1 1 auto;justify-content:center}
+}
+@media(min-width:1021px){
+ .heroBreakdown .bdChip{font-size:.76rem;padding:5px 8px}
+}
 .bdChip.total{background:#fbbf24;border-color:#fbbf24;color:#312e81;font-weight:700}
 .heroCtas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.heroCtas .ctaPrimary{flex:1 1 auto;justify-content:center;text-align:center}
 .ctaPrimary{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--indigo-800);border:0;border-radius:14px;
  padding:16px 28px;font-weight:800;font-size:1.05rem;min-height:56px;box-shadow:0 16px 34px -12px rgba(0,0,0,.5);
  transition:transform .15s,box-shadow .15s;text-decoration:none}
 .ctaPrimary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(0,0,0,.55)}
-.ctaGhost{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.4);
- border-radius:14px;padding:15px 24px;font-weight:700;font-size:1rem;min-height:56px;text-decoration:none;transition:background .15s}
-.ctaGhost:hover{background:rgba(255,255,255,.16)}
 .heroPrice{display:flex;align-items:baseline;gap:10px;margin-top:24px;flex-wrap:wrap}
 .heroPrice .amount{font-size:1.7rem;font-weight:800;letter-spacing:.01em}
 .heroPrice .per{color:var(--indigo-200);font-weight:600}
 .heroPrice .freeTag{background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.55);color:#fde68a;
- border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:700}
+ border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:700;margin-left:auto}
 .heroPoints{list-style:none;display:flex;gap:8px 22px;flex-wrap:wrap;margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.16)}
 .heroPoints li{display:flex;align-items:center;gap:8px;color:var(--indigo-100);font-size:.93rem;font-weight:600}
 .heroPoints svg{flex:0 0 auto}
@@ -461,7 +468,7 @@ table.pricing th,table.pricing td,.pricingNote,
  .paidTop{padding:8px;font-size:.8rem;white-space:nowrap}
  select#lang{padding:8px 22px 8px 7px;font-size:.8rem;max-width:88px}
  .heroGrid{padding:60px 18px 13px}
- .heroCtas .ctaPrimary,.heroCtas .ctaGhost{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:.98rem}
+ .heroCtas .ctaPrimary{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:.98rem}
  .mockCard{padding:22px 20px 18px}
  section.block{padding-top:54px;padding-bottom:4px}
  table.pricing{min-width:0;font-size:.92rem}
@@ -535,7 +542,6 @@ table.pricing th,table.pricing td,.pricingNote,
     <p class="pauseNotice hidden" id="heroPauseNotice" role="status"></p>
     <div class="heroCtas">
      <a class="ctaPrimary" href="#practice" id="heroCta"></a>
-     <a class="ctaGhost" href="#pricing" id="heroCtaSub"></a>
     </div>
     <div class="heroPrice">
      <span class="amount moneyKey">US$1</span><span class="per" id="heroPer"></span>
@@ -1871,7 +1877,7 @@ function renderLanding(){
  setText('brandName',t().title);setText('footerBrandName',t().title);
  ['navPractice','navLevels','navFeatures','navPricing','navFaq','navTeacher'].forEach((id,i)=>setText(id,L.nav[i]));
  setText('heroEyebrow',L.eyebrow);setText('heroCatch',L.catch);
- setText('heroCta',L.cta);setText('heroCtaSub',L.ctaSub);
+ setText('heroCta',L.cta);
  setText('heroPer',L.per);setText('heroFreeTag',L.freeTag);
  setText('heroExam',L.examNote);
  const hpn=el('heroPauseNotice');if(hpn){const hpz=PAID_SIGNUP_PAUSED&&!paid;hpn.classList.toggle('hidden',!hpz);if(hpz)hpn.textContent=t().heroPause||''}
