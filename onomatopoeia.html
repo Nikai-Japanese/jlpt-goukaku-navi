@@ -251,13 +251,24 @@ body:not(.gate-unlocked) .layout{display:none!important}
 #authLogoutBtn{flex:0 0 auto;border:none;cursor:pointer;background:#fff1e0;color:#c2410c;
   font:inherit;font-weight:800;font-size:.82rem;border-radius:999px;padding:6px 13px}
 #authLogoutBtn:hover{background:#ffe4c4}
+/* ===== Back-to-JLPT-top button (added; matches terms/contact .backHomeFoot design) ===== */
+.backToJlptTop{display:inline-block;background:#fff;border:1.5px solid #a5b4fc;color:#3730a3;
+  font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:10px 18px;line-height:1.4}
+.backToJlptTop:hover{background:#eef2ff;text-decoration:none}
+.backToJlptTop:focus-visible{outline:3px solid #3730a3;outline-offset:2px}
+.gateBackWrap{margin:0 0 16px}
+.tocBackWrap{position:sticky;top:0;z-index:6;background:#fff2df;padding:2px 0 10px;margin:0 0 2px}
+.tocBackWrap .backToJlptTop{display:block;text-align:center}
+@media (max-width:767px){.tocBackWrap{position:static;padding:0 0 8px;margin:0}}
 @media print{#gateOverlay,#authChip{display:none!important}}
+@media print{.gateBackWrap,.tocBackWrap{display:none!important}}
 </style>
 </head>
 <body>
 
 <div id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <div class="gateCard">
+  <div class="gateBackWrap"><a class="backToJlptTop" href="index.html"><span aria-hidden="true">←</span> JLPT合格ナビ トップページへ戻る</a></div>
   <span class="gateBadge">JLPT合格ナビ 有料プラン特典</span>
   <h1 id="gateTitle">オノマトペ表 4505</h1>
   <p class="gateLead">このオノマトペ表（擬音語・擬態語 4,505語）は、JLPT合格ナビ有料プランの特典です。有料プランにご登録のメールアドレスでログインすると見られます。</p>
@@ -287,6 +298,7 @@ body:not(.gate-unlocked) .layout{display:none!important}
 <div class="layout">
 
 <nav class="toc" aria-label="目次">
+  <div class="tocBackWrap"><a class="backToJlptTop" href="index.html"><span aria-hidden="true">←</span> JLPT合格ナビ トップページへ戻る</a></div>
   <p class="toc-title">目次 ｜ CONTENTS ｜ 目錄</p>
   <ul>
       <li><a class="toc-link" href="#sec-feel"><span class="toc-icon" aria-hidden="true">💗</span><span class="toc-name">感情・気持ち</span><span class="toc-count">352</span></a></li>
