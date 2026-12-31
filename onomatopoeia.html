@@ -623,15 +623,34 @@ function cardHTML(r, showCat){
     var html = byCat[ci].map(function(i){ return cardHTML(DATA[i], false); }).join('');
     document.getElementById('grid-' + cat[0]).innerHTML = html;
     document.getElementById('ph-' + cat[0]).hidden = true;
-    /* If this section sat above the viewport, keep the view steady. */
-    if (aboveViewport && !searching){
-      pane.scrollTop += (sec.offsetHeight - beforeH);
+    /* If this section sat above the viewport, keep the view steady — but
+       only while a programmatic jump is settling (navActive). Once the
+       user is scrolling on their own, never move their scroll position
+       automatically; the browser's own scroll anchoring absorbs the
+       height change instead. */
+    if (aboveViewport && !searching && navActive){
+      var delta = sec.offsetHeight - beforeH;
+      if (delta) pane.scrollTop += delta;
     }
+    /* While a TOC jump is settling, keep its target pinned: a category
+       rendering above the landing point (including the one directly
+       above, whose growth the compensation above cannot cover because it
+       is not fully above the viewport) pushes the target down, so after
+       every render recompute the landing position and correct it. User
+       scroll input disarms this via userTakeover. */
+    correctLanding();
   }
   function renderAll(){ CATS.forEach(function(_, ci){ renderCategory(ci); }); }
 
   /* ----- TOC highlight ----- */
   var current = null, lockUntil = 0, lockTop = null;
+  /* Scroll-position safety: the height compensation in renderCategory may
+     run only while a programmatic jump (TOC jump, or the scroll restore
+     when leaving search) is still settling (navActive), and genuine user
+     scroll input (wheel / touch / pointer / scroll keys) disarms it at
+     once. After the user has taken over scrolling, no automatic process
+     may move the pane's scroll position. */
+  var navActive = false, navTimer = null, navTargetId = null, navRechecks = [];
   function keepLinkVisible(a){
     if (!a) return;
     if (window.innerWidth < 768) {
@@ -654,6 +673,21 @@ function cardHTML(r, showCat){
     links.forEach(function(a){ a.classList.toggle('active', a === byId[id]); });
     keepLinkVisible(byId[id]);
   }
+  /* Recompute a settling TOC jump's landing position from the target's
+     current geometry and correct scrollTop to it. Called after every
+     category render and again on short timers after the jump, because a
+     very large category's layout is not always final when measured in
+     the same task that rendered it. No-op unless a jump is settling. */
+  function correctLanding(){
+    if (!navActive || !navTargetId || searching) return;
+    var tsec = document.getElementById(navTargetId);
+    if (!tsec) return;
+    var nt = Math.max(0, pane.scrollTop + (tsec.getBoundingClientRect().top - pane.getBoundingClientRect().top) - 86);
+    if (Math.abs(nt - pane.scrollTop) > 2){
+      pane.scrollTop = nt;
+      lockTop = nt;
+    }
+  }
   function goTo(id, smooth){
     var sec = document.getElementById(id);
     if (!sec) return;
@@ -673,6 +707,17 @@ function cardHTML(r, showCat){
     lockUntil = Date.now() + (useSmooth
       ? Math.min(1800, Math.max(800, 400 + distance * 0.4))
       : 300);
+    /* Arm the height compensation for this jump only. Lazy renders of the
+       categories above the landing point can keep arriving for a while
+       after the jump, and each one must still be compensated or the
+       landing drifts; user scroll input disarms it the moment it happens,
+       and a plain timeout is only a backstop. */
+    navActive = true;
+    navTargetId = id;
+    clearTimeout(navTimer);
+    navTimer = setTimeout(function(){ navActive = false; navTargetId = null; }, 10000);
+    navRechecks.forEach(clearTimeout);
+    navRechecks = [400, 1500].map(function(ms){ return setTimeout(correctLanding, ms); });
     pane.scrollTo({top: top, behavior: useSmooth ? 'smooth' : 'auto'});
     activate(id);
   }
@@ -728,6 +773,28 @@ function cardHTML(r, showCat){
     });
   }, {passive:true});
 
+  /* Genuine user scroll input takes over immediately: cancel the TOC
+     highlight lock and disarm the height compensation, so no automatic
+     process can fight or reset the user's own scrolling afterwards.
+     (pointerdown also covers scrollbar drags and tap-and-drag starts.) */
+  function userTakeover(){
+    navActive = false;
+    navTargetId = null;
+    clearTimeout(navTimer);
+    navRechecks.forEach(clearTimeout);
+    navRechecks = [];
+    lockTop = null;
+    lockUntil = 0;
+  }
+  pane.addEventListener('wheel', userTakeover, {passive:true});
+  pane.addEventListener('touchmove', userTakeover, {passive:true});
+  pane.addEventListener('pointerdown', userTakeover, {passive:true});
+  window.addEventListener('keydown', function(e){
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ''))
+      userTakeover();
+  });
+
   /* ----- search ----- */
   function defaultMeta(){
     meta.innerHTML = '全<strong>' + DATA.length + '</strong>語・' + CATS.length +
@@ -746,6 +813,11 @@ function cardHTML(r, showCat){
       (results.length > shown ? '（先頭' + shown + '件を表示中）' : '');
   }
   function runSearch(){
+    navActive = false;
+    navTargetId = null;
+    clearTimeout(navTimer);
+    navRechecks.forEach(clearTimeout);
+    navRechecks = [];
     var q = input.value.trim();
     clearBtn.hidden = !q;
     if (!q){ if (searching) exitSearch(true); else defaultMeta(); return; }
@@ -768,7 +840,16 @@ function cardHTML(r, showCat){
     searchGrid.innerHTML = '';
     clearBtn.hidden = true;
     defaultMeta();
-    if (restoreScroll) pane.scrollTop = savedScroll;
+    if (restoreScroll){
+      pane.scrollTop = savedScroll;
+      /* The restore is itself a programmatic jump: briefly arm the height
+         compensation so categories rendering above the restored view keep
+         it steady. Any user scroll input disarms it at once. */
+      navActive = true;
+      navTargetId = null;
+      clearTimeout(navTimer);
+      navTimer = setTimeout(function(){ navActive = false; }, 3000);
+    }
   }
   var debounce = null;
   input.addEventListener('input', function(){
