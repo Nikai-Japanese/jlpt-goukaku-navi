@@ -808,29 +808,47 @@ function cardHTML(r, showCat){
 
   /* ----- Startup scroll guardian + render anchor -----
      Two defences against the view being yanked back shortly after
-     (re)load, as reported on iPhone Safari: reload, scroll a little,
-     and 1–2 seconds later the pane pops back to the top — but only if
-     scrolling started within the first 1–2 seconds.
-     Measurement (headless Chromium, trapped scrollTop setter) showed
-     the page itself never writes the scroll position at that timing;
-     the one lifecycle event that lands in that window is the window
-     load event, which the background auth response (a JSONP script
-     inserted during parsing) delays by its full latency. The snap is
-     therefore a late browser-side settle of the scroll position tied
-     to load. Defences:
-     1) Guardian (below): for a short window after load, a scroll
-        change that no user input explains is reverted — to the user's
-        own position if they have started scrolling, or to the top if
-        they have not touched the page yet. Page-initiated scrolls mark
-        themselves internal via markInternal(); positions the user
-        chose on purpose (TOC jumps, search, restore, back-to-top)
-        update the defended position via noteUserPosition(). The
-        guardian retires soon after load and never interferes with
-        normal browsing afterwards.
-     2) Anchor: internal renders record the topmost visible section
-        and, if the mutation moved it, restore its visual offset —
-        measured after the mutation, so browsers with their own scroll
-        anchoring simply make it a no-op. */
+     (re)load: reload, scroll a little, and 1–2 seconds later the pane
+     pops back to the top — but only if scrolling started within the
+     first 1–2 seconds.
+     Round 2 measurement (headless Chromium, trapped scrollTop setter)
+     showed the page itself never writes the scroll position at that
+     timing on iPhone's path; the one lifecycle event landing in that
+     window was the window load event, which the background auth
+     response (a JSONP script inserted during parsing) delayed by its
+     full latency — so the verify was deferred until after load, and
+     the snap there stopped.
+     Round 3 measurement (Mac-sized viewport, streamed slow document,
+     realistic 1.5s auth latency) then found the DESKTOP cause: this
+     guardian itself. Its old rule reverted any scroll change that no
+     pane input event (wheel / touch / pointer / keys) explained —
+     but several genuine ways of scrolling produce NO such events:
+     native scrollbar drags and track presses, PageDown while the
+     search input has focus (the keydown handler above deliberately
+     ignores input-focus keys), and find-in-page jumps. A trapped
+     setter log caught guardCheck writing scrollTop = 0 over a user's
+     own PageDown scroll (scrollHeight unchanged — a pure guardian
+     revert, not a browser settle). On touch devices every scroll
+     fires touchmove, which is why only desktop Chrome was affected.
+     Revised rule (below): the guardian follows EVERY movement stream
+     the page itself did not write, whatever input produced it, and
+     reverts only a TELEPORT to the very top — the position had been
+     stable for at least 150ms and then lands on ~0 in a single step,
+     with no stream of intermediate positions leading into it. Any
+     real arrival at the top (drag, wheel, momentum, an animated
+     PageDown) moves continuously, so its previous change is always
+     recent and it is never reverted; if a teleport is reverted once
+     and the position teleports to the top again within 800ms, the
+     second one is accepted as deliberate. Page-initiated scrolls mark
+     themselves internal via markInternal(); positions the user chose
+     on purpose (TOC jumps, search, restore, back-to-top) update the
+     defended position via noteUserPosition(). The guardian retires
+     soon after load and never interferes with normal browsing
+     afterwards.
+     Anchor: internal renders record the topmost visible section
+     and, if the mutation moved it, restore its visual offset —
+     measured after the mutation, so browsers with their own scroll
+     anchoring simply make it a no-op. */
   var guardDone = false, userEngaged = false, defendedPos = 0;
   var lastPos = 0, lastMoveAt = 0, lastInputAt = 0, internalScroll = false;
   function markInternal(){ internalScroll = true; }
@@ -858,36 +876,46 @@ function cardHTML(r, showCat){
       pane.scrollTop += d;
     }
   }
+  var guardRevertedAt = 0;
   function guardCheck(){
     if (guardDone) return;
     var now = Date.now();
     var pos = pane.scrollTop;
     if (internalScroll){
       internalScroll = false;
-      lastPos = pos; lastMoveAt = now;
+      lastPos = pos; defendedPos = pos; lastMoveAt = now;
       return;
     }
-    var delta = pos - lastPos;
-    if (!delta) return;
-    var bigJump = Math.abs(delta) > Math.max(240, pane.clientHeight * 0.35);
-    if (now - lastInputAt <= 200){
-      /* movement driven by a fresh user input (wheel / touch / keys) */
-      userEngaged = true; defendedPos = pos;
-    } else if (!bigJump && now - lastMoveAt <= 120){
-      /* continuous stream (touch momentum): follow it, keep defending
-         roughly where it settles */
-      defendedPos = pos;
-    } else {
-      /* an isolated change with no user input behind it: a late
-         browser-side settle — put back the position in effect */
-      var target = userEngaged ? defendedPos : 0;
-      if (pos !== target){
-        internalScroll = true;
-        pane.scrollTop = target;
-        pos = target;
-      }
-    }
+    if (pos === lastPos) return;
+    var prevPos = lastPos;
+    var prevMoveAt = lastMoveAt;
     lastPos = pos; lastMoveAt = now;
+    if (now - lastInputAt <= 300){
+      /* movement driven by fresh user input (wheel / touch / keys) */
+      userEngaged = true; defendedPos = pos;
+      return;
+    }
+    /* Teleport-to-top: the position had been stable for at least
+       150ms and then landed on the very top in a single step. That is
+       the signature of a late browser-side settle, not of scrolling:
+       every genuine way of reaching the top (scrollbar drag, wheel,
+       touch momentum, an animated PageDown) passes through
+       intermediate positions, so the previous change would be only a
+       frame or two old. Revert to the position in effect — but only
+       once: a second teleport to the top within 800ms is the user
+       insisting, and is accepted. */
+    if (pos <= 2 && prevPos >= 240 && now - prevMoveAt >= 150 &&
+        now - guardRevertedAt >= 800){
+      guardRevertedAt = now;
+      internalScroll = true;
+      pane.scrollTop = prevPos;
+      lastPos = prevPos; defendedPos = prevPos;
+      return;
+    }
+    /* Any other movement is a stream produced by the user (through
+       whatever input) or by the browser's own smooth scrolling on
+       the user's behalf: follow it and defend where it settles. */
+    userEngaged = true; defendedPos = pos;
   }
   pane.addEventListener('scroll', guardCheck, {passive:true});
   var guardPoll = setInterval(guardCheck, 250);
