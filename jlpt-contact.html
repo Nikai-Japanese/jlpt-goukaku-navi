@@ -148,6 +148,8 @@
   .msg.sending{background:var(--indigo-50);border:1px solid var(--indigo-200);color:var(--indigo-800)}
 /* langbtn-fix */
 @media(max-width:560px){.langbtn{flex:1 1 0!important;padding:7px 4px!important;font-size:.85rem!important}}
+/* langbtn-fix-5lang: Bahasa Indonesia button wraps to two lines on small screens */
+@media(max-width:560px){.langbar .wrap{align-items:stretch;padding-top:6px;padding-bottom:6px}.langbtn{display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.15;font-size:.78rem!important;padding:6px 2px!important;min-height:42px}}
 </style>
 </head>
 <body>
@@ -170,6 +172,7 @@
     <button type="button" class="langbtn" data-setlang="en">English</button>
     <button type="button" class="langbtn" data-setlang="zh-tw">繁體中文</button>
     <button type="button" class="langbtn" data-setlang="zh-cn">简体中文</button>
+    <button type="button" class="langbtn" data-setlang="id">Bahasa Indonesia</button>
   </div>
 </div>
 
@@ -344,7 +347,33 @@ const I18N = {
     notReadyMsg: '本表单目前正在准备中，请稍后再试。',
     termsLink: '服务条款・退款政策・隐私政策',
     backTop: '回到首页'
-  }
+  },
+  'id': {
+    subtitle: 'Hubungi Kami', pageTitle: 'Hubungi Kami — JLPT合格ナビ',
+    title: 'Formulir Kontak',
+    lead: 'Silakan kirim pertanyaan atau permintaan Anda melalui formulir ini. Balasan akan kami kirim ke alamat email yang Anda masukkan. Balasan dapat memerlukan waktu beberapa hari.',
+    cancelNote: 'Catatan: pembatalan langganan tidak dapat dilakukan melalui formulir ini. Anda harus membatalkan langganan Anda sendiri melalui halaman pengelolaan langganan Creem. Menghubungi kami melalui formulir ini tidak membatalkan langganan Anda.',
+    name: 'Nama Anda', optional: '(opsional)', required: '(wajib)',
+    email: 'Alamat email untuk balasan',
+    category: 'Kategori',
+    catUsage: 'Cara menggunakan Layanan ini',
+    catPayment: 'Pembayaran',
+    catCancellation: 'Pembatalan langganan',
+    catQuestionError: 'Pelaporan kesalahan soal',
+    catOther: 'Lainnya',
+    questionGuide: 'Soal, pilihan jawaban, dan jawaban yang benar telah terisi secara otomatis dalam pesan di bawah ini. Silakan tambahkan penjelasan di akhir pesan tentang bagian mana yang menurut Anda salah dan apa kesalahannya, lalu kirimkan.',
+    cancelGuide: 'Pembatalan langganan harus Anda lakukan sendiri. Silakan batalkan langganan Anda melalui tautan pada email tanda terima dari Creem, atau melalui halaman pengelolaan langganan Creem. Apabila Anda membatalkan selambat-lambatnya pukul 23:59 waktu Jepang pada hari terakhir periode berbayar yang sedang berjalan, Anda tidak akan dikenai biaya untuk periode berikutnya. Apabila Anda tidak menemukan cara membatalkannya, jelaskan hal tersebut dalam pesan di bawah ini.',
+    message: 'Pesan',
+    errEmail: 'Silakan masukkan alamat email yang valid.',
+    errMessage: 'Silakan masukkan pesan Anda.',
+    errTurnstile: 'Silakan selesaikan verifikasi “Saya bukan robot”.',
+    submit: 'Kirim', sending: 'Sedang mengirim. Mohon tunggu sebentar…',
+    okMsg: 'Pesan Anda telah terkirim. Terima kasih. Balasan dapat memerlukan waktu beberapa hari.',
+    ngMsg: 'Pesan Anda gagal terkirim. Silakan tunggu beberapa saat, lalu coba lagi.',
+    notReadyMsg: 'Formulir ini belum tersedia. Silakan coba lagi nanti.',
+    termsLink: 'Syarat dan Ketentuan Penggunaan · Kebijakan Pengembalian Dana · Kebijakan Privasi',
+    backTop: 'Kembali ke halaman utama'
+  },
 };
 
 let currentLang = 'ja';
@@ -353,6 +382,7 @@ function detectLang() {
   const nav = (navigator.language || 'ja').toLowerCase();
   if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0 || nav.indexOf('hant') !== -1) return 'zh-tw';
   if (nav.indexOf('zh') === 0) return 'zh-cn';
+  if (nav.indexOf('id') === 0 || nav === 'in') return 'id';
   if (nav.indexOf('ja') === 0) return 'ja';
   return 'en';
 }
@@ -362,6 +392,7 @@ function normalizeLang(v) {
   if (s.indexOf('ja') === 0) return 'ja';
   if (s === 'zh-tw' || s === 'zh-hk' || s === 'zh-mo' || s.indexOf('zh-hant') === 0 || s.indexOf('-hant') !== -1) return 'zh-tw';
   if (s.indexOf('zh') === 0) return 'zh-cn';
+  if (s.indexOf('id') === 0 || s === 'in') return 'id';
   if (s.indexOf('en') === 0) return 'en';
   return null;
 }
