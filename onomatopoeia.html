@@ -604,13 +604,64 @@ function cardHTML(r, showCat){
     var w = window.innerWidth;
     return w <= 767 ? 1 : (w <= 900 ? 2 : 3);
   }
+  /* Estimated geometry, self-calibrated from real renders (round 4):
+     the original hard-coded pitch (284px/row) and the stylesheet's
+     card intrinsic size (270px) matched the machine this page was
+     tuned on, but real card heights depend on the visitor's fonts
+     and emoji metrics, so on other machines every lazy render and
+     every content-visibility settle shifts the layout by the
+     accumulated estimate error. calibrateSizes() measures an
+     actually rendered category and feeds its real row pitch back
+     into both estimates, keeping the deltas near zero anywhere. */
+  var rowPitch = 284, calStyle = null, calRetries = 0;
   function sizePlaceholders(){
     CATS.forEach(function(cat, ci){
       if (rendered[ci]) return;
       var ph = document.getElementById('ph-' + cat[0]);
       var rows = Math.ceil(byCat[ci].length / cols());
-      ph.style.minHeight = Math.max(120, rows * 284 - 14) + 'px';
+      ph.style.minHeight = Math.max(120, rows * rowPitch - 14) + 'px';
     });
+  }
+  function calibrateSizes(){
+    for (var ci = 0; ci < CATS.length; ci++){
+      if (!rendered[ci]) continue;
+      var grid = document.getElementById('grid-' + CATS[ci][0]);
+      if (!grid || !grid.children.length) continue;
+      /* Sample cards the browser has actually rendered (skipped
+         content-visibility cards would only report the current
+         estimate back at us). Row pitch = card height + grid gap. */
+      var n = Math.min(grid.children.length, 36), sum = 0, cnt = 0;
+      for (var j = 0; j < n; j++){
+        var c = grid.children[j];
+        var real = true;
+        try { real = c.checkVisibility({ contentVisibilityAuto: true }) !== false; }
+        catch (e) { real = true; }
+        if (real && c.offsetHeight > 0){ sum += c.offsetHeight; cnt++; }
+      }
+      if (cnt < 6) continue; /* too small a sample to trust */
+      var pitch = Math.round(sum / cnt) + 14;
+      if (pitch < 200 || pitch > 460) continue;
+      if (Math.abs(pitch - rowPitch) < 2) return; /* already calibrated */
+      rowPitch = pitch;
+      if (!calStyle){
+        calStyle = document.createElement('style');
+        calStyle.id = 'onoSizeCal';
+        document.head.appendChild(calStyle);
+      }
+      calStyle.textContent =
+        '.card{contain-intrinsic-size:auto ' + Math.max(120, pitch - 14) + 'px}';
+      var a = captureAnchor();
+      sizePlaceholders();
+      restoreAnchor(a);
+      return;
+    }
+    /* No category yielded a trustworthy sample yet (e.g. called
+       before the first paint): retry a few times while the first
+       screens render, then give up and keep the default estimates. */
+    if (calRetries < 4){
+      calRetries++;
+      setTimeout(calibrateSizes, 300);
+    }
   }
 
   function renderCategory(ci){
@@ -647,6 +698,13 @@ function cardHTML(r, showCat){
        every render recompute the landing position and correct it. User
        scroll input disarms this via userTakeover. */
     correctLanding();
+    /* Feed the real geometry back into the size estimates (round 4).
+       Double rAF: the measurement needs one completed paint, because
+       before that every card still reports as content-visibility
+       skipped and there is nothing real to sample. */
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ calibrateSizes(); });
+    });
   }
   function renderAll(){ CATS.forEach(function(_, ci){ renderCategory(ci); }); }
 
@@ -848,7 +906,37 @@ function cardHTML(r, showCat){
      Anchor: internal renders record the topmost visible section
      and, if the mutation moved it, restore its visual offset —
      measured after the mutation, so browsers with their own scroll
-     anchoring simply make it a no-op. */
+     anchoring simply make it a no-op.
+     Round 4: the same "pops back to the top 1–2s after reload"
+     symptom was confirmed on the JLPT top page too, and there it
+     was reproduced with a trapped-writer log: index.html's head
+     script calls window.scrollTo(0) on load / rAF / +100ms
+     unconditionally, and its auth JSONP (inserted before load)
+     holds the load event open for the full GAS latency, so the
+     forced scroll lands after the user has started scrolling.
+     This page has no equivalent writer — full audit: no focus() or
+     scrollIntoView in any async path, and the background verify
+     handler only ever updated a position:fixed chip. The symptom
+     could not be reproduced in headless Chromium across rounds 1–4
+     (wheel / trackpad / scrollbar drag / PageDown, fresh loads and
+     reloads, verify delayed 1.5–2s, even with the intrinsic-size
+     estimate deliberately exaggerated), so on this page the
+     remaining suspect is a browser-native settle on the visitor's
+     own machine that headless here cannot reproduce. The defences
+     below are therefore structural rather than aimed at one writer:
+       - the guardian stays armed until the background verify has
+         settled (plus a tail), not just until load + 1.5s;
+       - it also watches the VISUAL anchor (guardDriftCheck): if
+         the card at the top of the viewport drifts while scrollTop
+         itself is perfectly still and no input explains it, the
+         drift is corrected — that covers native anchoring /
+         content-visibility settles, which never write scrollTop;
+       - the verify completion is zero-touch when nothing changed
+         (see the gate script);
+       - placeholder heights and the cards' intrinsic size are
+         self-calibrated from a real render (see calibrateSizes),
+         so the height estimates stop depending on the visitor's
+         fonts and emoji metrics. */
   var guardDone = false, userEngaged = false, defendedPos = 0;
   var lastPos = 0, lastMoveAt = 0, lastInputAt = 0, internalScroll = false;
   function markInternal(){ internalScroll = true; }
@@ -874,6 +962,69 @@ function cardHTML(r, showCat){
     if (Math.abs(d) > 1){
       internalScroll = true;
       pane.scrollTop += d;
+    }
+  }
+  /* ----- visual-anchor drift defence (round 4) -----
+     A browser-native settle (scroll anchoring giving up, skipped
+     content-visibility content being rendered with a different
+     height than its estimate) can move what the user SEES while
+     pane.scrollTop stays exactly the same — no JS write exists to
+     trap. So while the guardian is armed, every animation frame we
+     record the card sitting at the top edge of the viewport (its
+     grid + index, and its offset from the pane's top). Movement is
+     followed, never fought: fresh user input, a page-initiated
+     write, or any change in scrollTop itself re-baselines the
+     anchor. Only when scrollTop has been perfectly still, no input
+     has arrived for 300ms, the position had been stable for at
+     least 150ms, and the anchor card's offset has nevertheless
+     moved by more than 6px, do we put the card back — at most 3
+     times per startup window, so a genuine ongoing reflow is never
+     fought for long. */
+  var driftBase = null, driftCorrections = 0, lastResizeAt = 0;
+  function visAnchorCard(){
+    if (searching) return null;
+    var pr = pane.getBoundingClientRect();
+    var edge = pr.top + 2;
+    var secs = pane.querySelectorAll('#catView section[id]');
+    for (var i = 0; i < secs.length; i++){
+      var sec = secs[i], sr = sec.getBoundingClientRect();
+      if (sr.bottom <= edge) continue;
+      var grid = document.getElementById('grid-' + sec.id.slice(4));
+      if (!grid || !grid.children.length)
+        return { key: sec.id + ':-1', el: sec, off: sr.top - pr.top };
+      var kids = grid.children;
+      for (var j = 0; j < kids.length; j++){
+        var r = kids[j].getBoundingClientRect();
+        if (r.bottom > edge) return { key: sec.id + ':' + j, el: kids[j], off: r.top - pr.top };
+        if (j > 900) break; /* sanity cap; the startup window stays near the top */
+      }
+      return { key: sec.id + ':-1', el: sec, off: sr.top - pr.top };
+    }
+    return null;
+  }
+  function guardDriftCheck(){
+    if (guardDone) return;
+    var now = Date.now();
+    if (searching || now - lastResizeAt < 300){ driftBase = null; return; }
+    var a = visAnchorCard();
+    if (!a){ driftBase = null; return; }
+    var pos = pane.scrollTop;
+    if (!driftBase || now - lastInputAt <= 300 || internalScroll ||
+        pos !== driftBase.st){
+      /* Explained or moving: follow and re-baseline. (A teleport in
+         scrollTop is reverted by guardCheck, not here.) */
+      driftBase = { key: a.key, el: a.el, off: a.off, st: pos, since: now };
+      return;
+    }
+    if (!driftBase.el.isConnected){ driftBase = null; return; }
+    var d = (driftBase.el.getBoundingClientRect().top -
+             pane.getBoundingClientRect().top) - driftBase.off;
+    if (Math.abs(d) > 6 && now - driftBase.since >= 150 &&
+        driftCorrections < 3){
+      driftCorrections++;
+      internalScroll = true;
+      pane.scrollTop += d;
+      driftBase = null; /* re-baseline next frame at the corrected spot */
     }
   }
   var guardRevertedAt = 0;
@@ -918,16 +1069,45 @@ function cardHTML(r, showCat){
     userEngaged = true; defendedPos = pos;
   }
   pane.addEventListener('scroll', guardCheck, {passive:true});
-  var guardPoll = setInterval(guardCheck, 250);
+  var guardPoll = setInterval(function(){ guardCheck(); guardDeadline(); }, 250);
+  var guardRaf = 0;
+  function guardFrame(){
+    if (guardDone) return;
+    guardDriftCheck();
+    guardRaf = requestAnimationFrame(guardFrame);
+  }
+  guardRaf = requestAnimationFrame(guardFrame);
   function endGuard(){
     if (guardDone) return;
     guardDone = true;
     clearInterval(guardPoll);
+    if (guardRaf) cancelAnimationFrame(guardRaf);
     pane.removeEventListener('scroll', guardCheck);
   }
-  if (document.readyState === 'complete') setTimeout(endGuard, 1500);
-  else window.addEventListener('load', function(){ setTimeout(endGuard, 1500); });
-  setTimeout(endGuard, 8000); /* absolute backstop */
+  /* The guardian stays armed until the startup window is really over:
+     load + 1.5s, and — because the background token verification is
+     the last async actor, completing 1–2s after load — until that
+     has settled, plus a 1s tail. A hard backstop retires it after
+     12s no matter what, so it can never interfere with normal
+     browsing. The gate script reports the verify lifecycle through
+     the two hooks below. */
+  var guardStartAt = Date.now(), guardLoadAt = 0;
+  var guardVerifyPending = false, guardVerifyAt = 0;
+  if (document.readyState === 'complete') guardLoadAt = guardStartAt;
+  else window.addEventListener('load', function(){ guardLoadAt = Date.now(); });
+  window.__onoVerifyPending = function(){ guardVerifyPending = true; };
+  window.__onoVerifySettled = function(){ if (!guardVerifyAt) guardVerifyAt = Date.now(); };
+  function guardDeadline(){
+    if (guardDone) return;
+    var now = Date.now();
+    if (now - guardStartAt >= 12000){ endGuard(); return; }
+    if (!guardLoadAt) return;
+    var end = guardLoadAt + 1500;
+    if (guardVerifyAt) end = Math.max(end, guardVerifyAt + 1000);
+    else if (guardVerifyPending) end = Math.max(end, guardLoadAt + 6000);
+    if (now >= end) endGuard();
+  }
+  setTimeout(endGuard, 12000); /* absolute backstop */
 
   /* ----- search ----- */
   function defaultMeta(){
@@ -1007,9 +1187,11 @@ function cardHTML(r, showCat){
   window.addEventListener('resize', function(){
     /* Placeholder heights change here; keep the visible section steady
        on browsers without their own scroll anchoring. */
+    lastResizeAt = Date.now(); /* the drift defence sits out resizes */
     var a = captureAnchor();
     sizePlaceholders();
     restoreAnchor(a);
+    calibrateSizes(); /* column count may have changed the row pitch */
   });
   window.addEventListener('beforeprint', function(){ if (!searching) renderAll(); });
 
@@ -1185,16 +1367,26 @@ function onSuccess(email,res){
 }
 function initVerify(){
  if(!storedAuth||!storedAuth.token)return;
+ if(window.__onoVerifyPending)window.__onoVerifyPending();
  authJsonp({action:'verify_token',token:storedAuth.token}).then(function(res){
   if(res&&res.ok&&res.paid){
-   storedAuth.email=res.email||storedAuth.email;storedAuth.periodEnd=res.periodEnd||storedAuth.periodEnd;
-   saveAuth(storedAuth);
-   el('authChipEmail').textContent=storedAuth.email||'';
+   /* zero-touch (round 4): when nothing actually changed, do not
+      touch storage or the DOM at all — an async completion must
+      never churn layout around a position the user is reading. */
+   var changed=(res.email&&res.email!==storedAuth.email)||
+               (res.periodEnd&&res.periodEnd!==storedAuth.periodEnd);
+   if(changed){
+    storedAuth.email=res.email||storedAuth.email;storedAuth.periodEnd=res.periodEnd||storedAuth.periodEnd;
+    saveAuth(storedAuth);
+    el('authChipEmail').textContent=storedAuth.email||'';
+   }
   }else if(res&&res.ok&&!res.paid){ /* expired / cancelled: drop token and re-lock */
    clearAuth();lock();
   }
   /* any other response or a network failure: keep the in-date stored token trusted (same grace policy as v39) */
- }).catch(function(){});
+ }).catch(function(){}).then(function(){
+  if(window.__onoVerifySettled)window.__onoVerifySettled();
+ });
 }
 var verifyStarted=false;
 function deferInitVerify(){
