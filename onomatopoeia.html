@@ -618,6 +618,7 @@ function cardHTML(r, showCat){
     rendered[ci] = true;
     var cat = CATS[ci];
     var sec = document.getElementById('sec-' + cat[0]);
+    var anchor = captureAnchor();
     var beforeH = sec.offsetHeight;
     var aboveViewport = sec.getBoundingClientRect().bottom < pane.getBoundingClientRect().top;
     var html = byCat[ci].map(function(i){ return cardHTML(DATA[i], false); }).join('');
@@ -630,8 +631,15 @@ function cardHTML(r, showCat){
        height change instead. */
     if (aboveViewport && !searching && navActive){
       var delta = sec.offsetHeight - beforeH;
-      if (delta) pane.scrollTop += delta;
+      if (delta){ markInternal(); pane.scrollTop += delta; }
     }
+    /* Anchor preservation (all cases): if this render still moved the
+       topmost visible section — e.g. a browser without scroll anchoring,
+       or a section only partly above the viewport, which the navActive
+       compensation above cannot cover — put it back where it was.
+       Measured after the mutation, so on browsers whose own scroll
+       anchoring already compensated, this is a no-op. */
+    if (!searching) restoreAnchor(anchor);
     /* While a TOC jump is settling, keep its target pinned: a category
        rendering above the landing point (including the one directly
        above, whose growth the compensation above cannot cover because it
@@ -684,6 +692,7 @@ function cardHTML(r, showCat){
     if (!tsec) return;
     var nt = Math.max(0, pane.scrollTop + (tsec.getBoundingClientRect().top - pane.getBoundingClientRect().top) - 86);
     if (Math.abs(nt - pane.scrollTop) > 2){
+      markInternal();
       pane.scrollTop = nt;
       lockTop = nt;
     }
@@ -718,6 +727,7 @@ function cardHTML(r, showCat){
     navTimer = setTimeout(function(){ navActive = false; navTargetId = null; }, 10000);
     navRechecks.forEach(clearTimeout);
     navRechecks = [400, 1500].map(function(ms){ return setTimeout(correctLanding, ms); });
+    noteUserPosition(top);
     pane.scrollTo({top: top, behavior: useSmooth ? 'smooth' : 'auto'});
     activate(id);
   }
@@ -778,6 +788,7 @@ function cardHTML(r, showCat){
      process can fight or reset the user's own scrolling afterwards.
      (pointerdown also covers scrollbar drags and tap-and-drag starts.) */
   function userTakeover(){
+    lastInputAt = Date.now();
     navActive = false;
     navTargetId = null;
     clearTimeout(navTimer);
@@ -794,6 +805,101 @@ function cardHTML(r, showCat){
         !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ''))
       userTakeover();
   });
+
+  /* ----- Startup scroll guardian + render anchor -----
+     Two defences against the view being yanked back shortly after
+     (re)load, as reported on iPhone Safari: reload, scroll a little,
+     and 1–2 seconds later the pane pops back to the top — but only if
+     scrolling started within the first 1–2 seconds.
+     Measurement (headless Chromium, trapped scrollTop setter) showed
+     the page itself never writes the scroll position at that timing;
+     the one lifecycle event that lands in that window is the window
+     load event, which the background auth response (a JSONP script
+     inserted during parsing) delays by its full latency. The snap is
+     therefore a late browser-side settle of the scroll position tied
+     to load. Defences:
+     1) Guardian (below): for a short window after load, a scroll
+        change that no user input explains is reverted — to the user's
+        own position if they have started scrolling, or to the top if
+        they have not touched the page yet. Page-initiated scrolls mark
+        themselves internal via markInternal(); positions the user
+        chose on purpose (TOC jumps, search, restore, back-to-top)
+        update the defended position via noteUserPosition(). The
+        guardian retires soon after load and never interferes with
+        normal browsing afterwards.
+     2) Anchor: internal renders record the topmost visible section
+        and, if the mutation moved it, restore its visual offset —
+        measured after the mutation, so browsers with their own scroll
+        anchoring simply make it a no-op. */
+  var guardDone = false, userEngaged = false, defendedPos = 0;
+  var lastPos = 0, lastMoveAt = 0, lastInputAt = 0, internalScroll = false;
+  function markInternal(){ internalScroll = true; }
+  function noteUserPosition(pos){
+    userEngaged = true;
+    defendedPos = pos;
+    internalScroll = true;
+  }
+  window.__onoNoteUserPosition = noteUserPosition; /* for the back-to-top script */
+  function captureAnchor(){
+    if (searching) return null;
+    var pr = pane.getBoundingClientRect();
+    var secs = pane.querySelectorAll('#catView section[id]');
+    for (var i = 0; i < secs.length; i++){
+      var r = secs[i].getBoundingClientRect();
+      if (r.bottom > pr.top + 1) return { el: secs[i], top: r.top };
+    }
+    return null;
+  }
+  function restoreAnchor(a){
+    if (!a || searching) return;
+    var d = a.el.getBoundingClientRect().top - a.top;
+    if (Math.abs(d) > 1){
+      internalScroll = true;
+      pane.scrollTop += d;
+    }
+  }
+  function guardCheck(){
+    if (guardDone) return;
+    var now = Date.now();
+    var pos = pane.scrollTop;
+    if (internalScroll){
+      internalScroll = false;
+      lastPos = pos; lastMoveAt = now;
+      return;
+    }
+    var delta = pos - lastPos;
+    if (!delta) return;
+    var bigJump = Math.abs(delta) > Math.max(240, pane.clientHeight * 0.35);
+    if (now - lastInputAt <= 200){
+      /* movement driven by a fresh user input (wheel / touch / keys) */
+      userEngaged = true; defendedPos = pos;
+    } else if (!bigJump && now - lastMoveAt <= 120){
+      /* continuous stream (touch momentum): follow it, keep defending
+         roughly where it settles */
+      defendedPos = pos;
+    } else {
+      /* an isolated change with no user input behind it: a late
+         browser-side settle — put back the position in effect */
+      var target = userEngaged ? defendedPos : 0;
+      if (pos !== target){
+        internalScroll = true;
+        pane.scrollTop = target;
+        pos = target;
+      }
+    }
+    lastPos = pos; lastMoveAt = now;
+  }
+  pane.addEventListener('scroll', guardCheck, {passive:true});
+  var guardPoll = setInterval(guardCheck, 250);
+  function endGuard(){
+    if (guardDone) return;
+    guardDone = true;
+    clearInterval(guardPoll);
+    pane.removeEventListener('scroll', guardCheck);
+  }
+  if (document.readyState === 'complete') setTimeout(endGuard, 1500);
+  else window.addEventListener('load', function(){ setTimeout(endGuard, 1500); });
+  setTimeout(endGuard, 8000); /* absolute backstop */
 
   /* ----- search ----- */
   function defaultMeta(){
@@ -830,6 +936,7 @@ function cardHTML(r, showCat){
     searchCount.textContent = results.length;
     noResult.hidden = results.length > 0;
     renderMore();
+    noteUserPosition(0);
     pane.scrollTop = 0;
   }
   function exitSearch(restoreScroll){
@@ -841,6 +948,7 @@ function cardHTML(r, showCat){
     clearBtn.hidden = true;
     defaultMeta();
     if (restoreScroll){
+      noteUserPosition(savedScroll);
       pane.scrollTop = savedScroll;
       /* The restore is itself a programmatic jump: briefly arm the height
          compensation so categories rendering above the restored view keep
@@ -868,7 +976,13 @@ function cardHTML(r, showCat){
   });
   moreBtn.addEventListener('click', renderMore);
 
-  window.addEventListener('resize', sizePlaceholders);
+  window.addEventListener('resize', function(){
+    /* Placeholder heights change here; keep the visible section steady
+       on browsers without their own scroll anchoring. */
+    var a = captureAnchor();
+    sizePlaceholders();
+    restoreAnchor(a);
+  });
   window.addEventListener('beforeprint', function(){ if (!searching) renderAll(); });
 
   /* ----- init: always start at the very top (first category), even on
@@ -891,6 +1005,7 @@ function cardHTML(r, showCat){
   sizePlaceholders();
   renderCategory(0);
   defaultMeta();
+  markInternal();
   pane.scrollTop = 0;
   if (links.length) activate(links[0].getAttribute('href').slice(1));
 })();
@@ -1053,13 +1168,35 @@ function initVerify(){
   /* any other response or a network failure: keep the in-date stored token trusted (same grace policy as v39) */
  }).catch(function(){});
 }
+var verifyStarted=false;
+function deferInitVerify(){
+ /* Run the background token verification only after the window load
+    event. The verification is a JSONP <script> inserted into the
+    document; while the document is still loading, that script holds
+    the load event open for the full latency of the auth endpoint
+    (often 1–2s), and any browser-side settling tied to load then
+    lands after the user has already started scrolling. The unlock
+    itself stays immediate (stored token, checked synchronously
+    above); only this background re-verification waits for load. */
+ if (verifyStarted) return;
+ var start=function(){
+  if (verifyStarted) return;
+  verifyStarted=true;
+  initVerify();
+ };
+ if (document.readyState === 'complete') start();
+ else {
+  window.addEventListener('load', start, {once:true});
+  setTimeout(start, 4000); /* backstop if load is somehow held up */
+ }
+}
 function loadStoredAuth(){
  try{storedAuth=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){storedAuth=null}
  if(!storedAuth||!storedAuth.token){storedAuth=null;return}
  var exp=parseTime(storedAuth.expires)||parseTime(storedAuth.periodEnd);
  if(exp&&exp<=Date.now()){clearAuth();return} /* expired token: delete and stay locked */
  unlock(storedAuth.email||''); /* in-date token: unlock immediately, verify in background */
- initVerify();
+ deferInitVerify();
 }
 el('gateForm').addEventListener('submit',function(ev){
  ev.preventDefault();
@@ -1097,6 +1234,7 @@ loadStoredAuth();
        huge distance gets interrupted when lazy-rendered categories grow the height. */
     var far=pane&&pane.scrollTop>pane.clientHeight*3;
     var behavior=(reduce||far)?'auto':'smooth';
+    if(window.__onoNoteUserPosition)window.__onoNoteUserPosition(0);
     if(pane){pane.scrollTo({top:0,behavior:behavior});}
     window.scrollTo({top:0,behavior:behavior});
   });
