@@ -150,6 +150,7 @@
 @media(max-width:560px){.langbtn{flex:1 1 0!important;padding:7px 4px!important;font-size:.85rem!important}}
 /* langbtn-fix-5lang: Bahasa Indonesia button wraps to two lines on small screens */
 @media(max-width:560px){.langbar .wrap{align-items:stretch;padding-top:6px;padding-bottom:6px}.langbtn{display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.15;font-size:.78rem!important;padding:6px 2px!important;min-height:42px}}
+.moneyKey{color:var(--red,#dc2626);font-weight:800}
 </style>
 </head>
 <body>
@@ -248,7 +249,7 @@ const I18N = {
     subtitle: 'お問い合わせ', pageTitle: 'お問い合わせ — JLPT合格ナビ',
     title: 'お問い合わせフォーム',
     lead: 'ご質問・ご相談はこちらからお送りください。返信は、入力されたメールアドレス宛にお送りします。返信まで数日かかる場合があります。',
-    cancelNote: '※解約はこのフォームでは受け付けていません。解約は必ずご自身で、Creemの購読管理ページから手続きしてください。フォームで連絡しても解約にはなりません。',
+    cancelNote: '※<span class="moneyKey">解約はこのフォームでは受け付けていません</span>。解約は必ずご自身で、Creemの購読管理ページから手続きしてください。<span class="moneyKey">フォームで連絡しても解約にはなりません</span>。',
     name: 'お名前', optional: '（任意）', required: '（必須）',
     email: '返信用メールアドレス',
     category: '種別',
@@ -258,7 +259,7 @@ const I18N = {
     catQuestionError: '問題のミス報告',
     catOther: 'その他',
     questionGuide: '問題文・選択肢・正解が本文に自動で入っています。どこがどう間違っていると思うか、本文の最後に書き足して送ってください。',
-    cancelGuide: '解約はご自身での手続きが必要です。Creemから届いた領収書メール、またはCreemの購読管理ページから解約してください。期間の最終日の日本時間23:59までに解約すれば、次回分は課金されません。解約の方法が分からない場合のみ、その旨を本文に書いてお送りください。',
+    cancelGuide: '解約はご自身での手続きが必要です。Creemから届いた領収書メール、またはCreemの購読管理ページから解約してください。<span class="moneyKey">期間の最終日の日本時間23:59までに解約すれば、次回分は課金されません</span>。解約の方法が分からない場合のみ、その旨を本文に書いてお送りください。',
     message: '本文',
     errEmail: 'メールアドレスを正しく入力してください。',
     errMessage: '本文を入力してください。',
@@ -274,7 +275,7 @@ const I18N = {
     subtitle: 'Contact', pageTitle: 'Contact — JLPT Goukaku Navi',
     title: 'Contact form',
     lead: 'Please send your questions or requests using this form. We will reply to the email address you enter. A reply may take a few days.',
-    cancelNote: 'Please note: cancellations are not accepted through this form. You must cancel your subscription yourself from your Creem subscription management page. Contacting us through this form does not cancel your subscription.',
+    cancelNote: 'Please note: <span class="moneyKey">cancellations are not accepted through this form</span>. You must cancel your subscription yourself from your Creem subscription management page. Contacting us through this form <span class="moneyKey">does not cancel your subscription</span>.',
     name: 'Your name', optional: '(optional)', required: '(required)',
     email: 'Email address for our reply',
     category: 'Category',
@@ -284,7 +285,7 @@ const I18N = {
     catQuestionError: 'Report an error in a question',
     catOther: 'Other',
     questionGuide: 'The question, its options, and the correct answer have been filled in for you below. Please add a note at the end of the message explaining what you think is wrong, then send it.',
-    cancelGuide: 'Cancellation must be done by you. Please cancel from the receipt email sent by Creem, or from your Creem subscription management page. If you cancel by 23:59 Japan time on the last day of your current period, you will not be charged for the next period. Only if you cannot find how to cancel, please describe that in the message below.',
+    cancelGuide: 'Cancellation must be done by you. Please cancel from the receipt email sent by Creem, or from your Creem subscription management page. <span class="moneyKey">If you cancel by 23:59 Japan time on the last day of your current period, you will not be charged for the next period</span>. Only if you cannot find how to cancel, please describe that in the message below.',
     message: 'Message',
     errEmail: 'Please enter a valid email address.',
     errMessage: 'Please enter your message.',
@@ -300,7 +301,7 @@ const I18N = {
     subtitle: '聯絡我們', pageTitle: '聯絡我們 — JLPT合格ナビ',
     title: '聯絡表單',
     lead: '如有任何問題或需求，請透過此表單與我們聯絡。我們將回覆至您填寫的電子郵件地址。回覆可能需要數天時間。',
-    cancelNote: '※本表單不受理取消訂閱。取消訂閱必須由您本人至 Creem 的訂閱管理頁面辦理。透過本表單聯絡並不代表已取消訂閱。',
+    cancelNote: '※<span class="moneyKey">本表單不受理取消訂閱</span>。取消訂閱必須由您本人至 Creem 的訂閱管理頁面辦理。<span class="moneyKey">透過本表單聯絡並不代表已取消訂閱</span>。',
     name: '姓名', optional: '（選填）', required: '（必填）',
     email: '回覆用電子郵件地址',
     category: '類別',
@@ -310,7 +311,7 @@ const I18N = {
     catQuestionError: '題目錯誤回報',
     catOther: '其他',
     questionGuide: '題目、選項與正確答案已自動填入下方訊息。請在訊息最後補充說明您認為哪裡有錯誤，再送出。',
-    cancelGuide: '取消訂閱必須由您本人辦理。請從 Creem 寄出的收據郵件，或 Creem 的訂閱管理頁面取消。只要在當期最後一天日本時間23:59（午夜12點之前）取消，就不會收取下一期的費用。若您找不到取消方式，請在下方訊息中說明。',
+    cancelGuide: '取消訂閱必須由您本人辦理。請從 Creem 寄出的收據郵件，或 Creem 的訂閱管理頁面取消。<span class="moneyKey">只要在當期最後一天日本時間23:59（午夜12點之前）取消，就不會收取下一期的費用</span>。若您找不到取消方式，請在下方訊息中說明。',
     message: '訊息內容',
     errEmail: '請正確填寫電子郵件地址。',
     errMessage: '請填寫訊息內容。',
@@ -326,7 +327,7 @@ const I18N = {
     subtitle: '联系我们', pageTitle: '联系我们 — JLPT合格ナビ',
     title: '联系表单',
     lead: '如有任何问题或需求，请通过此表单与我们联系。我们将回复至您填写的邮箱。回复可能需要数天时间。',
-    cancelNote: '※本表单不受理取消订阅。取消订阅必须由您本人到 Creem 的订阅管理页面办理。通过本表单联系并不代表已取消订阅。',
+    cancelNote: '※<span class="moneyKey">本表单不受理取消订阅</span>。取消订阅必须由您本人到 Creem 的订阅管理页面办理。<span class="moneyKey">通过本表单联系并不代表已取消订阅</span>。',
     name: '姓名', optional: '（选填）', required: '（必填）',
     email: '回复用邮箱',
     category: '分类',
@@ -336,7 +337,7 @@ const I18N = {
     catQuestionError: '题目错误反馈',
     catOther: '其他',
     questionGuide: '题目、选项与正确答案已自动填入下方留言。请在留言最后补充说明您认为哪里有错误，再发送。',
-    cancelGuide: '取消订阅必须由您本人办理。请从 Creem 发送的收据邮件，或 Creem 的订阅管理页面取消。只要在当期最后一天日本时间23:59（北京时间22:59）前取消，就不会收取下一期的费用。如果您找不到取消方法，请在下方留言中说明。',
+    cancelGuide: '取消订阅必须由您本人办理。请从 Creem 发送的收据邮件，或 Creem 的订阅管理页面取消。<span class="moneyKey">只要在当期最后一天日本时间23:59（北京时间22:59）前取消，就不会收取下一期的费用</span>。如果您找不到取消方法，请在下方留言中说明。',
     message: '留言内容',
     errEmail: '请正确填写邮箱。',
     errMessage: '请填写留言内容。',
@@ -352,7 +353,7 @@ const I18N = {
     subtitle: 'Hubungi Kami', pageTitle: 'Hubungi Kami — JLPT合格ナビ',
     title: 'Formulir Kontak',
     lead: 'Silakan kirim pertanyaan atau permintaan Anda melalui formulir ini. Balasan akan kami kirim ke alamat email yang Anda masukkan. Balasan dapat memerlukan waktu beberapa hari.',
-    cancelNote: 'Catatan: pembatalan langganan tidak dapat dilakukan melalui formulir ini. Anda harus membatalkan langganan Anda sendiri melalui halaman pengelolaan langganan Creem. Menghubungi kami melalui formulir ini tidak membatalkan langganan Anda.',
+    cancelNote: 'Catatan: <span class="moneyKey">pembatalan langganan tidak dapat dilakukan melalui formulir ini</span>. Anda harus membatalkan langganan Anda sendiri melalui halaman pengelolaan langganan Creem. Menghubungi kami melalui formulir ini <span class="moneyKey">tidak membatalkan langganan Anda</span>.',
     name: 'Nama Anda', optional: '(opsional)', required: '(wajib)',
     email: 'Alamat email untuk balasan',
     category: 'Kategori',
@@ -362,7 +363,7 @@ const I18N = {
     catQuestionError: 'Pelaporan kesalahan soal',
     catOther: 'Lainnya',
     questionGuide: 'Soal, pilihan jawaban, dan jawaban yang benar telah terisi secara otomatis dalam pesan di bawah ini. Silakan tambahkan penjelasan di akhir pesan tentang bagian mana yang menurut Anda salah dan apa kesalahannya, lalu kirimkan.',
-    cancelGuide: 'Pembatalan langganan harus Anda lakukan sendiri. Silakan batalkan langganan Anda melalui tautan pada email tanda terima dari Creem, atau melalui halaman pengelolaan langganan Creem. Apabila Anda membatalkan selambat-lambatnya pukul 23:59 waktu Jepang pada hari terakhir periode berbayar yang sedang berjalan, Anda tidak akan dikenai biaya untuk periode berikutnya. Apabila Anda tidak menemukan cara membatalkannya, jelaskan hal tersebut dalam pesan di bawah ini.',
+    cancelGuide: 'Pembatalan langganan harus Anda lakukan sendiri. Silakan batalkan langganan Anda melalui tautan pada email tanda terima dari Creem, atau melalui halaman pengelolaan langganan Creem. <span class="moneyKey">Apabila Anda membatalkan selambat-lambatnya pukul 23:59 waktu Jepang pada hari terakhir periode berbayar yang sedang berjalan, Anda tidak akan dikenai biaya untuk periode berikutnya</span>. Apabila Anda tidak menemukan cara membatalkannya, jelaskan hal tersebut dalam pesan di bawah ini.',
     message: 'Pesan',
     errEmail: 'Silakan masukkan alamat email yang valid.',
     errMessage: 'Silakan masukkan pesan Anda.',
@@ -404,7 +405,7 @@ function setLang(lang, save) {
   if (dict.pageTitle) document.title = dict.pageTitle;
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    if (dict[key]) { if (key === 'cancelNote' || key === 'cancelGuide') el.innerHTML = dict[key]; else el.textContent = dict[key]; }
   });
   document.querySelectorAll('.langbtn').forEach(function (btn) {
     btn.classList.toggle('active', btn.getAttribute('data-setlang') === lang);
