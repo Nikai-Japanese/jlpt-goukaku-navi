@@ -3,10 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>/* 再読み込み・ハッシュ付きで開いた場合も必ずページトップから表示する */
+<script>/* 再読み込み・ハッシュ付きで開いた場合も必ずページトップから表示する。
+   ただし、読み込み中にユーザーがスクロールを始めたら、その位置は絶対に奪わない
+   （認証検証のJSONP応答で load が1〜2秒遅れても、遅れて発火するトップ戻しは全て無効化する） */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 document.documentElement.style.scrollBehavior='auto'; /* 読み込み中のハッシュジャンプをアニメーションさせない */
-function jlptScrollTop(){try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}}
+var jlptUserMoved=false;
+function jlptMarkUserMoved(){jlptUserMoved=true}
+window.addEventListener('wheel',jlptMarkUserMoved,{passive:true});
+window.addEventListener('touchmove',jlptMarkUserMoved,{passive:true});
+window.addEventListener('pointerdown',jlptMarkUserMoved);
+window.addEventListener('keydown',jlptMarkUserMoved);
+function jlptScrollTop(){if(jlptUserMoved)return;try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}}
 document.addEventListener('DOMContentLoaded',jlptScrollTop);
 window.addEventListener('load',function(){jlptScrollTop();
  requestAnimationFrame(function(){jlptScrollTop();
