@@ -2052,6 +2052,24 @@ const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbxT0srq73T3fdF0aL72
     try{ return new URLSearchParams(window.location.search).has('admin'); }
     catch(e){ return /[?&]admin(=|&|$)/.test(window.location.search||''); }
   }
+  /* ノーカウント設定: ?nocount で開いたブラウザは、その場で印
+     （localStorage jlptNoCount=1）を付けて以後ずっと数えない。
+     ?admin で開いたブラウザにも同じ印を付け、管理者が通常表示で
+     見た時も数えないようにする。印はこのブラウザだけに残る。 */
+  function isExcluded(){
+    try{
+      var hasParam=function(name){
+        try{ return new URLSearchParams(window.location.search).has(name); }
+        catch(e){ return new RegExp('[?&]'+name+'(=|&|$)').test(window.location.search||''); }
+      };
+      var nocount=hasParam('nocount');
+      if(nocount||hasParam('admin')){
+        try{ window.localStorage.setItem('jlptNoCount','1'); }catch(e){}
+      }
+      if(nocount) return true;
+      return window.localStorage.getItem('jlptNoCount')==='1';
+    }catch(e){ return false; }
+  }
   function counterUrl(params){
     var base = String(COUNTER_URL||'').trim();
     var sep = base.indexOf('?')===-1 ? '?' : '&';
@@ -2224,6 +2242,7 @@ const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbxT0srq73T3fdF0aL72
     body.appendChild(btn);
   }
   try{
+    var counterExcluded=isExcluded();
     if(isAdmin()){
       /* admin表示時はカウントしない。パネルはこの時だけDOMに作る。
          v32: パネルはページ最上部（ヘッダーより前）に出す */
@@ -2242,7 +2261,7 @@ const COUNTER_URL = 'https://script.google.com/macros/s/AKfycbxT0srq73T3fdF0aL72
         document.body.insertBefore(panel,document.body.firstChild);
       }
       renderAdmin(panel,pbody);
-    }else{
+    }else if(!counterExcluded){
       sendHit();
     }
   }catch(e){ /* カウンターの失敗でサイトを止めない */ }
